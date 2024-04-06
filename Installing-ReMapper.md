@@ -38,4 +38,18 @@ If you plan on importing primitive objects from [Blender](https://www.blender.or
 
 Instructions on how to install this plugin are listed [here](https://github.com/Swifter1243/ReMapper-Blender-Exporter?tab=readme-ov-file#remapper-blender-exporter).
 
+***
+
+### Denon 
+
+If you want your script to reload when you save or when key files change (***HIGHLY RECOMMENDED!***) you will want Denon.
+
+To install it, just run this command in a Powershell window:
+
+```
+deno install -qAf --unstable https://x.nest.land/denon/denon.ts
+```
+
+***
+
 ### [redacted]
