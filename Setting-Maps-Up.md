@@ -70,7 +70,7 @@ This is the bare minimum script. It currently will try to load `ExpertPlusLawles
 
 # Running The Script
 
-If this is your first time using the latest version of ReMapper, the link in the `import * as rm` statement will give you trouble saying that the dependency is unresolved! This is because Deno saves packages to a cache file on your computer, but not automatically. 
+If this is your first time using the latest version of ReMapper, the link in the `import * as rm` statement will give you trouble saying that the dependency is unresolved! This is because Deno saves packages to a cache on your computer, but not automatically. 
 
 In order to cache the ReMapper package onto your computer, hover over the URL in the statement and hold alt. You should see a `Quick Fix` option. Press it and select the option that lets you cache the dependency. _(I can't really visualize this since you will only see it with new versions, and my computer already has it.)_
 
