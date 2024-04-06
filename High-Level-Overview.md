@@ -103,4 +103,16 @@ const finishedModel = await model // declare that you're waiting for "model" to 
 
 Why this is important, is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `Difficulty.save`, `ModelScene.static`, `ModelScene.animate`, or even `rm.readDifficulty`.
 
+This usually won't matter, but a good example is if you were trying to access the scene data on a `ModelScene` before the scene has finished, because it's waiting on files to be grabbed. You'd need to tell your code to wait for the scene to finish before it can access anything.
+
+```ts
+const staticPromise = scene.static("<model>")
+
+scenePromise.objectInfo // potentially uninitialized
+
+await staticPromise // tell code to wait for scene to finish
+
+scenePromise.objectInfo // gauranteed to be initialized
+```
+
 Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function can at least await those before saving.
