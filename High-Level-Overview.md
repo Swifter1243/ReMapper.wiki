@@ -88,7 +88,7 @@ From that point forward, any functions working with the map folder (such as `tra
 
 ### Asynchronous Functions
 
-If any functions return a `Promise`, they are asynchronous. This means your code may not necessarily wait for them to finish before moving on. This is useful for doing things such as sending out a bunch requests to read/write things in your computer (I/O), and in the meantime running independent code.
+If any functions return a `Promise`, they are asynchronous. This means your code may not necessarily wait for them to finish before moving on. This is useful for doing things such as sending out a bunch of requests to read/write things in your computer (I/O), and in the meantime running independent code.
 
 
 ```ts
