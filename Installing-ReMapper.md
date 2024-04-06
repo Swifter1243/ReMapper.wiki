@@ -1,4 +1,6 @@
-## Here's what to install in order to have ReMapper work! _**All of this stuff only needs to be done once per system.**_
+## Here's what to install in order to have ReMapper work! 
+
+_**All of this stuff only needs to be done once per system.**_
 
 # Deno Installation
 
