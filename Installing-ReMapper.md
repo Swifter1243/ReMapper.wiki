@@ -40,9 +40,9 @@ Instructions on how to install this plugin are listed [here](https://github.com/
 
 ***
 
-### Denon 
+### Auto Script Refresh
 
-If you want your script to reload when you save or when key files change (***HIGHLY RECOMMENDED!***) you will want Denon.
+If you want your script to reload when you save or when key files change (***HIGHLY RECOMMENDED!***) you will want [Denon](https://github.com/denosaurs/denon#denoland).
 
 To install it, just run this command in a Powershell window:
 
