@@ -20,7 +20,8 @@ The advantage of this approach is that you get a clean slate for your effects ev
 
 # Good things to know
 
-- ReMapper does not manage requirements/suggestions! If you need a feature from a specific mod, please manage it like so:
+### Managing Suggestions/Requirements
+ReMapper does not manage requirements/suggestions! If you need a feature from a specific mod, please manage it like so:
 ```ts
 map.require("Noodle Extensions")
 
@@ -31,25 +32,29 @@ map.require("Noodle Extensions", false) // to remove Noodle Extensions requireme
 ```
 This example works verbatim for the `Difficulty.suggest` function.
 
-- ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. By default the example provided excepts beatmap V3. To load any beatmap version, use the `rm.readDifficulty` function instead. Though it doesn't hurt to be explicit!
+### Beatmap Version
+ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. By default the example provided excepts beatmap V3. To load any beatmap version, use the `rm.readDifficulty` function instead. Though it doesn't hurt to be explicit!
 
 ```ts
 const map = await rm.readDifficulty("<input>", "<output>")
 ```
 
-- When a `Difficulty` is created, it sets ReMapper's internal `activeDifficulty` to itself. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
+### Active Difficulty
+When a `Difficulty` is created, it sets ReMapper's internal `activeDifficulty` to itself. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
 
 ```ts
 rm.note().push() // this pushes to the `notes` array of `activeDifficulty`
 ```
 
-- Want to automatically zip your map for playtests or uploading? The `exportZip` function has your back!
+### Automatic Zipping
+Want to automatically zip your map for playtests or uploading? The `rm.exportZip` function has your back!
 
 ```ts
 rm.exportZip(['ExpertPlusNoArrows']) // We can pass an array of difficulties to exclude from the zip, like our input difficulty!
 ```
 
-- Do you have visuals elements in one map you want to quickly transfer to others? You can use `transferVisuals!`
+### Multi-Difficulty Visuals/Effects
+Do you have visual elements in one map you want to quickly transfer to others? You can use `rm.transferVisuals`!
 
 ```ts
 rm.transferVisuals(['ExpertStandard', 'HardStandard']) // array of other difficulties to transfer effects to
@@ -66,12 +71,36 @@ function doNotemods(difficulty: rm.AbstractDifficulty) {
     })
 }
 
-doNotemods(rm.getActiveDifficulty()) // run notemods on active difficulty
+doNotemods(map) // run notemods on current difficulty
 rm.transferVisuals(['ExpertStandard', 'HardStandard'], doNotemods) // also run it on other difficulties
 ```
 
 BEWARE WITH THIS APPROACH! Changes will persist on the other difficulties across loading the script, since there's no input/output equivalent for them! If you are really going to mutate notes or other objects like this, have a way to reset them!
 
-- workspace
+### Workspace Directory
 
-- async
+Want to script externally (outside of the map directory)? Before any difficulties are loaded, you can set a working directory like so:
+```ts
+rm.setWorkingDirectory("<path to map folder>")
+```
+
+From that point forward, any functions working with the map folder (such as `transferVisuals` or `exportZip`) will be relative to the working directory you set.
+
+### Asynchronous Functions
+
+If any functions return a `Promise`, they are asynchronous. This means your code may not necessarily wait for them to finish before moving on. This is useful for doing things such as sending out a bunch requests to read/write things in your computer (I/O), and in the meantime running independent code.
+
+
+```ts
+const model = rm.getModel("<some model>") // accessing file, so it's an I/O operation
+
+// do stuff that doesn't rely on "model"
+
+const finishedModel = await model
+```
+
+* This is **NOT** multithreading! Everything is still a single thread, it's just that read/write requests are not CPU bound, so they can happen simultaneously. JS will simply prioritize what code to process depending on when requests are done.
+
+Why this is important, is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `Difficulty.save`, `ModelScene.static`, `ModelScene.animate`, or even `rm.readDifficulty`.
+
+Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function can at least await those before saving.
