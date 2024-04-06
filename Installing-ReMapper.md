@@ -34,6 +34,6 @@ deno install --allow-all -f --reload https://raw.githubusercontent.com/Swifter12
 
 If you plan on importing primitive objects from [Blender](https://www.blender.org/) scenes into the map, you will need the ReMapper Blender Exporter.
 
-Instructions on how to install this plugin are listed [here](https://github.com/Swifter1243/ReMapper-Blender-Exporter/releases/latest).
+Instructions on how to install this plugin are listed [here](https://github.com/Swifter1243/ReMapper-Blender-Exporter?tab=readme-ov-file#remapper-blender-exporter).
 
 ### [redacted]
