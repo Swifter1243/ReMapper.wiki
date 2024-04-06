@@ -110,7 +110,7 @@ const staticPromise = scene.static("<model>")
 scene.objectInfo // potentially uninitialized
 
 await staticPromise // tell code to wait for scene to finish
-scene.objectInfo // gauranteed to be initialized
+scene.objectInfo // guaranteed to be initialized
 ```
 
 Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function will automatically await all of those before saving. So you don't need to worry about awaiting difficulty-bound stuff before saving.
