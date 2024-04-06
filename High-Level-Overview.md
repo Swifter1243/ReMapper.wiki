@@ -113,4 +113,4 @@ await staticPromise // tell code to wait for scene to finish
 scene.objectInfo // guaranteed to be initialized
 ```
 
-Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function will automatically await all of those before saving. So you don't need to worry about awaiting difficulty-bound stuff before saving.
+Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field. The `Difficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
