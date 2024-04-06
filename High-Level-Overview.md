@@ -107,12 +107,10 @@ This usually won't matter, but a good example is if you were trying to access th
 
 ```ts
 const staticPromise = scene.static("<model>")
-
 scenePromise.objectInfo // potentially uninitialized
 
 await staticPromise // tell code to wait for scene to finish
-
 scenePromise.objectInfo // gauranteed to be initialized
 ```
 
-Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function can at least await those before saving.
+Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field, so the `Difficulty.save` function will automatically await all of those before saving. So you don't need to worry about awaiting difficulty-bound stuff before saving.
