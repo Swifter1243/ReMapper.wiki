@@ -96,7 +96,7 @@ const model = rm.getModel("<some model>") // accessing file, so it's an I/O oper
 
 // do stuff that doesn't rely on "model"
 
-const finishedModel = await model
+const finishedModel = await model // declare that you're waiting for "model" to finish, store the result
 ```
 
 * This is **NOT** multithreading! Everything is still a single thread, it's just that read/write requests are not CPU bound, so they can happen simultaneously. JS will simply prioritize what code to process depending on when requests are done.
