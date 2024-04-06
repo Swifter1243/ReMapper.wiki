@@ -16,7 +16,7 @@ map.allNotes.forEach(note => {
 map.save();
 ```
 
-The advantage of this approach is that you get a clean slate for your effects every time you run your script. If we for example loaded the same difficulty up again over and over, we'd be saving over our changes making our changes feed back into itself.
+The advantage of this approach is that you get a clean slate for your effects every time you run your script. If we for example loaded the same difficulty up again over and over, our changes would be present from previous runs. This could cause unintended side effects such as the map growing potentially exponentially in size.
 
 # Good things to know
 
