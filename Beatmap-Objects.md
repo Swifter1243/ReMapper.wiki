@@ -1,0 +1,58 @@
+# Creating
+
+ReMapper comes with functions to construct beatmap objects that echo the parameters of the class constructor, as well as an optional "shortcut" overload.
+
+For example, let's look at a `Note`. We can either use the overload which echoes the `Note` constructor, which is just an object literal that will initialize the object's fields:
+
+```ts
+rm.note({
+    beat: 3,
+    cutDirection: rm.NoteCut.DOWN
+})
+```
+
+* TIP: Press `Ctrl + Space` to show all of the fields available in the object:
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/08d15c31-b18d-4594-8653-e2e20473da6f)
+
+* TIP: Hover over a written property to get a description of what it does:
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/04b157cd-9e4b-4876-8b77-2d81739b0896)
+
+OR we can use the "shortcut" overload which lets you set objects in the note, in order of relevance:
+
+```ts
+rm.note(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
+```
+
+* TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters of the current overload.
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/aacf87b8-0098-4046-bf0f-18efb29e7023)
+
+# Pushing
+
+Every beatmap object has a `push` function that automatically pushes to the relevant array in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty).
+
+```ts
+note({
+   beat: 3
+}).push()
+```
+
+This function includes a `clone` parameter which determines whether the pushed object will be a copy, by default it is true.
+
+```ts
+const n = note({
+   beat: 3
+})
+n.push() OR n.push(true) // push a copy
+n.beat = 4 // does not effect pushed note
+```
+
+```ts
+const n2 = note({
+   beat: 3
+})
+n2.push(false) // push
+n2.beat = 4 // mutates (changes) pushed note
+```
