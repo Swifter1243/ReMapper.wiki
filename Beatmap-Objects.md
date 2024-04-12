@@ -29,6 +29,8 @@ rm.note(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/aacf87b8-0098-4046-bf0f-18efb29e7023)
 
+These functions only create the object, but do not push them to the difficulty on their own.
+
 # Pushing
 
 Every beatmap object has a `push` function that automatically pushes to the relevant array in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty).
