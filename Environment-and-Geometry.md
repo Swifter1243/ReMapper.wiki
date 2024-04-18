@@ -96,3 +96,30 @@ This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and ev
    * if `number` is undefined, it will resolve to `(|\s\(\d*\))` which accepts any number (`Object (x)`, or no variation at all (`Object`).
    * if `number` is defined, it will resolve to ` \(<number>\)` as a definite variation. If `number` is zero, no variation at all.
 - `verify()` checks if the statement is a valid regex statement, or if it has syntax errors.
+
+# Removal
+
+If you want to clear out a bunch of objects at the start of the map to make way for what you'll be doing, you can use the `rm.environmentRemoval()` function to list a bunch of them out.
+
+It will take an array of strings, as well as a lookup method to construct `Environment` objects with. Their position will be set really far away, which virtually removes them from the scene.
+
+```ts
+// Lookup method not provided, defaults to `Contains`
+rm.environmentRemoval([
+    'Clouds',
+    'Mountains',
+    'WaterRainRipples',
+    'Smoke',
+    'Rail',
+])
+
+// or 
+
+rm.environmentRemoval([
+    'Clouds',
+    'Mountains',
+    'WaterRainRipples',
+    'Smoke',
+    'Rail',
+], 'Contains')
+```
