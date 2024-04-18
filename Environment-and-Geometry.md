@@ -40,7 +40,7 @@ map.geometryMaterials['myMaterial'] = {
 }
 
 rm.geometry({
-    type: 'Cube',
+    type: 'Cube', // This is 'Cube' by default
     material: 'myMaterial'
 }).push()
 ```
@@ -83,7 +83,7 @@ rm.environment({
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
 
-It contains the following members:
+`Regex` contains the following members:
 - `string` the internal string.
 - `rm.regex(initial?: string)` creates the class, contains an optional argument to initialize the contents of the string.
 - `add(string: string)` appends to the internal string.
