@@ -1,0 +1,49 @@
+## If you intend on hopping straight into models, head to the [Model Scene]() page.
+
+# Creating
+
+If you are confused on what Environment statements are, see: https://github.com/Aeroluna/Heck/wiki/Environment
+
+While Heck uses a single array for environment and geometry objects, ReMapper splits them into separate `Environment` and `Geometry` arrays. They are accessible on a `Difficulty`'s `environment` and `geometry` arrays, along with `rawEnvironment` which builds a union array of both. 
+
+(Note: mutating the union array will not reflect the respective arrays in the difficulty!)
+
+## Environment
+
+You can create an environment statement [just like you would normally](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating):
+
+```ts
+rm.environment({
+    id: 'Sun',
+    lookupMethod: 'Contains', // this is "Contains" by default
+    position: [0, 0, 0]
+}).push()
+```
+
+When trying to use the `Regex` lookup method, there are a lot of patterns that can be noticed:
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1d983175-9645-4f10-8129-84fbdd5434c3)
+
+To try to capitalize on these patterns, the `Regex` class can be used to construct a string for an id from function after function. It uses a much easier to read builder pattern:
+
+```ts
+rm.environment({
+    id: rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
+}).push()
+```
+
+This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
+
+It contains the following members:
+- `rm.regex(initial?: string)` creates the class, contains an optional argument to initialize the contents of the string.
+- `string` the internal string.
+- `add(string: string)` appends to the internal string.
+- `end()` returns the final string with `$` appended, which signifies the end of the line in regex.
+- `start()` specifies the start of the string with the end of a previous separator: `"]"`.
+- `separate(index?: number)` handles the `.[x]` part of IDs. 
+   * If `index` is undefined, it will resolve to `\.\[\d*\]` which accepts any number. 
+   * If `index` is defined, it will resolve to `\.\[<index>\]`, as a definite index.
+- `vary(number?: number)` handles the ` (x)` part of IDs.
+   * if `number` is undefined, it will resolve to `(|\s\(\d*\))` which accepts any number (`Object (x)`, or no variation at all (`Object`).
+   * if `number` is defined, it will resolve to ` \(<number>\)` as a definite variation. If `number` is zero, no variation at all.
+- `verify()` checks if the statement is a valid regex statement, or if it has syntax errors.
