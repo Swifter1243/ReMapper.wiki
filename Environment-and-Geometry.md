@@ -101,7 +101,7 @@ This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and ev
 
 If you want to clear out a bunch of objects at the start of the map to make way for what you'll be doing, you can use the `rm.environmentRemoval()` function to list a bunch of them out.
 
-It will take an array of strings, as well as a lookup method to construct `Environment` objects with. Their position will be set really far away, which virtually removes them from the scene.
+It will take an array of strings, as well as a lookup method to construct `Environment` objects with. These objects are automatically pushed to the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Their position will be set really far away, which virtually removes them from the scene.
 
 ```ts
 // Lookup method not provided, defaults to `Contains`
