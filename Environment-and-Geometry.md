@@ -10,7 +10,7 @@ While Heck uses a single array for environment and geometry objects, ReMapper sp
 
 ## Environment
 
-You can create an environment statement [just like you would normally](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating):
+You can create an environment statement [just like you would expect](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating):
 
 ```ts
 rm.environment({
@@ -40,10 +40,10 @@ It contains the following members:
 - `add(string: string)` appends to the internal string.
 - `end()` returns the final string with `$` appended, which signifies the end of the line in regex.
 - `start()` specifies the start of the string with the end of a previous separator: `"]"`.
-- `separate(index?: number)` handles the `.[x]` part of IDs. 
+- `separate(index?: number)` handles the `.[x]` part of IDs (e.g. `Object.[0]Object`).
    * If `index` is undefined, it will resolve to `\.\[\d*\]` which accepts any number. 
    * If `index` is defined, it will resolve to `\.\[<index>\]`, as a definite index.
-- `vary(number?: number)` handles the ` (x)` part of IDs.
+- `vary(number?: number)` handles the ` (x)` part of IDs (e.g. `Object (1)`).
    * if `number` is undefined, it will resolve to `(|\s\(\d*\))` which accepts any number (`Object (x)`, or no variation at all (`Object`).
    * if `number` is defined, it will resolve to ` \(<number>\)` as a definite variation. If `number` is zero, no variation at all.
 - `verify()` checks if the statement is a valid regex statement, or if it has syntax errors.
