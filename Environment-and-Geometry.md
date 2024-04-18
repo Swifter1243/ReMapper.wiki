@@ -20,7 +20,56 @@ rm.environment({
 }).push()
 ```
 
-When trying to use the `Regex` lookup method, there are a lot of patterns that can be noticed:
+## Geometry
+
+A geometry statement is also created similarly:
+```ts
+rm.geometry({
+    type: 'Cube',
+    material: {
+        shader: 'Standard'
+    }
+}).push()
+```
+
+If you are using the same `material` for multiple objects, it is a good idea to make materials like so:
+
+```ts
+map.geometryMaterials['myMaterial'] = {
+    shader: 'Standard'
+}
+
+rm.geometry({
+    type: 'Cube',
+    material: 'myMaterial'
+}).push()
+```
+
+***
+
+`Geometry.lightID` and `Geometry.lightType` will initialize the corresponding properties in the `ILightWithId` component:
+
+```ts
+rm.geometry({
+   lightID: 3,
+   lightType: rm.EventGroup.BACK_LASERS
+})
+
+// equivalent to:
+
+rm.geometry({
+    components: {
+        ILightWithId: {
+            lightID: 3,
+            type: rm.EventGroup.BACK_LASERS
+        }
+    }
+})
+```
+
+# Regex
+
+When trying to use the `Regex` lookup method on `Environment`, there are a lot of patterns that can be noticed:
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1d983175-9645-4f10-8129-84fbdd5434c3)
 
@@ -29,7 +78,7 @@ To try to capitalize on these patterns, the `Regex` class can be used to constru
 ```ts
 rm.environment({
     id: rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
-}).push()
+})
 ```
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
