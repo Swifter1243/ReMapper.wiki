@@ -1,6 +1,6 @@
 # Creating
 
-ReMapper comes with functions to construct beatmap objects that echo the parameters of the class constructor, as well as an optional "shortcut" overload.
+ReMapper comes with functions to construct beatmap objects that echo the parameters of the class constructor, as well as an optional "shortcut" version.
 
 For example, let's look at a `Note`. We can either use the overload which echoes the `Note` constructor, which is just an object literal that will initialize the object's fields:
 
@@ -19,7 +19,7 @@ rm.note({
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/04b157cd-9e4b-4876-8b77-2d81739b0896)
 
-OR we can use the "shortcut" overload which lets you set objects in the note, in order of relevance:
+OR we can use the "shortcut" version which lets you set fields in the note, in order of relevance:
 
 ```ts
 rm.note(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
