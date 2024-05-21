@@ -10,7 +10,7 @@ track: 'track1'
 ```ts
 track: ['track1', 'track2', 'track3'...]
 ```
-The issue with this approach is that it makes it difficult to add or remove tracks. You need to handle the cases where the note may have: 
+The issue with this approach is that it makes it difficult to add or remove tracks. You need to handle the cases where the object may have: 
 - No tracks.
 - One track in the form of a string.
 - Multiple tracks in the form of an array.
