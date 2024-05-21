@@ -1,4 +1,4 @@
-## If you intend on hopping straight into models, head to the [Model Scene]() page.
+## If you intend on hopping straight into models, head to the [Model Scene](Model-Scene) page.
 
 # Creating
 
