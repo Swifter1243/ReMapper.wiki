@@ -6,16 +6,16 @@
 
 ## Keyframe Forms
 
-Keyframes have 2 forms: **Simple** and **Complex**.
+Keyframes have 2 forms: "Simple" and "Complex".
 
-**Simple** is just a static value:
+"Simple" is just a static value:
 ```ts
 animation: {
    position: [0,0,0]
 }
 ```
 
-**Complex** is a collection of values with corresponding times and interpolations:
+"Complex" is a collection of values with corresponding times and interpolations:
 ```ts
 animation: {
    position: [
@@ -53,20 +53,20 @@ const k2 = rm.areKeyframesSimple([[0,0,0,0]]) // false
 
 ## Keyframe Type Groups
 
-There are 3 main groups of keyframe types: Complex, Raw, and Point Definition.
+Keyframe type groups describe what forms of keyframes are allowed. There are 3 main groups of keyframe types: "Complex", "Raw", and "Point Definition".
 
-**Complex** keyframes are always an array of complex keyframes [as described above](Keyframes#keyframe-forms).
+"Complex" keyframes are always an array of complex keyframes [as described above](Keyframes#keyframe-forms).
 ```ts
 const k1: rm.ComplexKeyframesAny = [[0,0,0,0]]
 ```
 
-**Raw** keyframes are complex keyframes and simple keyframes.
+"Raw" keyframes are complex keyframes and simple keyframes.
 ```ts
 const k1: rm.RawKeyframesAny = [[0,0,0,0]]
 const k2: rm.RawKeyframesAny = [0,0,0]
 ```
 
-**Point Definition** keyframes are complex keyframes, simple keyframes, and a string for a point definition.
+"Point Definition" keyframes are complex keyframes, simple keyframes, and a string for a point definition.
 ```ts
 const k1: rm.PointDefinitionAny = [[0,0,0,0]]
 const k2: rm.PointDefinitionAny = [0,0,0]
@@ -74,3 +74,27 @@ const k3: rm.PointDefinitionAny = 'definition'
 ```
 
 * Note: There is no "simple" type group because that ends up just being the tuple itself. E.g. `SimpleKeyframesVec3` would end up just being `Vec3`.
+
+## Keyframe Tuples
+
+A keyframe "tuple" describes how many values are being animated. There are 4 types of keyframe tuples: "Linear", "Vec3", "Vec4", and "Any"
+
+"Linear" keyframes animate only one value. (e.g. dissolve)
+```ts
+const k1: rm.RawKeyframesLinear = [[0,0]]
+const k2: rm.RawKeyframesLinear = [0]
+```
+
+"Vec3" keyframes animate three values. (e.g. position)
+```ts
+const k1: rm.RawKeyframesVec3 = [[0,0,0,0]]
+const k2: rm.RawKeyframesVec3 = [0,0,0]
+```
+
+"Vec4" keyframes animate four values. (e.g. color)
+```ts
+const k1: rm.RawKeyframesVec4 = [[0,0,0,0,0]]
+const k2: rm.RawKeyframesVec4 = [0,0,0,0]
+```
+
+"Any" keyframes allow all of these. Examples are [above](Keyframes#keyframe-type-groups)
