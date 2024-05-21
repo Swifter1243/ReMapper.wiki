@@ -10,7 +10,7 @@ Code
 - [Notemods](Notemods)
 - [Environment and Geometry](Environment-and-Geometry)
 - [Tracks and Animation](Tracks-and-Animation)
-- [Keyframe Types](Keyframe-Types)
+- [Keyframes](Keyframes)
 - [Lighting](Lighting)
 - [Fog](Fog)
 - [Model Scene](Model-Scene)
