@@ -40,7 +40,7 @@ rm.note({
 
 # Point Definitions
 
-`rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data just like usual:
+`rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data:
 ```ts
 map.pointDefinitions['Blue To Red'] = [
     [0, 0, 1, 0, 0],
