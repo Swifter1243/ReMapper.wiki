@@ -15,6 +15,7 @@ map.allNotes.forEach(note => {
 
 map.save();
 ```
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1215e79b-2ac4-4978-b566-04012978c66f)
 
 The advantage of this approach is that you get a clean slate for your effects every time you run your script. If we for example loaded the same difficulty up again over and over, our changes would be present from previous runs. This could cause unintended side effects such as the map growing potentially exponentially in size.
 
