@@ -142,7 +142,7 @@ const k: rm.RuntimeRawKeyframesVec3 = [
 ]
 ```
 
-If you have keyframes that are typed as runtime but you want to perform logic on them as if they were non-runtime, you can use `rm.areKeyframesRuntime`.
+If you have keyframes that are typed as runtime but you want to perform logic on them as if they were non-runtime, you can use `rm.areKeyframesRuntime` to check and then downcast.
 ```ts
 const k: rm.RuntimeRawKeyframesVec3 = [0, 0, 0]
 
