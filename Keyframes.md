@@ -55,18 +55,18 @@ const k2 = rm.areKeyframesSimple([[0,0,0,0]]) // false
 
 Keyframe type groups describe what forms of keyframes are allowed. There are 3 main groups of keyframe types: "Complex", "Raw", and "Point Definition".
 
-"Complex" keyframes are always an array of complex keyframes [as described above](Keyframes#keyframe-forms).
+"Complex" keyframes allow complex keyframes [as described above](Keyframes#keyframe-forms).
 ```ts
 const k1: rm.ComplexKeyframesAny = [[0,0,0,0]]
 ```
 
-"Raw" keyframes are complex keyframes and simple keyframes.
+"Raw" keyframes allow complex keyframes and simple keyframes.
 ```ts
 const k1: rm.RawKeyframesAny = [[0,0,0,0]]
 const k2: rm.RawKeyframesAny = [0,0,0]
 ```
 
-"Point Definition" keyframes are complex keyframes, simple keyframes, and a string for a point definition.
+"Point Definition" keyframes allow complex keyframes, simple keyframes, and a string for a point definition.
 ```ts
 const k1: rm.PointDefinitionAny = [[0,0,0,0]]
 const k2: rm.PointDefinitionAny = [0,0,0]
