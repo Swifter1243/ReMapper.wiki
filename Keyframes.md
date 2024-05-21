@@ -41,6 +41,7 @@ const k2 = rm.complexifyKeyframes([[0,0,0,1]]) // [[0,0,0,1]]
 const k1 = rm.simplifyKeyframes([0,0,0]) // [0,0,0]
 const k2 = rm.simplifyKeyframes([[0,0,0,0]]) // [0,0,0]
 const k3 = rm.simplifyKeyframes([[0,0,0,1]]) // [[0,0,0,1]]
+const k4 = rm.simplifyKeyframes([[0,0,0,0],[0,0,0,1]]) // [[0,0,0,0],[0,0,0,1]]
 ```
 
 ***
@@ -57,18 +58,18 @@ Keyframe type groups describe what forms of keyframes are allowed. There are 3 m
 
 "Complex" keyframes are always an array of complex keyframes [as described above](Keyframes#keyframe-forms).
 ```ts
-const k1: rm.ComplexKeyframesAny = [[0,0,0,0]]
+const k1: rm.ComplexKeyframesAny = [[0,0,0,0],[0,0,0,1]]
 ```
 
 "Raw" keyframes are complex keyframes and simple keyframes.
 ```ts
-const k1: rm.RawKeyframesAny = [[0,0,0,0]]
+const k1: rm.RawKeyframesAny = [[0,0,0,0],[0,0,0,1]]
 const k2: rm.RawKeyframesAny = [0,0,0]
 ```
 
 "Point Definition" keyframes are complex keyframes, simple keyframes, and a string for a point definition.
 ```ts
-const k1: rm.PointDefinitionAny = [[0,0,0,0]]
+const k1: rm.PointDefinitionAny = [[0,0,0,0],[0,0,0,1]]
 const k2: rm.PointDefinitionAny = [0,0,0]
 const k3: rm.PointDefinitionAny = 'definition'
 ```
