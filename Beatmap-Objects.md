@@ -25,7 +25,7 @@ OR we can use the "shortcut" version which lets you set fields in the note, in o
 rm.note(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 ```
 
-* TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters of the current overload.
+* TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters of the current overload. Use arrow keys to navigate different overloads.
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/aacf87b8-0098-4046-bf0f-18efb29e7023)
 
