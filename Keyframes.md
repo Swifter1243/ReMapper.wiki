@@ -66,7 +66,7 @@ const k1: rm.RawKeyframesAny = [[0,0,0,0]]
 const k2: rm.RawKeyframesAny = [0,0,0]
 ```
 
-"Point Definition" keyframes allow complex keyframes, simple keyframes, and a string for a point definition.
+"Point Definition" keyframes allow complex keyframes, simple keyframes, and strings for a point definitions.
 ```ts
 const k1: rm.PointDefinitionAny = [[0,0,0,0]]
 const k2: rm.PointDefinitionAny = [0,0,0]
