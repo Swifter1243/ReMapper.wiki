@@ -60,7 +60,7 @@ Keyframe type groups describe what forms of keyframes are allowed. There are 4 m
 const k1: rm.ComplexKeyframesAny = [[0,0,0,0,'easeOutExpo']]
 ```
 
-"Inner" keyframes allow a single inner keyframe of complex keyframes.
+"Inner" keyframes allow a single inner keyframe from complex keyframes.
 ```ts
 const k1: rm.InnerKeyframeAny = [0,0,0,0,'easeOutExpo']
 ```
