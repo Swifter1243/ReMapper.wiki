@@ -17,7 +17,7 @@ The issue with this approach is that it makes it difficult to add or remove trac
 
 Instead, every gameplay object in ReMapper has the `rm.Track` class as the `track` property. It has the goal of simplifying these cases and has the following members:
 - `add(value: rm.TrackValue)` Takes in a string or array of strings and adds them to the class.
-- `remove(value: rm.TrackValue)` Takes in a string or array of strings and removes existing strings that match from the class.
+- `remove(value: rm.TrackValue)` Takes in a string or array of strings and removes existing tracks that match from the class.
 - `array()` Returns all of the tracks as an array no matter what. If there are no tracks, an empty array is returned.
 - `has(value: rm.TrackValue)` Takes in a string or array of strings and checks if they exist in the class.
 - `some(condition: (track: string) => boolean)` Takes in a function to run on each track and returns true if one of the tracks in the class cause the function to return true.
