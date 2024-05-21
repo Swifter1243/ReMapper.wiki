@@ -53,22 +53,27 @@ const k2 = rm.areKeyframesSimple([[0,0,0,0]]) // false
 
 ## Keyframe Type Groups
 
-Keyframe type groups describe what forms of keyframes are allowed. There are 3 main groups of keyframe types: "Complex", "Raw", and "Point Definition".
+Keyframe type groups describe what forms of keyframes are allowed. There are 4 main groups of keyframe types: "Complex", "Inner", "Raw", and "Point Definition".
 
 "Complex" keyframes allow complex keyframes [as described above](Keyframes#keyframe-forms).
 ```ts
-const k1: rm.ComplexKeyframesAny = [[0,0,0,0]]
+const k1: rm.ComplexKeyframesAny = [[0,0,0,0,'easeOutExpo']]
+```
+
+"Inner" keyframes allow a single inner keyframe of complex keyframes.
+```ts
+const k1: rm.InnerKeyframeAny = [0,0,0,0,'easeOutExpo']
 ```
 
 "Raw" keyframes allow complex keyframes and simple keyframes.
 ```ts
-const k1: rm.RawKeyframesAny = [[0,0,0,0]]
+const k1: rm.RawKeyframesAny = [[0,0,0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesAny = [0,0,0]
 ```
 
 "Point Definition" keyframes allow complex keyframes, simple keyframes, and strings for a point definitions.
 ```ts
-const k1: rm.PointDefinitionAny = [[0,0,0,0]]
+const k1: rm.PointDefinitionAny = [[0,0,0,0,'easeOutExpo']]
 const k2: rm.PointDefinitionAny = [0,0,0]
 const k3: rm.PointDefinitionAny = 'definition'
 ```
@@ -81,19 +86,19 @@ A keyframe "tuple" describes how many values are being animated. There are 4 typ
 
 "Linear" keyframes animate only one value. (e.g. dissolve)
 ```ts
-const k1: rm.RawKeyframesLinear = [[0,0]]
+const k1: rm.RawKeyframesLinear = [[0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesLinear = [0]
 ```
 
 "Vec3" keyframes animate three values. (e.g. position)
 ```ts
-const k1: rm.RawKeyframesVec3 = [[0,0,0,0]]
+const k1: rm.RawKeyframesVec3 = [[0,0,0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesVec3 = [0,0,0]
 ```
 
 "Vec4" keyframes animate four values. (e.g. color)
 ```ts
-const k1: rm.RawKeyframesVec4 = [[0,0,0,0,0]]
+const k1: rm.RawKeyframesVec4 = [[0,0,0,0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesVec4 = [0,0,0,0]
 ```
 
@@ -117,11 +122,10 @@ const k2: rm.KeyframeValuesUnsafe = [0,0,'easeOutExpo',0] // no error
 
 ***
 
-There are also complex and single versions:
+There are also complex and inner versions:
 ```ts
 const k: rm.ComplexKeyframeValuesUnsafe = [[0,'easeInBack',0]] 
 ```
 ```ts
-const k: rm.SingleKeyframeValuesUnsafe = [0,'easeInBack',0]
+const k: rm.InnerKeyframeValuesUnsafe = [0,'easeInBack',0]
 ```
-* Note: Notice how they're called "Single" but not "Simple". This distinguishes that they're targetting a single keyframe within an array of complex keyframes `[..., t]`, as opposed to a simple keyframe `[...]`.
