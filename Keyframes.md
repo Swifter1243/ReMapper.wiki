@@ -98,3 +98,30 @@ const k2: rm.RawKeyframesVec4 = [0,0,0,0]
 ```
 
 "Any" keyframes allow all of these. Examples are [above](Keyframes#keyframe-type-groups).
+
+## Unsafe Keyframes
+
+Unsafe keyframe types don't enforce the length of keyframes or whether keyframe flags (e.g. easings, splines) are at the end of the values.
+
+Here we have keyframes with inconsistent length, which is illegal:
+```ts
+const k1: rm.RawKeyframesLinear = [[0,0],[0,0,0]] // error
+const k2: rm.KeyframeValuesUnsafe = [[0,0],[0,0,0]] // no error
+```
+
+Here we have a keyframe flag before the final value, which is illegal:
+```ts
+const k1: rm.RawKeyframesAny = [0,0,'easeOutExpo',0] // error
+const k2: rm.KeyframeValuesUnsafe = [0,0,'easeOutExpo',0] // no error
+```
+
+***
+
+There are also complex and single versions:
+```ts
+const k: rm.ComplexKeyframeValuesUnsafe = [[0,'easeInBack',0]] 
+```
+```ts
+const k: rm.SingleKeyframeValuesUnsafe = [0,'easeInBack',0]
+```
+* Note: Notice how they're called "Single" but not "Simple". This distinguishes that they're targetting a single keyframe within an array of complex keyframes `[..., t]`, as opposed to a simple keyframe `[...]`.
