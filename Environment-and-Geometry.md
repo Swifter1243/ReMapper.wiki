@@ -15,7 +15,7 @@ You can create an environment statement [just like you would expect](https://git
 ```ts
 rm.environment({
     id: 'Sun',
-    lookupMethod: 'Contains', // this is "Contains" by default
+    lookupMethod: 'Contains', // lookupMethod is "Contains" by default
     position: [0, 0, 0]
 }).push()
 ```
@@ -40,7 +40,7 @@ map.geometryMaterials['myMaterial'] = {
 }
 
 rm.geometry({
-    type: 'Cube', // This is 'Cube' by default
+    type: 'Cube', // type is 'Cube' by default
     material: 'myMaterial'
 }).push()
 ```
@@ -83,9 +83,7 @@ rm.environment({
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
 
-The `rm.regex()` function creates an `rm.Regex` class. It has an optional parameter to initialize the string.
-
-`rm.Regex` contains the following members:
+The `rm.regex()` function creates an `rm.Regex` class. It has an optional parameter to initialize the string. `rm.Regex` contains the following members:
 - `string` the internal string.
 - `add(string: string)` appends to the internal string.
 - `end()` returns the final string with `$` appended, which signifies the end of the line in regex.
