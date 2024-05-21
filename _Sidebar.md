@@ -11,6 +11,7 @@ Code
 - [Tracks and Animation](Tracks-and-Animation)
 - [Keyframe Types](Keyframe-Types)
 - [Lighting](Lighting)
+- [Fog](Fog)
 - [Notemods](Notemods)
 - [Model Scene](Model-Scene)
 - [Cache System](Cache-System)
