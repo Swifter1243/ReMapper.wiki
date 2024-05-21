@@ -55,7 +55,7 @@ const k2 = rm.areKeyframesSimple([[0,0,0,0]]) // false
 
 Keyframe type groups describe what forms of keyframes are allowed. There are 4 main groups of keyframe types: "Complex", "Inner", "Raw", and "Point Definition".
 
-"Complex" keyframes allow complex keyframes [as described above](Keyframes#keyframe-forms).
+"Complex" keyframes allow complex keyframes [as described above](#keyframe-forms).
 ```ts
 const k1: rm.ComplexKeyframesVec3 = [[0,0,0,0,'easeOutExpo']]
 ```
@@ -132,7 +132,7 @@ const k: rm.InnerKeyframeValuesUnsafe = [0,'easeInBack',0]
 
 ## Runtime Keyframes
 
-Because of the [modifier system](https://github.com/Aeroluna/Heck/wiki/Modifiers), keyframes can reference values that won't be evaluated until runtime. This makes it impossible to perform certain operations on them such as [getting values at a given time]().
+Because of the [modifier system](https://github.com/Aeroluna/Heck/wiki/Modifiers), keyframes can reference values that won't be evaluated until runtime. This makes it impossible to perform certain operations on them such as [getting values at a given time](#get-values-at-time).
 
 In order to distinguish these types of keyframes, "Runtime" can be appended to any of the keyframe types:
 ```ts
@@ -151,4 +151,27 @@ if (rm.areKeyframesRuntime(k)) {
     const values = rm.getValuesAtTime('position', absoluteK, 0)
     console.log(values)
 }
+```
+
+# Tools
+
+## Get Values At Time
+You can use `rm.getKeyframeValuesAtTime` to get the values of keyframes at a given time in the animation. The property being animated must be provided as it's important to the context of how the keyframes should be interpolated.
+```ts
+const k: rm.RawKeyframesVec3 = [
+    [0, 300, 0, 0],
+    [0, 0, 0, 1],
+]
+
+const values = rm.getKeyframeValuesAtTime('position', k, 0.5) // [0, 150, 0]
+```
+
+Notice how using `rotation` instead causes a spherical interpolation between -180 and 180.
+```ts
+const k: rm.RawKeyframesVec3 = [
+    [0, 300, 0, 0], // interpreted as the coterminal angle -60
+    [0, 0, 0, 1],
+]
+
+const values = rm.getKeyframeValuesAtTime('rotation', k, 0.5) // [0, -30, 0]
 ```
