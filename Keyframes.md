@@ -129,3 +129,26 @@ const k: rm.ComplexKeyframeValuesUnsafe = [[0,'easeInBack',0]]
 ```ts
 const k: rm.InnerKeyframeValuesUnsafe = [0,'easeInBack',0]
 ```
+
+## Runtime Keyframes
+
+Because of the [modifier system](https://github.com/Aeroluna/Heck/wiki/Modifiers), keyframes can reference values that won't be evaluated until runtime. This makes it impossible to perform certain operations on them such as [getting values at a given time]().
+
+In order to distinguish these types of keyframes, "Runtime" can be appended to any of the keyframe types:
+```ts
+const k: rm.RuntimeRawKeyframesVec3 = [
+    ['baseHeadLocalPosition', [0, 0, 100, 'opMul'], 0],
+    ['baseHeadLocalPosition', 1],
+]
+```
+
+If you have keyframes that are typed as runtime but you want to perform logic on them as if they were non-runtime, you can use `areKeyframesRuntime`.
+```ts
+const k: rm.RuntimeRawKeyframesVec3 = [0, 0, 0]
+
+if (rm.areKeyframesRuntime(k)) {
+    const absoluteK = k as rm.RawKeyframesVec3
+    const values = rm.getValuesAtTime('position', absoluteK, 0)
+    console.log(values)
+}
+```
