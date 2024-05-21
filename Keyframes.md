@@ -155,6 +155,35 @@ if (rm.areKeyframesRuntime(k)) {
 
 # Tools
 
+## Get/Set Values
+Get/Set the values (`[...]` in `[..., t]`) of an inner keyframe.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeValues(k) // [1, 2, 3]
+
+rm.setKeyframeValues(k, [0, 0, 0])
+// k = [0, 0, 0, 0, 'easeInExpo']
+```
+
+## Get/Set Keyframe Time
+Get/Set the time (`t` in `[..., t]`) of an inner keyframe.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeTime(k) // 0
+
+rm.setKeyframeTime(k, 0.5)
+// k = [1, 2, 3, 0.5, 'easeInExpo']
+```
+
+You can also get the index of the time.
+```ts
+const k1: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeTimeIndex(k1) // 3
+
+const k2: rm.InnerKeyframeLinear = [1, 0, 'easeInExpo']
+rm.getKeyframeTimeIndex(k2) // 1
+```
+
 ## Get Values At Time
 You can use `rm.getKeyframeValuesAtTime` to get the values of keyframes at a given time in the animation. The property being animated must be provided as it's important to the context of how the keyframes should be interpolated.
 ```ts
