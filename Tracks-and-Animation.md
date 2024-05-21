@@ -1,0 +1,39 @@
+## This guide refers to Heck's [Animation](https://github.com/Aeroluna/Heck/wiki/Animation) schema.
+
+# Tracks
+
+Did you know Heck's track system supports more than one track? It can be in the form of either a string or an array of strings.
+
+```ts
+track: 'track1'
+```
+```ts
+track: ['track1', 'track2', 'track3'...]
+```
+The issue with this approach is that it makes it difficult to add or remove tracks. You need to handle the cases where the note may have: 
+- No tracks.
+- One track in the form of a string.
+- Multiple tracks in the form of an array.
+
+Instead, every gameplay object in ReMapper has the `rm.Track` class as the `track` property. It has the goal of simplifying these cases and has the following members:
+- `add(value: rm.TrackValue)` Takes in a string or array of strings, and adds them to the class.
+- `remove(value: rm.TrackValue)` Takes in a string or array of strings, and removes existing strings that match from the class.
+- `array()` Returns all of the tracks as an array no matter what. If there are no tracks, an empty array is returned.
+- `has(value: rm.TrackValue)` Takes in a string or array of strings, and checks if they exist in the class.
+- `some(condition: (track: string) => boolean)` Takes in a function to run on each string and returns true if one of the members in the class cause the function to return true.
+- `value` The raw value of the track. It could be undefined, a string, or an array of strings.
+
+Example usage could be like so:
+```ts
+// safely adds a new track to every note between beat 20 and 0
+rm.notesBetween(0, 20, note => {
+   note.track.add('introNote')
+})
+```
+
+Also keep in mind that the `rm.Track` does not appear as the type of `track` in the object constructor ([more info](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating)). Instead it is typed with `rm.TrackValue?`.
+```ts
+rm.note({
+   track: 'myTrack' // can be undefined, string, or string[]
+}).push()
+```
