@@ -1,4 +1,4 @@
-## This guide refers to Heck's [Animation](https://github.com/Aeroluna/Heck/wiki/Animation) schema.
+## This guide builds upon Heck's [Animation](https://github.com/Aeroluna/Heck/wiki/Animation) schema, which you should read first.
 
 # Tracks
 
