@@ -83,9 +83,10 @@ rm.environment({
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
 
-`Regex` contains the following members:
+The `rm.regex()` function creates an `rm.Regex` class. It has an optional parameter to initialize the string.
+
+`rm.Regex` contains the following members:
 - `string` the internal string.
-- `rm.regex(initial?: string)` creates the class, contains an optional argument to initialize the contents of the string.
 - `add(string: string)` appends to the internal string.
 - `end()` returns the final string with `$` appended, which signifies the end of the line in regex.
 - `start()` specifies the start of the string with the end of a previous separator: `"]"`.
