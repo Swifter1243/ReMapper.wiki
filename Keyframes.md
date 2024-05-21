@@ -24,6 +24,8 @@ animation: {
 }
 ```
 
+***
+
 In order to easily switch between them, `rm.complexifyKeyframes` and `rm.simplifyKeyframes` exist.
 
 `complexifyKeyframes` will take simple keyframes and make a homogeneous complex array by adding a `t` value of 0. If the keyframes are already complex, nothing happens.
@@ -38,6 +40,8 @@ const k1 = rm.simplifyKeyframes([0,0,0]) // [0,0,0]
 const k2 = rm.simplifyKeyframes([[0,0,0,0]]) // [0,0,0]
 const k3 = rm.simplifyKeyframes([[0,0,0,1]]) // [[0,0,0,1]]
 ```
+
+***
 
 You can check if keyframes are simple or complex with `rm.areKeyframesSimple`
 ```ts
