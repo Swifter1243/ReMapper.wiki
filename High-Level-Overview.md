@@ -34,7 +34,16 @@ map.require("Noodle Extensions", false) // to remove Noodle Extensions requireme
 This example works verbatim for the `Difficulty.suggest` function.
 
 ### Beatmap Version
-ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. By default the example provided expects beatmap V3. To load any beatmap version, use the `rm.readDifficulty` function instead. Though it doesn't hurt to be explicit!
+ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. 
+
+```ts
+const map = await rm.readDifficultyV2("<input>", "<output>")
+```
+```ts
+const map = await.rm.readDifficultyV3("<input>", "<output>")
+```
+
+To load any beatmap version, use the `rm.readDifficulty` function instead. Though it doesn't hurt to be explicit!
 
 ```ts
 const map = await rm.readDifficulty("<input>", "<output>")
