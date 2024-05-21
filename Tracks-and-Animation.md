@@ -26,15 +26,15 @@ Instead, every gameplay object in ReMapper has the `rm.Track` class as the `trac
 Example usage could be like so:
 ```ts
 // safely adds a new track to every note between beat 20 and 0
-rm.notesBetween(0, 20, note => {
-   note.track.add('introNote')
+rm.allNotesBetween(0, 20, (note) => {
+    note.track.add('introNote')
 })
 ```
 
 Also keep in mind that the `rm.Track` does not appear as the type of `track` in the object constructor ([more info](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating)). Instead it is typed with `rm.TrackValue?`.
 ```ts
 rm.note({
-   track: 'myTrack' // can be undefined, string, or string[]
+    track: 'myTrack', // can be undefined, string, or string[]
 }).push()
 ```
 
@@ -43,14 +43,47 @@ rm.note({
 `rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data just like usual:
 ```ts
 map.pointDefinitions['Blue To Red'] = [
-   [0,0,1,0,0],
-   [1,0,0,0,1]
+    [0, 0, 1, 0, 0],
+    [1, 0, 0, 0, 1],
 ]
 
 rm.note({
-   animation: {
-      color: 'Blue To Red'
-   }
+    animation: {
+        color: 'Blue To Red',
+    },
 }).push()
 ```
+
+# Individual Path Animation
+
+Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
+```ts
+rm.note({
+    animation: {
+       offsetPosition: [
+          [0, 10, 0, 0],
+          [0, 0, 0, 0.5]
+       ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
+    }
+}).push()
+```
+
+# Events
+
+All animation events from Heck are implemented, but with the animated properties extracted to an `animation` object. Here's an example of AnimateTrack:
+```ts
+rm.animateTrack({
+    beat: 3,
+    duration: 2,
+    track: 'myTrack',
+    animation: {
+        color: [
+            [0, 0, 0, 0, 1],
+            [1, 1, 1, 0, 1],
+        ],
+    },
+}).push()
+```
+Note: Any custom event types are exposed in `rm.CustomEventInternals` incase you need them.
+
 
