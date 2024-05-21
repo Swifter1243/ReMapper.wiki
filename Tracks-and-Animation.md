@@ -37,3 +37,20 @@ rm.note({
    track: 'myTrack' // can be undefined, string, or string[]
 }).push()
 ```
+
+# Point Definitions
+
+`rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data just like usual:
+```ts
+map.pointDefinitions['Blue To Red'] = [
+   [0,0,1,0,0],
+   [1,0,0,0,1]
+]
+
+rm.note({
+   animation: {
+      color: 'Blue To Red'
+   }
+}).push()
+```
+
