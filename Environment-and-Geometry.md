@@ -53,7 +53,7 @@ rm.geometry({
 rm.geometry({
    lightID: 3,
    lightType: rm.EventGroup.BACK_LASERS
-})
+}).push()
 
 // equivalent to:
 
@@ -64,7 +64,7 @@ rm.geometry({
             type: rm.EventGroup.BACK_LASERS
         }
     }
-})
+}).push()
 ```
 
 # Regex
@@ -78,7 +78,7 @@ To try to capitalize on these patterns, the `Regex` class can be used to constru
 ```ts
 rm.environment({
     id: rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
-})
+}).push()
 ```
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
