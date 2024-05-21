@@ -57,25 +57,25 @@ Keyframe type groups describe what forms of keyframes are allowed. There are 4 m
 
 "Complex" keyframes allow complex keyframes [as described above](Keyframes#keyframe-forms).
 ```ts
-const k1: rm.ComplexKeyframesAny = [[0,0,0,0,'easeOutExpo']]
+const k1: rm.ComplexKeyframesVec3 = [[0,0,0,0,'easeOutExpo']]
 ```
 
 "Inner" keyframes allow a single inner keyframe from complex keyframes.
 ```ts
-const k1: rm.InnerKeyframeAny = [0,0,0,0,'easeOutExpo']
+const k1: rm.InnerKeyframeVec3 = [0,0,0,0,'easeOutExpo']
 ```
 
 "Raw" keyframes allow complex keyframes and simple keyframes.
 ```ts
-const k1: rm.RawKeyframesAny = [[0,0,0,0,'easeOutExpo']]
-const k2: rm.RawKeyframesAny = [0,0,0]
+const k1: rm.RawKeyframesVec3 = [[0,0,0,0,'easeOutExpo']]
+const k2: rm.RawKeyframesVec3 = [0,0,0]
 ```
 
 "Point Definition" keyframes allow complex keyframes, simple keyframes, and strings for a point definitions.
 ```ts
-const k1: rm.PointDefinitionAny = [[0,0,0,0,'easeOutExpo']]
-const k2: rm.PointDefinitionAny = [0,0,0]
-const k3: rm.PointDefinitionAny = 'definition'
+const k1: rm.PointDefinitionVec3 = [[0,0,0,0,'easeOutExpo']]
+const k2: rm.PointDefinitionVec3 = [0,0,0]
+const k3: rm.PointDefinitionVec3 = 'definition'
 ```
 
 * Note: There is no "simple" type group because that ends up just being the tuple itself. E.g. `SimpleKeyframesVec3` would end up just being `Vec3`.
@@ -102,7 +102,7 @@ const k1: rm.RawKeyframesVec4 = [[0,0,0,0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesVec4 = [0,0,0,0]
 ```
 
-"Any" keyframes allow all of these. Examples are [above](Keyframes#keyframe-type-groups).
+"Any" keyframes allow all of these.
 
 ## Unsafe Keyframes
 
