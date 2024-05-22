@@ -32,13 +32,13 @@ animation: {
 
 In order to easily switch between them, `rm.complexifyKeyframes` and `rm.simplifyKeyframes` exist.
 
-`complexifyKeyframes` will take simple keyframes and make a homogeneous complex array by adding a `t` value of 0. If the keyframes are already complex, nothing happens.
+`complexifyKeyframes` will take simple keyframes and returns a homogeneous complex array by adding a `t` value of 0. If the keyframes are already complex, the original array is returned.
 ```ts
 rm.complexifyKeyframes([0,0,0]) // [[0,0,0,0]]
 rm.complexifyKeyframes([[0,0,0,1]]) // [[0,0,0,1]]
 ```
 
-`simplifyKeyframes` will take complex keyframes and attempt to simplify them. If they can't be simplified, nothing happens.
+`simplifyKeyframes` will take complex keyframes and attempt to simplify them. If they can't be simplified, the original array is returned.
 ```ts
 rm.simplifyKeyframes([0,0,0]) // [0,0,0]
 rm.simplifyKeyframes([[0,0,0,0]]) // [0,0,0]
