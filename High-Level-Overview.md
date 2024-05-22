@@ -4,7 +4,7 @@ ReMapper is based around an input/output difficulty system.
 
 Essentially the idea is, you will have an input difficulty, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](#multi-difficulty-visualseffects))
 
-Your script will then import this difficulty and modify it. After you're done, the `Difficulty.save` function will save the result to your output difficulty. Let's say, `ExpertPlusStandard.dat`. 
+Your script will then import this difficulty and modify it. After you're done, the `AbstractDifficulty.save` function will save the result to your output difficulty. Let's say, `ExpertPlusStandard.dat`. 
 
 ```ts
 const map = await rm.readDifficultyV3("ExpertPlusNoArrows", "ExpertPlusStandard");
@@ -31,7 +31,7 @@ map.require("Noodle Extensions")
 map.require("Noodle Extensions", false) // to remove Noodle Extensions requirement, we specify an optional parameter for whether it will be required or not.
 
 ```
-This example works verbatim for the `Difficulty.suggest` function.
+This example works verbatim for the `AbstractDifficulty.suggest` function.
 
 ### Beatmap Version
 ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. 
@@ -50,7 +50,7 @@ const map = await rm.readDifficulty("<input>", "<output>")
 ```
 
 ### Active Difficulty
-When a `Difficulty` is created, it sets ReMapper's internal `activeDifficulty` to itself. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
+When a `readDifficulty` function is called, it sets ReMapper's internal `activeDifficulty` to the difficulty it creates. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
 
 ```ts
 rm.note().push() // this pushes to the `notes` array of `activeDifficulty`
@@ -111,7 +111,7 @@ const finishedModel = await model // declare that you're waiting for "model" to 
 
 * This is **NOT** multithreading! Everything is still a single thread, it's just that read/write requests are not CPU bound, so they can happen simultaneously. JS will simply prioritize what code to process depending on when requests are done.
 
-Why this is important, is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `Difficulty.save`, `ModelScene.static`, `ModelScene.animate`, or even `rm.readDifficulty`.
+Why this is important, is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `AbstractDifficulty.save`, `ModelScene.static`, `ModelScene.animate`, or even `rm.readDifficulty`.
 
 This usually won't matter, but a good example is if you were trying to access the scene data on a `ModelScene` before the scene has finished, because it's waiting on files to be grabbed. You'd need to tell your code to wait for the scene to finish before it can access anything.
 
@@ -123,4 +123,4 @@ await staticPromise // tell code to wait for scene to finish
 scene.objectInfo // guaranteed to be initialized
 ```
 
-Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field. The `Difficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
+Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field. The `AbstractDifficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
