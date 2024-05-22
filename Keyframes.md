@@ -207,7 +207,7 @@ rm.setKeyframeEasing(k, 'easeInBounce')
 // k = [1, 2, 3, 0, 'easeInBounce']
 ```
 
-This example works verbatim for `rm.getKeyframeSpline` and `rm.setKeyframeSpline`. It works similarly for `rm.setKeyframeHSVLerp` and `rm.getKeyframeHSVLerp`, but it uses a boolean value since it's either there or it's not.
+This example works verbatim for `rm.getKeyframeSpline`. It works similarly for `rm.setKeyframeHSVLerp` and `rm.getKeyframeHSVLerp`, but it uses a boolean value since it's either there or it's not.
 
 ***
 Get/Set a flag on a keyframe. This can be easings, splines, HSVlerp, or anything else that ends up being a thing.
