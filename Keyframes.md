@@ -73,7 +73,7 @@ const k1: rm.RawKeyframesVec3 = [[0,0,0,0,'easeOutExpo']]
 const k2: rm.RawKeyframesVec3 = [0,0,0]
 ```
 
-"Point Definition" keyframes allow complex keyframes, simple keyframes, and strings for a point definitions.
+"Point Definition" keyframes allow complex keyframes, simple keyframes, and strings for point definitions.
 ```ts
 const k1: rm.PointDefinitionVec3 = [[0,0,0,0,'easeOutExpo']]
 const k2: rm.PointDefinitionVec3 = [0,0,0]
