@@ -1,3 +1,5 @@
+## This guide is based on the [Point Definition](https://github.com/Aeroluna/Heck/wiki/Animation#point-definitions) section of the Heck schema.
+
 # Keyframe Definitions
 
 "Keyframes" refer to a collection of data describing how values change over time on an object. For example, all properties inside of the `animation` property on an [individual path animation](Tracks-and-Animation#individual-path-animation) are a collection of keyframes. 
