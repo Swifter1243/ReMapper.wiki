@@ -2,7 +2,7 @@
 
 ReMapper is based around an input/output difficulty system.
 
-Essentially the idea is, you will have an input difficulty, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](multi-difficulty-visualseffects))
+Essentially the idea is, you will have an input difficulty, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](#multi-difficulty-visualseffects))
 
 Your script will then import this difficulty and modify it. After you're done, the `Difficulty.save` function will save the result to your output difficulty. Let's say, `ExpertPlusStandard.dat`. 
 
