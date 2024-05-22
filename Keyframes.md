@@ -153,7 +153,7 @@ if (rm.areKeyframesRuntime(k)) {
 }
 ```
 
-# Tools
+# Manipulation
 
 ## Get/Set Values
 Get/Set the values (`[...]` in `[..., t]`) of an inner keyframe.
