@@ -80,7 +80,10 @@ rm.environment({
 }).push()
 ```
 
-This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
+This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to:
+```
+LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$
+```
 
 ***
 
