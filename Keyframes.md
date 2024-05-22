@@ -269,3 +269,27 @@ const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
 rm.getKeyframeFlagIndex(k, 'ease', true) // -1
 rm.getKeyframeFlagIndex(k, 'ease', false) // 4
 ```
+
+## Iterate Keyframes
+`rm.iterateKeyframes` will let you manipulate individual elements of each keyframe without worrying about if they're simple or complex.
+```ts
+const k1: rm.RawKeyframesVec3 = [1, 2, 3]
+rm.iterateKeyframes(k1, (x) => {
+    x[1] = 4
+})
+// k1 = [1, 4, 3]
+
+const k2: rm.RawKeyframesVec3 = [[1, 2, 3, 0], [0, 0, 0, 1]]
+rm.iterateKeyframes(k2, (x) => {
+    x[1] = 4
+})
+// k2 = [[1, 4, 3, 0], [0, 4, 0, 1]]
+```
+
+It also passes an `index` parameter into the callback for the position of the current keyframe in the root array. Simple keyframes always return `0` for this.
+```ts
+const k: rm.RawKeyframesVec3 = [[1, 2, 3, 0], [0, 0, 0, 1]]
+rm.iterateKeyframes(k, (x, i) => {
+    console.log(i) // 0, then 1
+})
+```
