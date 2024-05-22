@@ -32,7 +32,7 @@ rm.geometry({
 }).push()
 ```
 
-If you are using the same `material` for multiple objects, it is a good idea to make materials like so:
+If you are using the same `material` for multiple objects, it is a good idea to make materials part of the difficulty and then reference them. This allows them to all be rendered in one draw call, which is important for performance.
 
 ```ts
 map.geometryMaterials['myMaterial'] = {
