@@ -84,7 +84,7 @@ const k3: rm.PointDefinitionVec3 = 'definition'
 
 ## Keyframe Tuples
 
-A keyframe "tuple" describes how many values are being animated. There are 4 types of keyframe tuples: "Linear", "Vec3", "Vec4", and "Any"
+A keyframe "tuple" describes how many values are being animated. There are 5 types of keyframe tuples: "Linear", "Vec3", "Vec4", "Any", and "Boundless".
 
 "Linear" keyframes animate only one value. (e.g. dissolve)
 ```ts
