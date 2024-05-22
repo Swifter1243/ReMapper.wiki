@@ -165,25 +165,6 @@ rm.setKeyframeValues(k, [0, 0, 0])
 // k = [0, 0, 0, 0, 'easeInExpo']
 ```
 
-## Get/Set Keyframe Time
-Get/Set the time (`t` in `[..., t]`) of an inner keyframe.
-```ts
-const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
-rm.getKeyframeTime(k) // 0
-
-rm.setKeyframeTime(k, 0.5)
-// k = [1, 2, 3, 0.5, 'easeInExpo']
-```
-
-You can also get the index of the time.
-```ts
-const k1: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
-rm.getKeyframeTimeIndex(k1) // 3
-
-const k2: rm.InnerKeyframeLinear = [1, 0, 'easeInExpo']
-rm.getKeyframeTimeIndex(k2) // 1
-```
-
 ## Get Values At Time
 You can use `rm.getKeyframeValuesAtTime` to get the values of keyframes at a given time in the animation. The property being animated must be provided as it's important to the context of how the keyframes should be interpolated.
 ```ts
@@ -203,4 +184,65 @@ const k: rm.RawKeyframesVec3 = [
 ]
 
 const values = rm.getKeyframeValuesAtTime('rotation', k, 0.5) // [0, -30, 0]
+```
+
+## Get/Set Keyframe Time
+Get/Set the time (`t` in `[..., t]`) of an inner keyframe.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeTime(k) // 0
+
+rm.setKeyframeTime(k, 0.5)
+// k = [1, 2, 3, 0.5, 'easeInExpo']
+```
+
+You can also get the index of the time.
+```ts
+const k1: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeTimeIndex(k1) // 3
+
+const k2: rm.InnerKeyframeLinear = [1, 0, 'easeInExpo']
+rm.getKeyframeTimeIndex(k2) // 1
+```
+
+## Get/Set Keyframe Flags
+Get/Set the easing of a keyframe.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeEasing(k) // 'easeInExpo'
+
+rm.setKeyframeEasing(k, undefined)
+// k = [1, 2, 3, 0]
+
+rm.setKeyframeEasing(k, 'easeInBounce')
+// k = [1, 2, 3, 0, 'easeInBounce']
+```
+
+This example works verbatim for `rm.getKeyframeSpline` and `rm.setKeyframeSpline`. It works similarly for `rm.setKeyframeHSVLerp` and `rm.getKeyframeHSVLerp`, but it uses a boolean value since it's either there or it's not.
+
+***
+Get/Set a flag on a keyframe. This can be easings, splines, HSVlerp, or anything else that ends up being a thing.
+
+`rm.setKeyframeFlag` lets you either add a flag or replace an old one with a new one if possible. If the `old` parameter isn't defined, it will just ensure a flag exists.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.setKeyframeFlag(k, 'lerpHSV')
+// k = [1, 2, 3, 0, 'easeInExpo', 'lerpHSV']
+
+rm.setKeyframeFlag(k, 'lerpHSV')
+// k = [1, 2, 3, 0, 'easeInExpo', 'lerpHSV'] same thing
+```
+
+If you define `old`, it will replace a previous flag that contains `old` in the string.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.setKeyframeFlag(k, 'lerpHSV', 'ease') // 'easeInExpo' contains 'ease', so it will replace.
+// k = [1, 2, 3, 0, 'lerpHSV']
+```
+
+If you define `exact`, it will determine if `old` (or `value` if it's defined) is used to exactly match a flag it can replace.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.setKeyframeFlag(k, 'lerpHSV', 'ease', true) // 'ease' won't match 'easeInExpo' exactly, so it won't replace.
+// k = [1, 2, 3, 0, 'easeInExpo', 'lerpHSV']
 ```
