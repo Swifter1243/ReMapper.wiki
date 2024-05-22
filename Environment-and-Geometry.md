@@ -73,7 +73,7 @@ When trying to use the `Regex` lookup method on `Environment`, there are a lot o
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1d983175-9645-4f10-8129-84fbdd5434c3)
 
-To try to capitalize on these patterns, the `Regex` class can be used to construct a string for an id from function after function. It uses a much easier to read builder pattern:
+To try to capitalize on these patterns, the `Regex` class can be used to construct a string for an id using a builder pattern.
 
 ```ts
 rm.environment({
@@ -82,6 +82,8 @@ rm.environment({
 ```
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to `LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$`
+
+***
 
 The `rm.regex()` function creates an `rm.Regex` class. It has an optional parameter to initialize the string. `rm.Regex` contains the following members:
 - `string` the internal string.
