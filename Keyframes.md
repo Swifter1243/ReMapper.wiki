@@ -246,3 +246,26 @@ const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
 rm.setKeyframeFlag(k, 'lerpHSV', 'ease', true) // 'ease' won't match 'easeInExpo' exactly, so it won't replace.
 // k = [1, 2, 3, 0, 'easeInExpo', 'lerpHSV']
 ```
+
+If you set `value` to `undefined`, it will try to remove the flag it finds instead. `value` can only be undefined if `old` is provided so it knows what to replace.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'lerpHSV', 'easeInExpo']
+rm.setKeyframeFlag(k, undefined) // error
+rm.setKeyframeFlag(k, undefined, 'lerpHSV', true) // exactly match 'lerpHSV'
+// k = [1, 2, 3, 0, 'easeInExpo']
+```
+
+***
+You can also use `rm.getKeyframeFlagIndex` to get the index of a flag if it exists. It will return `-1` if it does not.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeFlagIndex(k, 'lerpHSV') // -1
+rm.getKeyframeFlagIndex(k, 'easeInExpo') // 4
+```
+
+If you define `exact`, it will determine whether `flag` should be matched exactly.
+```ts
+const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
+rm.getKeyframeFlagIndex(k, 'ease', true) // -1
+rm.getKeyframeFlagIndex(k, 'ease') // 4
+```
