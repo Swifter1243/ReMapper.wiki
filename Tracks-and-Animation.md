@@ -31,7 +31,7 @@ rm.allNotesBetween(0, 20, (note) => {
 })
 ```
 
-Also keep in mind that the `rm.Track` does not appear as the type of `track` in the object constructor ([more info](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating)). Instead it is typed with `rm.TrackValue?`.
+Also keep in mind that `rm.Track` does not appear as the type of `track` in the object constructor ([more info](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating)). Instead it is typed with `rm.TrackValue?`.
 ```ts
 rm.note({
     track: 'myTrack', // can be undefined, string, or string[]
