@@ -263,9 +263,9 @@ rm.getKeyframeFlagIndex(k, 'lerpHSV') // -1
 rm.getKeyframeFlagIndex(k, 'easeInExpo') // 4
 ```
 
-If you define `exact`, it will determine whether `flag` should be matched exactly.
+If you define `exact` (true by default), it will determine whether `flag` should be matched exactly.
 ```ts
 const k: rm.InnerKeyframeVec3 = [1, 2, 3, 0, 'easeInExpo']
 rm.getKeyframeFlagIndex(k, 'ease', true) // -1
-rm.getKeyframeFlagIndex(k, 'ease') // 4
+rm.getKeyframeFlagIndex(k, 'ease', false) // 4
 ```
