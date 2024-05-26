@@ -5,7 +5,7 @@ ReMapper comes with functions to construct beatmap objects that echo the paramet
 For example, let's look at a `Note`. We can either use the overload which echoes the `Note` constructor, which is just an object literal that will initialize the object's fields:
 
 ```ts
-rm.note({
+rm.colorNotes({
     beat: 3,
     cutDirection: rm.NoteCut.DOWN
 })
