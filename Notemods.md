@@ -46,3 +46,12 @@ rm.allNotesBetween(0, 20, note => {
     // code here
 })
 ```
+
+* Note: This is equivalent to:
+```ts
+map.allNotes.forEach(note => {
+    if (note.beat >= 0 && note.beat < 20) {
+        // code here
+    }
+})
+```
