@@ -32,7 +32,7 @@ In order to get around this, you need to tell TypeScript that at runtime you are
 
 ## Notes Between
 
-An easy way to iterate notes a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
+An easy way to iterate notes in a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
 - `rm.colorNotesBetween`
 - `rm.bombsBetween`
 - `rm.arcsBetween`
