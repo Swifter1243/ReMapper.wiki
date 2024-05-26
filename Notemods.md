@@ -8,7 +8,7 @@ An `AbstractDifficulty` has arrays for all of the notes types; `notes`, `bombs`,
 
 * Note: pushing to the union array will not reflect the respective arrays in the difficulty!
 
-An example of iterating every note in the difficulty and adding a track to them is as follows:
+An example of iterating every note in the difficulty and, adding a track to them for example, is as follows:
 
 ```js
 map.allNotes.forEach(note => {
