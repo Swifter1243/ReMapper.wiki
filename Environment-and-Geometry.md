@@ -6,7 +6,7 @@ If you are confused on what Environment statements are, see: https://github.com/
 
 While Heck uses a single array for environment and geometry objects, ReMapper splits them into separate `Environment` and `Geometry` arrays. They are accessible on an `AbstractDifficulty`'s `environment` and `geometry` arrays, along with `rawEnvironment` which builds a union array of both. 
 
-(Note: pushing to the union array will not reflect the respective arrays in the difficulty!)
+* Note: pushing to the union array will not reflect the respective arrays in the difficulty!
 
 ## Environment
 
