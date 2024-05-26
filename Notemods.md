@@ -10,7 +10,7 @@ An `AbstractDifficulty` has arrays for all of the notes types; `notes`, `bombs`,
 
 An example of iterating every note in the difficulty and, adding a track to them for example, is as follows:
 
-```js
+```ts
 map.allNotes.forEach(note => {
     note.track.add('someTrack')
 })
@@ -29,3 +29,20 @@ The issue is that `Arc` does not have the `spawnEffect` property, so TypeScript 
 In order to get around this, you need to tell TypeScript that at runtime you are only going to change `spawnEffect` on the notes that have it. You can do this with a simple if statement, and it should recognize that you have access to that property inside of the if statement.
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/f4e1251f-4832-4e77-b597-2b6bbfc998be)
+
+## Notes Between
+
+An easy way to iterate notes a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
+- `rm.colorNotesBetween`
+- `rm.bombsBetween`
+- `rm.arcsBetween`
+- `rm.chainsBetween`
+- `rm.allNotesBetween`
+
+The first argument is the minimum beat (inclusive), and the second argument is the maximum beat (exclusive). Here's an example of iterating the first 20 beats of a song:
+
+```ts
+rm.allNotesBetween(0, 20, note => {
+    // code here
+})
+```
