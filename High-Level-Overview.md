@@ -1,10 +1,10 @@
 # How it works
 
-ReMapper is based around an input/output difficulty system.
+ReMapper is based around an input/output difficulty system handled by the `AbstractDifficulty` class.
 
-Essentially the idea is, you will have an input difficulty, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](#automatic-zipping))
+Essentially the idea is, you will have an input difficulty file, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](#automatic-zipping))
 
-Your script will then import this difficulty and modify it. After you're done, the `AbstractDifficulty.save` function will save the result to your output difficulty. Let's say, `ExpertPlusStandard.dat`. 
+`AbstractDifficulty` will then import this difficulty file and modify it. After you're done, the `AbstractDifficulty.save` function will save the result to your output difficulty file. Let's say, `ExpertPlusStandard.dat`. 
 
 ```ts
 const map = await rm.readDifficultyV3("ExpertPlusNoArrows", "ExpertPlusStandard");
