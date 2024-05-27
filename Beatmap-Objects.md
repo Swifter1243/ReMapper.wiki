@@ -22,7 +22,7 @@ rm.colorNote({
 OR we can use the "shortcut" version which lets you set fields in the note, in order of relevance:
 
 ```ts
-rm.note(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
+rm.colorNote(3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 ```
 
 * TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters of the current overload. Use arrow keys to navigate different overloads.
