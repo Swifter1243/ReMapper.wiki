@@ -53,7 +53,7 @@ const map = await rm.readDifficulty("<input>", "<output>")
 When a `readDifficulty` function is called, it sets ReMapper's internal `activeDifficulty` to the difficulty it creates. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
 
 ```ts
-rm.note().push() // this pushes to the `notes` array of `activeDifficulty`
+rm.colorNote().push() // this pushes to the `notes` array of `activeDifficulty`
 ```
 
 ### Automatic Zipping
