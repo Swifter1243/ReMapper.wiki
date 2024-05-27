@@ -2,7 +2,7 @@
 
 ReMapper comes with functions to construct beatmap objects that echo the parameters of the class constructor, as well as an optional "shortcut" version.
 
-For example, let's look at a `Note`. We can either use the overload which echoes the `Note` constructor, which is just an object literal that will initialize the object's fields:
+For example, let's look at a `ColorNote`. We can either use the overload which echoes the `ColorNote` constructor, which is just an object literal that will initialize the object's fields:
 
 ```ts
 rm.colorNote({
