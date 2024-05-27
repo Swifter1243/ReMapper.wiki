@@ -46,7 +46,7 @@ note({
 This function includes a `clone` parameter which determines whether the pushed object will be a copy, by default it is true.
 
 ```ts
-const n = note({
+const n = rm.colorNote({
    beat: 3
 })
 n.push() OR n.push(true) // push a copy
@@ -54,7 +54,7 @@ n.beat = 4 // does not effect pushed note
 ```
 
 ```ts
-const n2 = note({
+const n2 = rm.colorNote({
    beat: 3
 })
 n2.push(false) // push
