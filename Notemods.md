@@ -30,6 +30,19 @@ In order to get around this, you need to tell TypeScript that at runtime you are
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/f4e1251f-4832-4e77-b597-2b6bbfc998be)
 
+## Duplicating Notes
+
+If you're iterating notes and want to "copy" the note, you can use the `push` method which will create a copy, push it to the notes array, and give you a reference to it.
+
+```ts
+map.allNotes.forEach(note => {
+    note.color = [1,0,0]
+
+    const note2 = note.push()
+    note2.color = [0,1,0] // doesn't effect "note"
+})
+```
+
 ## Notes Between
 
 An easy way to iterate notes in a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
