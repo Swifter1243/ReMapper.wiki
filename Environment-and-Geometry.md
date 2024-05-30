@@ -10,7 +10,7 @@ While Heck uses a single array for environment and geometry objects, ReMapper sp
 
 ## Environment
 
-You can create an environment statement [just like you would expect](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating):
+You can create an environment statement [just like you would expect](Beatmap-Objects#creating):
 
 ```ts
 rm.environment({
@@ -126,3 +126,12 @@ rm.environmentRemoval([
     'Rail',
 ], 'Contains')
 ```
+
+# Base Environment
+
+The "base environment" refers to the root object in the environment hierarchy.
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/c34286f4-f04c-464d-805f-94dfa8ed92f0)
+
+There should only ever be one statement in the entire map for this object, so `rm.getBaseEnvironment` returns an `rm.Environment` instance that targets the object which is gauranteed to already be in the active difficulty's `environment` array.
+
+An additional `rm.setBaseEnvironmentTrack` helper function exists that is used by the [fog system](Fog).
