@@ -29,6 +29,7 @@ Animated scale will scale the object from it's bottom-front edge at the middle, 
 The goal of the `rm.worldToWall` function is to provide the necessary local scale and position given a desired transform in world space. For simplicity's sake, either size or animated scale must be default. Depending on which one is being used, the `animated` property will be set in the `worldToWall` function.
 
 ## Output Interpretation
+Here I'll show you can take some desired transform `transform`, and apply it to a wall.
 
 If we're using size, this is how the data from `worldToWall` is to be interpreted:
 ```ts
