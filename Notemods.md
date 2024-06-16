@@ -113,7 +113,7 @@ rm.noteRemapper()
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
 
-Note: If you want to run the note remapper on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+If you want to run the note remapper on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
 ```ts
 rm.noteRemapper()
     .addTrack('myNotesTrack')
@@ -131,7 +131,9 @@ rm.noteRemapper()
     .run()
 ```
 
-The code snippet above will allow only arcs to pass. But on top of that, it also types the entire `BaseNoteRemapper` class so that all conditions and processes use the correct type based on the filter. For example, if you use the function `onlyArcs` you'll only be allowed to pass an array of `Arc`s to the `processNotes` function on that note remapper.
+The code snippet above will allow only arcs to pass. But on top of that, it also types the entire class so that all conditions and processes use the correct type based on the filter.
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/5c6284c2-1812-4165-a18f-527f61807566)
 
 If you wish to filter more than one type of note, the `setTypeFilter` function will allow you to pass an array of strings to represent each note type you want.
 
