@@ -69,6 +69,25 @@ map.allNotes.forEach(note => {
 })
 ```
 
+# Fake Notes
+
+As of beatmap V3, fake notes were separated into their own array in the `customData` property of the difficulty. The issue is that this is not the case on beatmap V2. To simplify matters, the `fake` property on ReMapper's notes will either export with the property in V2, or split the array on save in V3.
+
+```ts
+rm.colorNote({
+    fake: true,
+    track: 'myFakeNote'
+}).push()
+```
+
+* V3:
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/24185ba9-99f5-42a8-a36f-3d3cc571822a)
+
+* V2:
+
+![image](https://github.com/Swifter1243/ReMapper/assets/61858676/fd036893-eeee-4b3e-b4cd-fa418a4e89cd)
+
 # Note Remappers
 
 Note remappers are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a verbose for loop.
