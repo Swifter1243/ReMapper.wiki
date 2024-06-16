@@ -124,14 +124,14 @@ rm.noteRemapper()
 
 Note remappers are generic and extend all note types by default. If you wish to only filter a certain type of notes, you can use the `onlyArcs`, `onlyBombs`, `onlyChains`, `onlyColorNotes`, and `setTypeFilter` functions.
 
-This code snippet will allow only arcs to pass. But on top of that, it also types the entire `BaseNoteRemapper` class so that all conditions and processes use the correct type based on the filter. For example, if you use the function `onlyArcs` you'll only be allowed to pass an array of `Arc`s to the `processNotes` function on that note remapper.
-
 ```ts
 rm.noteRemapper()
     .onlyArcs()
     .addTrack('myArc')
     .run()
 ```
+
+The code snippet above will allow only arcs to pass. But on top of that, it also types the entire `BaseNoteRemapper` class so that all conditions and processes use the correct type based on the filter. For example, if you use the function `onlyArcs` you'll only be allowed to pass an array of `Arc`s to the `processNotes` function on that note remapper.
 
 If you wish to filter more than one type of note, the `setTypeFilter` function will allow you to pass an array of strings to represent each note type you want.
 
