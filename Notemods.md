@@ -71,4 +71,24 @@ map.allNotes.forEach(note => {
 
 # Note Remappers
 
-// I'll do this later lol
+Note remappers are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a verbose for loop.
+
+```ts
+rm.noteRemapper()
+    .betweenTime(0, 20)
+    .betweenXPositions(0, 2)
+    .addTrack('myNote')
+    .run()
+```
+
+* Note: this is equivalent to: 
+```ts
+map.allNotes.forEach(note => {
+    const inTime = note.beat >= 0 && note.beat < 20
+    const inPosition = note.x >= 0 && note.x < 2
+    
+    if (inTime && inPosition) {
+        note.track.add('myNote')
+    }
+})
+```
