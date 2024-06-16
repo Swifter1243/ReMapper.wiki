@@ -92,3 +92,23 @@ map.allNotes.forEach(note => {
     }
 })
 ```
+
+## Conditions/Processes
+
+When the `run` function is called on a note remapper, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
+
+There are lots of provided conditions (example: `betweenTime`) and processes (example: `addTrack`) but you can also add your own.
+
+```ts
+rm.noteRemapper()
+    .addCondition(note => {
+        return note.beat < 20
+    })
+    .addProcess(note => {
+        note.beat += 1
+    })
+    .run()
+```
+
+- The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
+- The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
