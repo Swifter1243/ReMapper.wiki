@@ -112,3 +112,31 @@ rm.noteRemapper()
 
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
+
+Note: If you want to run the note remapper on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+```ts
+rm.noteRemapper()
+    .addTrack('myNotesTrack')
+    .processNotes(myNotes)
+```
+
+## Note Type Filtering
+
+Note remappers are generic and extend all note types by default. If you wish to only filter a certain type of notes, you can use the `onlyArcs`, `onlyBombs`, `onlyChains`, `onlyColorNotes`, and `setTypeFilter` functions.
+
+This code snippet will allow only arcs to pass. But on top of that, it also types the entire `BaseNoteRemapper` class so that all conditions and processes use the correct type based on the filter. For example, if you use the function `onlyArcs` you'll only be allowed to pass an array of `Arc`s to the `processNotes` function on that note remapper.
+
+```ts
+rm.noteRemapper()
+    .onlyArcs()
+    .addTrack('myArc')
+    .run()
+```
+
+If you wish to filter more than one type of note, the `setTypeFilter` function will allow you to pass an array of strings to represent each note type you want.
+
+```ts
+rm.noteRemapper()
+    .setTypeFilter(['Arc', 'Bomb'])
+    .run() // only runs on Arcs and Bombs.
+```
