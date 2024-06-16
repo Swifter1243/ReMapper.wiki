@@ -16,16 +16,60 @@ An `AbstractDifficulty` has a `walls` array instead of an `obstacles` array. If 
 
 # World To Wall
 
-Getting a transformation from world space to local space for walls can be quite hairy. It's a complicated mixture of world offsets and local offsets. It's also treated differently depending on whether static or animated scale (scale defined in the `animation` object) is being used.
+Getting a transformation from world space to local space for walls can be quite hairy. It's a complicated mixture of world offsets and local offsets. It's also treated differently depending on whether size or animated scale (scale defined in the `animation` object) is being used.
 
-Static scale will scale the object from it's bottom-left-front corner, like so:
+Size will scale the object from it's bottom-left-front corner, like so:
 
-![static scale (copy)](https://github.com/Swifter1243/ReMapper/assets/61858676/80e1ecee-bcbc-4967-bf4f-47a5ca8b96e2)
+![static scale (copy)](https://github.com/Swifter1243/ReMapper/assets/61858676/3c730535-5fca-4413-9ef5-77b71f309358)
 
 Animated scale will scale the object from it's bottom-front edge at the middle, like so:
 
-![animated scale (copy)](https://github.com/Swifter1243/ReMapper/assets/61858676/55737204-118d-4152-b375-c20ad4cee8bf)
+![animated scale (copy)](https://github.com/Swifter1243/ReMapper/assets/61858676/746ea162-41f6-4ec6-b8b8-580d666e409f)
 
-The goal of the `rm.worldToWall` function is to provide the necessary local scale and position given a desired transform in world space. For simplicity's sake, either static or animated position must be default. Depending on which one is being used, the `animated` property will be set in the `worldToWall` function.
+The goal of the `rm.worldToWall` function is to provide the necessary local scale and position given a desired transform in world space. For simplicity's sake, either size or animated scale must be default. Depending on which one is being used, the `animated` property will be set in the `worldToWall` function.
 
+## Output Interpretation
 
+If we're using size, this is how the data from `worldToWall` is to be interpreted:
+```ts
+const transform: rm.Transform = {
+    position: [0, 0, 0],
+    rotation: [0, 90, 0],
+    scale: [2, 2, 2]
+}
+const wtw = rm.worldToWall(transform, false)
+
+rm.wall({
+    life: 69420,
+    lifeStart: 0,
+    size: wtw.scale,
+    coordinates: [0, 0], // removes any lane offsets to the wall
+    animation: {
+        definitePosition: wtw.position,
+        localRotation: transform.rotation,
+    },
+}).push()
+```
+
+If we're using an animated scale instead, we interpret the result like so:
+
+```ts
+const transform: rm.Transform = {
+    position: [0, 0, 0],
+    rotation: [0, 90, 0],
+    scale: [2, 2, 2],
+}
+const wtw = rm.worldToWall(transform, true)
+
+rm.wall({
+    life: 69420,
+    lifeStart: 0,
+    size: [1, 1, 1], // size MUST be 1
+    coordinates: [0, 0],
+    animation: {
+        scale: wtw.scale, // scale is instead used in here
+        definitePosition: wtw.position,
+        localRotation: transform.rotation,
+    },
+}).push()
+```
