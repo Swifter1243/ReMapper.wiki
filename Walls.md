@@ -79,7 +79,7 @@ rm.wall({
 
 # Set World Transform
 
-If you don't want to interact with `worldToWall` and just want to set a wall's world transform, you can use the `Wall.setWorldTransform` function. It can handle animated transforms as well, which automatically use the [bake system](#animation-baking).
+If you don't want to interact with `worldToWall` and just want to set a wall's world transform, you can use the `Wall.setWorldTransform` function. It can handle animated transforms as well, which automatically use the [bake system](animation-baking).
 
 ```ts
 const w = rm.wall({
