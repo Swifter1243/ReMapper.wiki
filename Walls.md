@@ -94,7 +94,7 @@ w.setWorldTransform({
     scale: [1, 3, 2],
 })
 
-// Animated, uses size, bakes
+// Animated, bakes
 w.setWorldTransform(
     {
         position: [
