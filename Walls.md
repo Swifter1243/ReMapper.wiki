@@ -26,7 +26,9 @@ Animated scale will scale the object from it's bottom-front edge at the middle, 
 
 ![animated scale (copy)](https://github.com/Swifter1243/ReMapper/assets/61858676/746ea162-41f6-4ec6-b8b8-580d666e409f)
 
-The goal of the `rm.worldToWall` function is to provide the necessary local scale and position given a desired transform in world space. For simplicity's sake, either size or animated scale must be default. Depending on which one is being used, the `animated` property will be set in the `worldToWall` function.
+The goal of the `rm.worldToWall` function is to provide the necessary transformations required to align a wall to some transform. It assumes the center of the wall is the desired origin of the transform.
+
+For simplicity's sake, either size or animated scale must be default. Depending on which one is being used, the `animated` property will be set in the `worldToWall` function.
 
 ## Output Interpretation
 Here I'll show you can take some desired transform `transform`, and apply it to a wall.
@@ -74,3 +76,43 @@ rm.wall({
     },
 }).push()
 ```
+
+# Set World Transform
+
+If you don't want to interact with `worldToWall` and just want to set a wall's world transform, you can use the `Wall.setWorldTransform` function. It can handle animated transforms as well, which automatically use the [bake system](#animation-baking).
+
+```ts
+const w = rm.wall({
+    life: 10,
+    lifeStart: 0,
+})
+
+// Non animated, uses size
+w.setWorldTransform({
+    position: [0, 0, 10],
+    rotation: [0, 20, 0],
+    scale: [1, 3, 2],
+})
+
+// Animated, uses size, bakes
+w.setWorldTransform(
+    {
+        position: [
+            [0, 0, 0, 0],
+            [0, 10, 200, 1, 'easeInOutExpo'],
+        ],
+        rotation: [
+            [0, 90, 0, 0],
+            [0, 0, 90, 1, 'easeInOutExpo'],
+        ],
+        scale: [
+            [0, 90, 0, 0],
+            [0, 0, 20, 1, 'easeInOutExpo'],
+        ],
+    },
+)
+
+w.push()
+```
+
+Internally this uses the `rm.setWallWorldTransform` function which references the `rm.bakeWallWorldTransform` function if it needs to bake.
