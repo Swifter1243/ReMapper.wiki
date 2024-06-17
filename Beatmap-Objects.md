@@ -65,5 +65,5 @@ n2.beat = 4 // mutates (changes) pushed note
 
 All beatmap objects have `life` and `lifeStart` properties. They are essentially the object equivalent of custom event's `duration` and `beat`.
 
-* `life` is the definite duration of the object's lifetime in beats. This is calculated based on the note's jump speed, offset, and the song's BPM. If it is set, it will also use these factors to calculate either the duration or offset such that the lifetime matches what you want.
+* `life` is the definite duration of the object's lifetime in beats. This is calculated based on the note's jump speed, offset, and the song's BPM. If it is set, it will also use these factors to calculate the offset such that the lifetime matches what you want.
 * `lifeStart` is the definite beat that the object's lifetime begins. If it is set, it will calculate the object's new `beat` such that it lines up with what is set. This calculation is based on `life`, so it's important to set that first.
