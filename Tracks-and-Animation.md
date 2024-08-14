@@ -1,5 +1,22 @@
 ## This guide builds upon Heck's [Animation](https://github.com/Aeroluna/Heck/wiki/Animation) schema, which you should read first.
 
+# Events
+
+All animation events from Heck are implemented, but with the animated properties extracted to an `animation` object. Here's an example of AnimateTrack:
+```ts
+rm.animateTrack({
+    beat: 3,
+    duration: 2,
+    track: 'myTrack',
+    animation: {
+        color: [
+            [0, 0, 0, 0, 1],
+            [1, 1, 1, 0, 1],
+        ],
+    },
+}).push()
+```
+
 # Tracks
 
 Did you know Heck's track system supports more than one track? It can be in the form of either a string or an array of strings.
@@ -67,23 +84,5 @@ rm.note({
     }
 }).push()
 ```
-
-# Events
-
-All animation events from Heck are implemented, but with the animated properties extracted to an `animation` object. Here's an example of AnimateTrack:
-```ts
-rm.animateTrack({
-    beat: 3,
-    duration: 2,
-    track: 'myTrack',
-    animation: {
-        color: [
-            [0, 0, 0, 0, 1],
-            [1, 1, 1, 0, 1],
-        ],
-    },
-}).push()
-```
-Note: Any custom event types are exposed in `rm.CustomEventInternals` incase you need them.
 
 
