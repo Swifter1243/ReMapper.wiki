@@ -88,12 +88,12 @@ rm.colorNote({
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/fd036893-eeee-4b3e-b4cd-fa418a4e89cd)
 
-# Note Remappers
+# Note Iterators
 
-Note remappers are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a verbose for loop.
+Note iterators are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a verbose for loop.
 
 ```ts
-rm.noteRemapper()
+rm.noteIterator()
     .betweenTime(0, 20)
     .betweenXPositions(0, 2)
     .addTrack('myNote')
@@ -114,12 +114,12 @@ map.allNotes.forEach(note => {
 
 ## Conditions/Processes
 
-When the `run` function is called on a note remapper, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
+When the `run` function is called on a note iterator, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
 
 There are lots of provided conditions (example: `betweenTime`) and processes (example: `addTrack`) but you can also add your own.
 
 ```ts
-rm.noteRemapper()
+rm.noteIterator()
     .addCondition(note => {
         return note.beat < 20
     })
@@ -132,19 +132,19 @@ rm.noteRemapper()
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the note remapper on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
 ```ts
-rm.noteRemapper()
+rm.noteIterator()
     .addTrack('myNotesTrack')
     .processNotes(myNotes)
 ```
 
 ## Note Type Filtering
 
-Note remappers are generic and extend all note types by default. If you wish to only filter a certain type of notes, you can use the `onlyArcs`, `onlyBombs`, `onlyChains`, `onlyColorNotes`, and `setTypeFilter` functions.
+Note iterator are generic and extend all note types by default. If you wish to only filter a certain type of notes, you can use the `onlyArcs`, `onlyBombs`, `onlyChains`, `onlyColorNotes`, and `setTypeFilter` functions.
 
 ```ts
-rm.noteRemapper()
+rm.noteIterator()
     .onlyArcs()
     .addTrack('myArc')
     .run()
@@ -152,12 +152,12 @@ rm.noteRemapper()
 
 The code snippet above will allow only arcs to pass. But on top of that, it also types the entire class so that all conditions and processes use the correct type based on the filter.
 
-![image](https://github.com/Swifter1243/ReMapper/assets/61858676/5c6284c2-1812-4165-a18f-527f61807566)
+![image](https://github.com/user-attachments/assets/8fb5534e-9b4e-4bd6-9d4a-c07e8c7d1e61)
 
 If you wish to filter more than one type of note, the `setTypeFilter` function will allow you to pass an array of strings to represent each note type you want.
 
 ```ts
-rm.noteRemapper()
+rm.noteIterator()
     .setTypeFilter(['Arc', 'Bomb'])
     .run() // only runs on Arcs and Bombs.
 ```
