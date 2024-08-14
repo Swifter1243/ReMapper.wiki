@@ -52,7 +52,7 @@ Not only are there base environment light IDs, but the `ILightWithId` component 
 - It first accepts a constructor for the "group" (corresponding to `rm.EventGroup`) to effect, along with the following optional parameters: `(beat?: number, value?: number, floatValue?: number)`.
 - Then it accepts a constructor for the "action" (corresponding to `rm.EventAction`), `on`, `off`, `fade`, `transition`, or `flash`. There are two optional parameters inside, `color` and `lightID`. 
   * For `color`, you can either provide a string literal `Red`, `Blue` or `White` which will use vanilla functionality, or provide a color array `[r,g,b]` or `[r,g,b,a]` which will use Chroma to color the event. 
-  * For `lightID` you can provide a `number` or `number[]` for the lightID(s) this event will effect.
+  * For `lightID` you can provide a `number` or `number[]` for the light ID(s) this event will effect.
 
 Here are some examples:
 ```ts
@@ -103,9 +103,9 @@ map.lightEvents.forEach((light) => {
 
 ## Conditions/Processes
 
-When the `run` function is called on a note iterator, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
+When the `run` function is called on a light iterator, it will run all of the conditions on every light event in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever lights pass all of the conditions, all of the processes will then be run on each one.
 
-There are lots of provided conditions (example: `betweenTime`) and processes (example: `addTrack`) but you can also add your own.
+There are lots of provided conditions and processes but you can also add your own.
 
 ```ts
 rm.noteIterator()
@@ -118,10 +118,11 @@ rm.noteIterator()
     .run()
 ```
 
-- The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
-- The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
+- The `addCondition` function accepts a function parameter that takes in a light event and returns true or false. It adds this function to it's internal `conditions`.
+- The `addProcess` function accepts a function parameter that takes in a light event and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+If you want to run the note iterator on light events other than the active difficulty's, you can use the `processEvents` function to pass an array of notes of your choice.
+
 ```ts
 rm.noteIterator()
     .addTrack('myNotesTrack')
