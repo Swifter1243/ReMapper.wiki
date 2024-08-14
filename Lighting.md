@@ -119,7 +119,7 @@ rm.lightIterator()
 - The `addCondition` function accepts a function parameter that takes in a light event and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a light event and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the note iterator on light events other than the active difficulty's, you can use the `processEvents` function to pass an array of notes of your choice.
+If you want to run the light iterator on light events other than the active difficulty's, you can use the `processEvents` function to pass an array of notes of your choice.
 
 ```ts
 rm.lightIterator()
