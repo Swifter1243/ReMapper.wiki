@@ -73,7 +73,7 @@ Light iterators are designed to run `LightEvent`s through a sequence of "conditi
 
 ```ts
 rm.lightIterator()
-    .hasIDs([1, 2, 3])
+    .checkIDs([1, 2, 3])
     .setIDs(4)
     .run()
 ```
@@ -81,7 +81,7 @@ rm.lightIterator()
 * Note: this is equivalent to: 
 ```ts
 // IDs to allow
-const hasIDs = [1, 2, 3]
+const checkIDs = [1, 2, 3]
 
 map.lightEvents.forEach((light) => {
     if (light.lightID === undefined) return
@@ -91,8 +91,8 @@ map.lightEvents.forEach((light) => {
         ? [light.lightID]
         : light.lightID
 
-    // check that `lightIDArray` contains any number from `hasIDs`
-    const hasAtLeastOneID = lightIDArray.some((x) => hasIDs.some((y) => y === x))
+    // check that `lightIDArray` contains any number from `checkIDs`
+    const hasAtLeastOneID = lightIDArray.some((x) => checkIDs.some((y) => y === x))
     if (hasAtLeastOneID) {
         light.lightID = 4
     }
@@ -103,7 +103,12 @@ map.lightEvents.forEach((light) => {
 
 When the `run` function is called on a light iterator, it will run all of the conditions on every light event in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever lights pass all of the conditions, all of the processes will then be run on each one.
 
-There are lots of provided conditions and processes but you can also add your own.
+The built-in functions require a bit of explanation. Some functions are designed to work with existing light IDs incoming from the editor. These functions become unavailable after using `setIDs` because they're no longer relevant.
+
+Here are the built-in functions that operate on incoming IDs:
+
+
+There are lots of provided conditions and processes but you can also add your own. 
 
 ```ts
 rm.lightIterator()
