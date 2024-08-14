@@ -37,6 +37,14 @@ rm.basicEvent.abstract({
 }).push()
 ```
 
+## Light IDs
+
+To understand a lot of the upcoming concepts, we must first understand the concept of light IDs.
+
+Light IDs are a community created concept for basic events and V2 lighting/environments. The goal is to allow certain lighting events to target specific lasers within a "group" (back lasers, center lasers, left/right lasers, etc.). The base game does have internal lightIDs, but they are subject to change from update to update, so Chroma has it's own mappings that stay consistent between updates. When you are use `lightID` on basic events, this is what you are targetting.
+
+Not only are there base environment light IDs, but the `ILightWithId` component on `Geometry` and `Environment` objects allow you to create new light IDs. They will take the lowest-most available unique integer in the current light ID map. So if you create 100 `Environment` objects all with the ID of "1", it will find the lowest-most available ID in that group that isn't already taken by something in the default environment. For example purposes let's say this ends up being 30. Each environment statement will then increment this number as they get assigned a new ID: `30, 31, 32... etc`.
+
 ## Light Events
 
 `LightEvent` is a subclass of `BasicEvent` in ReMapper which includes extra light specific properties/functions. It can be constructed with the object constructor like before or a builder pattern structured like so:
@@ -57,13 +65,13 @@ rm.basicEvent.fromType(3).on().push()
 // Left lasers "value 0 (off)" event at beat 0.
 rm.basicEvent.leftLasers().push()
 
-// Center lasers "green on" event effecting lightID 100 at beat 0.
+// Center lasers "green on" event effecting light ID 100 at beat 0.
 rm.basicEvent.centerLasers().on([0,1,0], 100).push()
 ```
 
 # Light Iterators
 
-Light iterators are designed to run `LightEvent`s through a sequence of "conditions" and "processes". It was initially designed to solve the problem of lighting custom environment lights. The issue being that custom environment lights would create new lightIDs that aren't available in the editor. You could get around this by "allocating" existing lightIDs to equivalent custom lightIDs and converting them in the script.
+Light iterators are designed to run `LightEvent`s through a sequence of "conditions" and "processes". It was initially designed to solve the problem of lighting custom environment lights. The issue being that custom environment lights would create new light IDs that aren't available in the editor. You could get around this by "allocating" existing light IDs to equivalent custom light IDs and converting them in the script.
 
 ```ts
 rm.lightIterator()
@@ -80,7 +88,7 @@ const hasIDs = [1, 2, 3]
 map.lightEvents.forEach((light) => {
     if (light.lightID === undefined) return
 
-    // normalize lightIDs to number[] instead of number | number[]
+    // normalize light IDs to number[] instead of number | number[]
     const lightIDArray = typeof light.lightID === 'number'
         ? [light.lightID]
         : light.lightID
