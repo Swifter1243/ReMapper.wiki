@@ -1,6 +1,6 @@
 # Basic Events
 
-"Basic events" refer to what is basically known as "V2 lighting". They are considered legacy but the current modcharting paradigm still requires them for certain functions such as the `ILightWithId` functionality of [Geometry](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry#geometry). You can find more about them here: https://bsmg.wiki/mapping/map-format/lightshow.html#basic-events
+"Basic events" refer to what is basically known as "V2 lighting". They are considered legacy but the current modcharting paradigm still requires them for certain functions such as the `ILightWithId` functionality of [Environment and Geometry](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry). You can find more about them here: https://bsmg.wiki/mapping/map-format/lightshow.html#basic-events
 
 All deprecated basic events that have an equivalent V3 event in the actual beatmap (e.g. `BPMEvent`, `BoostEvent`) are converted on load to their V3 counterpart.
 
