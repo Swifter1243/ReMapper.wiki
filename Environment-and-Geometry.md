@@ -47,7 +47,7 @@ rm.geometry({
 
 ***
 
-`Geometry.lightID` and `Geometry.lightType` will initialize their corresponding properties in the `ILightWithId` component:
+On both `Environment` and `Geometry`, `lightID` and `lightType` will initialize the corresponding properties in the `ILightWithId` component:
 
 ```ts
 rm.geometry({
