@@ -4,6 +4,8 @@
 
 "Keyframes" refer to a collection of data describing how values change over time on an object. For example, all properties inside of the `animation` property on an [individual path animation](Tracks-and-Animation#individual-path-animation) are a collection of keyframes. 
 
+What ReMapper refers to as "keyframes", the official Heck schema refers to as "point definitions". This is to make the distinction between "point definitions" stored in the difficulty, and "point definitions" stored in events/objects which are directly used for animation.
+
 
 
 ## Keyframe Forms
