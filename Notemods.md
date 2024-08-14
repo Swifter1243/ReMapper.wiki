@@ -132,7 +132,7 @@ rm.noteIterator()
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` function to pass an array of notes of your choice.
 ```ts
 rm.noteIterator()
     .addTrack('myNotesTrack')
