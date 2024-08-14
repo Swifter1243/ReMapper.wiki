@@ -108,12 +108,12 @@ When the `run` function is called on a light iterator, it will run all of the co
 There are lots of provided conditions and processes but you can also add your own.
 
 ```ts
-rm.noteIterator()
-    .addCondition(note => {
-        return note.beat < 20
+rm.lightIterator()
+    .addCondition(event => {
+        return event.beat < 20
     })
-    .addProcess(note => {
-        note.beat += 1
+    .addProcess(event => {
+        event.beat += 1
     })
     .run()
 ```
@@ -124,7 +124,7 @@ rm.noteIterator()
 If you want to run the note iterator on light events other than the active difficulty's, you can use the `processEvents` function to pass an array of notes of your choice.
 
 ```ts
-rm.noteIterator()
-    .addTrack('myNotesTrack')
-    .processNotes(myNotes)
+rm.lightIterator()
+    .setIDs(1)
+    .processEvents(myEvents)
 ```
