@@ -39,7 +39,7 @@ rm.basicEvent.abstract({
 
 ## Light Events
 
-`LightEvent` is a subclass of `BasicEvent` in ReMapper which includes extra light specific properties/functions. It can be constructed with a builder pattern structured like so:
+`LightEvent` is a subclass of `BasicEvent` in ReMapper which includes extra light specific properties/functions. It can be constructed with the object constructor like before or a builder pattern structured like so:
 
 - It first accepts a constructor for the "group" (corresponding to `rm.EventGroup`) to effect, along with the following optional parameters: `(beat?: number, value?: number, floatValue?: number)`.
 - Then it accepts a constructor for the "action" (corresponding to `rm.EventAction`), `on`, `off`, `fade`, `transition`, or `flash`. There are two optional parameters inside, `color` and `lightID`. 
