@@ -41,7 +41,7 @@ To understand a lot of the upcoming concepts, we must first understand the conce
 
 Light IDs are a community created concept for basic events and V2 lighting/environments. The goal is to allow certain lighting events to target specific lasers within a "group" (back lasers, center lasers, left/right lasers, etc.). The base game does have internal lightIDs, but they are subject to change from update to update, so Chroma has it's own mappings that stay consistent between updates. When you are using `lightID` on basic events, this is what you are targetting.
 
-Not only are there base environment light IDs, but the `ILightWithId` component on `Geometry` and `Environment` objects allow you to create new light IDs. They will take the lowest-most available unique integer in the current light ID map. So if you create 100 `Environment` objects all with the ID of "1", it will find the lowest-most available ID in that group that isn't already taken by something in the default environment. For practical purposes let's say this ends up being 30. Each following environment statement's ID will then increment as they get assigned: `31, 32, 33... etc`.
+Not only are there base environment light IDs, but the `ILightWithId` component on `Geometry` and `Environment` objects allow you to create new light IDs. They will take the lowest-most available unique integer in the current light ID map. So if you create 100 `Environment` objects all with the ID of "1", it will find the lowest-most available ID in that group that isn't already taken. For practical purposes let's say this ends up being 30. Each following environment statement's ID will then increment as they get assigned and IDs are taken up: `31, 32, 33... etc`.
 
 ## Light Events
 
