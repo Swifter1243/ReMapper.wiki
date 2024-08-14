@@ -60,3 +60,62 @@ rm.basicEvent.leftLasers().push()
 // Center lasers "green on" event effecting lightID 100 at beat 0.
 rm.basicEvent.centerLasers().on([0,1,0], 100).push()
 ```
+
+# Light Iterators
+
+Light iterators are designed to run `LightEvent`s through a sequence of "conditions" and "processes". It was initially designed to solve the problem of lighting custom environment lights. The issue being that custom environment lights would create new lightIDs that aren't available in the editor. You could get around this by "allocating" existing lightIDs to equivalent custom lightIDs and converting them in the script.
+
+```ts
+rm.lightIterator()
+    .hasIDs([1, 2, 3])
+    .setIDs(4)
+    .run()
+```
+
+* Note: this is equivalent to: 
+```ts
+// IDs to allow
+const hasIDs = [1, 2, 3]
+
+map.lightEvents.forEach((light) => {
+    if (light.lightID === undefined) return
+
+    // normalize lightIDs to number[] instead of number | number[]
+    const lightIDArray = typeof light.lightID === 'number'
+        ? [light.lightID]
+        : light.lightID
+
+    // check that `lightIDArray` contains any number from `hasIDs`
+    const hasAtLeastOneID = lightIDArray.some((x) => hasIDs.some((y) => y === x))
+    if (hasAtLeastOneID) {
+        light.lightID = 4
+    }
+})
+```
+
+## Conditions/Processes
+
+When the `run` function is called on a note iterator, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
+
+There are lots of provided conditions (example: `betweenTime`) and processes (example: `addTrack`) but you can also add your own.
+
+```ts
+rm.noteIterator()
+    .addCondition(note => {
+        return note.beat < 20
+    })
+    .addProcess(note => {
+        note.beat += 1
+    })
+    .run()
+```
+
+- The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
+- The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
+
+If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` track to pass an array of notes of your choice.
+```ts
+rm.noteIterator()
+    .addTrack('myNotesTrack')
+    .processNotes(myNotes)
+```
