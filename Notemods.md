@@ -20,15 +20,15 @@ map.allNotes.forEach(note => {
 
 ## Specifying Note Subtypes
 
-Whatever array you're iterating will only give you access to the properties that all of the notes in the array have. If you try to iterate the `allNotes` array intending to edit `spawnEffect` for example, you'll get an error:
+Whatever array you're iterating will only give you access to the properties that all of the notes in the array have. If you try to iterate the `allNotes` array intending to edit `disableSpawnEffect` for example, you'll get an error:
 
-![image](https://github.com/Swifter1243/ReMapper/assets/61858676/620cf6ab-062c-4a36-b4b2-20d82f07e58b)
+![image](https://github.com/user-attachments/assets/0274eea8-966d-4196-bef8-94293f1fa59f)
 
-The issue is that `Arc` does not have the `spawnEffect` property, so TypeScript won't let you modify it incase you happen to iterate an `Arc`.
+The issue is that `Arc` does not have the `disableSpawnEffect` property, so TypeScript won't let you modify it incase you happen to iterate an `Arc`.
 
-In order to get around this, you need to tell TypeScript that at runtime you are only going to change `spawnEffect` on the notes that have it. You can do this with a simple if statement, and it should recognize that you have access to that property inside of the if statement.
+In order to get around this, you need to tell TypeScript that at runtime you are only going to change `disableSpawnEffect` on the notes that have it. You can do this with a simple if statement, and it should recognize that you have access to that property inside of the if statement.
 
-![image](https://github.com/Swifter1243/ReMapper/assets/61858676/f4e1251f-4832-4e77-b597-2b6bbfc998be)
+![image](https://github.com/user-attachments/assets/ec5bfbd8-0f30-4688-8377-b4d01bbf1a7c)
 
 ## Duplicating Notes
 
