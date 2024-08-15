@@ -47,8 +47,8 @@ Not only are there base environment light IDs, but the `ILightWithId` component 
 
 `LightEvent` is a subclass of `BasicEvent` in ReMapper which includes extra light specific properties/functions. It can be constructed with the object constructor like before or a builder pattern structured like so:
 
-- It first accepts a function for the "group" to effect (corresponding to `rm.EventGroup`), along with the following optional parameters: `(beat?: number, value?: number, floatValue?: number)`. This will call the class constructor and create the event.
-- Then it accepts functions for the "action" (corresponding to `rm.EventAction`), `on`, `off`, `fade`, `transition`, or `flash`. There are two optional parameters inside, `color` and `lightID`. 
+- First you can call a function for the "group" to effect (corresponding to `rm.EventGroup`), along with the following optional parameters: `(beat?: number, value?: number, floatValue?: number)`. This will call the class constructor and create the event based on the group.
+- Then you can call functions on the event that will change the "action" (corresponding to `rm.EventAction`), `on`, `off`, `fade`, `transition`, or `flash`. There are two optional parameters inside, `color` and `lightID`. 
   * For `color`, you can either provide a string literal `Red`, `Blue` or `White` which will use vanilla functionality, or provide a color array `[r,g,b]` or `[r,g,b,a]` which will use Chroma to color the event. 
   * For `lightID` you can provide a `number` or `number[]` for the light ID(s) this event will effect.
 
