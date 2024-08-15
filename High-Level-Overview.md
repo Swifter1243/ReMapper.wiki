@@ -100,7 +100,6 @@ From that point forward, any functions working with the map folder (such as `tra
 
 If any functions return a `Promise`, they are asynchronous. This means your code may not necessarily wait for them to finish before moving on. This is useful for doing things such as sending out a bunch of requests to read/write things in your computer (I/O), and in the meantime running independent code.
 
-
 ```ts
 const model = rm.getModel("<some model>") // accessing file, so it's an I/O operation
 
@@ -111,16 +110,6 @@ const finishedModel = await model // declare that you're waiting for "model" to 
 
 * This is **NOT** multithreading! Everything is still a single thread, it's just that read/write requests are not CPU bound, so they can happen simultaneously. JS will simply prioritize what code to process depending on when requests are done.
 
-Why this is important, is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `AbstractDifficulty.save`, `ModelScene.static`, `ModelScene.animate`, or even `rm.readDifficulty`.
+Why this is important is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `AbstractDifficulty.save` or `rm.readDifficulty`.
 
-This usually won't matter, but a good example is if you were trying to access the scene data on a `ModelScene` before the scene has finished, because it's waiting on files to be grabbed. You'd need to tell your code to wait for the scene to finish before it can access anything.
-
-```ts
-const staticPromise = scene.static("<model>")
-scene.objectInfo // potentially uninitialized
-
-await staticPromise // tell code to wait for scene to finish
-scene.objectInfo // guaranteed to be initialized
-```
-
-Often functions that are dealing with the active difficulty (such as the ModelScene stuff) will add their process to the active difficulty's internal `awaitingCompletion` field. The `AbstractDifficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
+Often functions that are dealing with the active difficulty will add their process to the active difficulty's internal `awaitingCompletion` field. The `AbstractDifficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
