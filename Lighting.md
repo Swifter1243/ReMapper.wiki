@@ -69,7 +69,7 @@ rm.basicEvent.centerLasers().on([0,1,0], 100).push()
 
 # Light Iterators
 
-Light iterators are designed to run `LightEvent`s through a sequence of "conditions" and "processes". It was initially designed to solve the problem of lighting custom environment lights. The issue being that custom environment lights would create new light IDs that aren't available in the editor. You could get around this by "allocating" existing light IDs and converting them in the script.
+Light iterators are designed to run `LightEvent`s through a sequence of "conditions" and "processes". It was initially designed to solve the problem of lighting custom environment lights. The issue being that custom environment lights would create new light IDs that aren't available in the editor. You could get around this by "allocating" existing light IDs and converting them in the script to your custom IDs.
 
 ```ts
 rm.lightIterator()
