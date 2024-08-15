@@ -138,6 +138,8 @@ Some of the light ID functions on light iterators are a little confusing at firs
 
 As [talked about above](#Light-Iterators), the purpose of light iterators focus on transferring "allocated" existing IDs to custom IDs. 
 
+***
+
 Let's say you have events on IDs `1, 2, 3`, and you want them to correspond to IDs `1001, 1002, 1003`. In this case this is easy, you can just use the `shiftIDs` function with an `offset` of 1000. 
 
 ```ts
@@ -158,3 +160,9 @@ rm.lightIterator()
     .shiftIDs(1000)
     .run()
 ```
+
+Typically light IDs are simple, with a fixed "step". However, sometimes there are cases where the "step" changes. For example, let's say we have our input IDs in the sequence `1, 2, 4`. This time, our "step" is at 1 at the first number, and then changes to 2 at the second number.
+
+![image](https://github.com/user-attachments/assets/37ba2aa1-529f-4093-85af-2e9ba986aed7)
+
+We will use the `normalizeWithChanges` function in order to transform this into a "normalized" (`1, 2, 3...`) sequence again. 
