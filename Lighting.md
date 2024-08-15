@@ -146,11 +146,11 @@ rm.lightIterator()
     .run()
 ```
 
-But what happens if you want the same output IDs, but your inputs are `1, 3, 5`? This is where the concept of "normalization" comes in. The first thing we can notice is the "step" (difference) between each ID is 2.
+But what happens if you want the same output IDs, but your inputs are `1, 3, 5`? This is where the concept of "normalization" comes in, we want this sequence back to `1, 2, 3` before we shift it. The first thing we can notice is the "step" (difference) between each ID is 2.
 
 ![image](https://github.com/user-attachments/assets/8bd953ef-53b9-44ce-8008-9a20f04ac9b4)
 
-For this purpose, we can easily use `normalizeLinear`, with the goal of bringing this sequence back to a simple `1, 2, 3`. It takes in parameters `step` and `start`. Our "step" is 2, since there is a difference of 2 between each light ID, and our "start" is 1, since the sequence starts at 1.
+For this purpose, we can easily use `normalizeLinear`. It takes in parameters `step` and `start`. Our "step" is 2, since there is a difference of 2 between each light ID, and our "start" is 1, since the sequence starts at 1.
 
 ```ts
 rm.lightIterator()
