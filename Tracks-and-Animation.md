@@ -17,6 +17,36 @@ rm.animateTrack({
 }).push()
 ```
 
+# Point Definitions
+
+`rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data:
+```ts
+map.pointDefinitions['Blue To Red'] = [
+    [0, 0, 1, 0, 0],
+    [1, 0, 0, 0, 1],
+]
+
+rm.note({
+    animation: {
+        color: 'Blue To Red',
+    },
+}).push()
+```
+
+# Individual Path Animation
+
+Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
+```ts
+rm.note({
+    animation: {
+       offsetPosition: [
+          [0, 10, 0, 0],
+          [0, 0, 0, 0.5]
+       ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
+    }
+}).push()
+```
+
 # Tracks
 
 Did you know Heck's track system supports more than one track? It can be in the form of either a string or an array of strings.
@@ -52,36 +82,6 @@ Also keep in mind that `rm.Track` does not appear as the type of `track` in the 
 ```ts
 rm.note({
     track: 'myTrack', // can be undefined, string, or string[]
-}).push()
-```
-
-# Point Definitions
-
-`rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data:
-```ts
-map.pointDefinitions['Blue To Red'] = [
-    [0, 0, 1, 0, 0],
-    [1, 0, 0, 0, 1],
-]
-
-rm.note({
-    animation: {
-        color: 'Blue To Red',
-    },
-}).push()
-```
-
-# Individual Path Animation
-
-Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
-```ts
-rm.note({
-    animation: {
-       offsetPosition: [
-          [0, 10, 0, 0],
-          [0, 0, 0, 0.5]
-       ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
-    }
 }).push()
 ```
 
