@@ -200,16 +200,6 @@ Let's say there's not really a pattern in the IDs we want to transfer, maybe the
 
 In order to achieve this, we can use the `remapIDs` function. It takes a dictionary that maps input IDs to output IDs, similarly to what was shown above:
 ```ts
-{
-    3: 1000,
-    9: 1001,
-    5: 1002,
-    6: 1003
-}
-```
-
-To fix our sequence, we can write our light iterator like so:
-```ts
 rm.lightIterator()
     .remapIDs({
         3: 1000,
