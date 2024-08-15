@@ -17,6 +17,20 @@ rm.animateTrack({
 }).push()
 ```
 
+# Individual Path Animation
+
+Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
+```ts
+rm.note({
+    animation: {
+       offsetPosition: [
+          [0, 10, 0, 0],
+          [0, 0, 0, 0.5]
+       ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
+    }
+}).push()
+```
+
 # Point Definitions
 
 `rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data:
@@ -30,20 +44,6 @@ rm.note({
     animation: {
         color: 'Blue To Red',
     },
-}).push()
-```
-
-# Individual Path Animation
-
-Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
-```ts
-rm.note({
-    animation: {
-       offsetPosition: [
-          [0, 10, 0, 0],
-          [0, 0, 0, 0.5]
-       ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
-    }
 }).push()
 ```
 
