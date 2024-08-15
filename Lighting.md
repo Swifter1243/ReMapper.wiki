@@ -199,7 +199,7 @@ Let's say there's not really a pattern in the IDs we want to transfer, maybe the
 ```
 
 In order to achieve this, we can use the `remapIDs` function. It takes a dictionary that maps input IDs to output IDs, similarly to what was shown above:
-```
+```ts
 {
     3: 1000,
     9: 1001,
