@@ -133,8 +133,8 @@ rm.lightIterator()
 Some of the light ID functions on light iterators are a little confusing at first glance as to what they are trying to achieve. Mainly this is covering the following functions:
 - `normalizeLinear`
 - `normalizeWithChanges`
+- `shiftIDs`
 - `transformLinear`
-- `transformWithChanges`
 
 As [talked about above](#Light-Iterators), the purpose of light iterators focus on transferring "allocated" existing IDs to custom IDs. 
 
@@ -152,11 +152,11 @@ But what happens if you want the same output IDs, but your inputs are `1, 3, 5`?
 
 ![image](https://github.com/user-attachments/assets/8bd953ef-53b9-44ce-8008-9a20f04ac9b4)
 
-For this purpose, we can easily use `normalizeLinear`. It takes in parameters `step` and `start`. Our "step" is 2, since there is a difference of 2 between each light ID, and our "start" is 1, since the sequence starts at 1.
+For this purpose, we can easily use `normalizeLinear`. It takes in parameters `start` and `step`. Our "start" is 1, since the sequence starts at 1, and our "step" is 2, since there is a difference of 2 between each light ID.
 
 ```ts
 rm.lightIterator()
-    .normalizeLinear(2, 1)
+    .normalizeLinear(1, 2)
     .shiftIDs(1000)
     .run()
 ```
@@ -165,4 +165,21 @@ Typically light IDs are simple, with a fixed "step". However, sometimes there ar
 
 ![image](https://github.com/user-attachments/assets/37ba2aa1-529f-4093-85af-2e9ba986aed7)
 
-We will use the `normalizeWithChanges` function in order to transform this into a "normalized" (`1, 2, 3...`) sequence again. 
+We will use the `normalizeWithChanges` function in order to transform this into a "normalized" (`1, 2, 3...`) sequence again. It takes in parameters `start` and `map`. The start of our sequence is 1, and the map basically encodes positions in the sequence and what step they have. For example:
+```ts
+{
+   1: 1 // at the first number our step is 1
+   2: 2 // at the second number our step is 2
+}
+```
+
+So in order to fix our sequence, we can write our light iterator like so:
+```ts
+rm.lightIterator()
+    .normalizeWithChanges(1, {
+        1: 1,
+        2: 2,
+    })
+    .shiftIDs(1000)
+    .run()
+```
