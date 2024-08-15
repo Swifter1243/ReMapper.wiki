@@ -127,3 +127,34 @@ rm.lightIterator()
     .setIDs(1)
     .processEvents(myEvents)
 ```
+
+## Normalizing/Transforming
+
+Some of the light ID functions on light iterators are a little confusing at first glance as to what they are trying to achieve. Mainly this is covering the following functions:
+- `normalizeLinear`
+- `normalizeWithChanges`
+- `transformLinear`
+- `transformWithChanges`
+
+As [talked about above](#Light-Iterators), the purpose of light iterators focus on transferring "allocated" existing IDs to custom IDs. 
+
+Let's say you have events on IDs `1, 2, 3`, and you want them to correspond to IDs `1001, 1002, 1003`. In this case this is easy, you can just use the `shiftIDs` function with an `offset` of 1000. 
+
+```ts
+rm.lightIterator()
+    .shiftIDs(1000)
+    .run()
+```
+
+But what happens if you want the same output IDs, but your inputs are `1, 3, 5`? This is where the concept of "normalization" comes in. The first thing we can notice is the "step" (difference) between each ID is 2.
+
+![image](https://github.com/user-attachments/assets/8bd953ef-53b9-44ce-8008-9a20f04ac9b4)
+
+For this purpose, we can easily use `normalizeLinear`, with the goal of bringing this sequence back to a simple `1, 2, 3`. It takes in parameters `step` and `start`. Our "step" is 2, since there is a difference of 2 between each light ID, and our "start" is 1, since the sequence starts at 1.
+
+```ts
+rm.lightIterator()
+    .normalizeLinear(2, 1)
+    .shiftIDs(1000)
+    .run()
+```
