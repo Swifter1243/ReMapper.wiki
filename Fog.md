@@ -14,7 +14,7 @@ These are explained more thoroughly and visually [here](https://github.com/Nasaf
 
 The process for changing fog parameters is not very straight-forward. It requires a mix of capturing the top most object on the hierarchy, changing it's fog component, adding a track to it, and then animating it's fog component with an AnimateComponent event if you want to change it again later. The process is also entirely different in V2. 
 
-In order to simplify this process, all fog related changes are simplified to `FogEvent`s on a difficulty's `fogEvent`s array. They simply store the parameter changes/animation, the duration, and the beat of the change. On save, these events are unpacked to the corresponding environment statement and animation events.
+In order to simplify this process, all fog related changes are simplified to `FogEvent`s on a difficulty's `fogEvents` array. They simply store the parameter changes/animation, the duration, and the beat of the change. On save, these events are unpacked to the corresponding environment statement and animation events.
 
 The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters. 
 
