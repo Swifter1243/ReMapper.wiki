@@ -35,7 +35,6 @@ There are also additional overloads to move `beat` and `duration` to the functio
 
 ```ts
 // These 3 statements are all the same.
-
 rm.adjustFog({
     beat: 10,
     duration: 3,
