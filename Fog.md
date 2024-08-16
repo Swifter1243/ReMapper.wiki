@@ -9,3 +9,41 @@ The shader has 4 parameters:
 - `height` The height of the region where objects are effected by height fog
 
 These are explained more thoroughly and visually [here](https://github.com/Nasafrasa/MapScripts/wiki/RM3.4#base-environment-documentaion), but the code snippets are out of date.
+
+# Fog Events
+
+# Control
+
+The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters. 
+
+```ts
+rm.adjustFog({
+    beat: 10,
+    duration: 3,
+    attenuation: [[0.0001, 0], [1, 1]],
+    height: [[10, 0], [20, 1]],
+    offset: [[0, 0], [10, 1]],
+    startY: [[-20, 0], [-10, 1]]
+})
+```
+
+There are also additional overloads to move `beat` and `duration` to be additional parameters instead of being inside the object literal.
+
+```ts
+// These 3 (above and below) statements are all the same.
+
+rm.adjustFog(10, {
+    duration: 3,
+    attenuation: [[0.0001, 0], [1, 1]],
+    height: [[10, 0], [20, 1]],
+    offset: [[0, 0], [10, 1]],
+    startY: [[-20, 0], [-10, 1]]
+})
+
+rm.adjustFog(10, 3, {
+    attenuation: [[0.0001, 0], [1, 1]],
+    height: [[10, 0], [20, 1]],
+    offset: [[0, 0], [10, 1]],
+    startY: [[-20, 0], [-10, 1]]
+})
+```
