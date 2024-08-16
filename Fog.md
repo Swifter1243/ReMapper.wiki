@@ -29,7 +29,7 @@ rm.adjustFog({
 })
 ```
 
-There are also additional overloads to move `beat` and `duration` to the function parameters instead of being inside the object literal:
+There are also additional overloads to move `beat` and `duration` to the function parameters instead of being inside the object literal.
 
 ```ts
 // These 3 (above and below) statements are all the same.
@@ -50,7 +50,7 @@ rm.adjustFog(10, 3, {
 })
 ```
 
-Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value:
+Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value.
 
 ```ts
 rm.adjustFog({
