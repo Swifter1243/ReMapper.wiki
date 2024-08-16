@@ -24,6 +24,7 @@ animation: {
 animation: {
    position: [
       [x, y, z, t, flags?],
+      [x, y, z, t, flags?]
    ]
 }
 ```
