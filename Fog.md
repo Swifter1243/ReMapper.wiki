@@ -16,6 +16,8 @@ The process for changing fog parameters is not very straight-forward. It require
 
 In order to simplify this process, all fog related changes are simplified to `FogEvent`s on a difficulty's `fogEvents` array. They simply store the parameter changes/animation, the duration, and the beat of the change. On save, these events are unpacked to the corresponding environment statement and animation events.
 
+***
+
 The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters:
 
 ```ts
