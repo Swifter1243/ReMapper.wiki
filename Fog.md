@@ -61,7 +61,7 @@ rm.adjustFog(10, 3, {
 })
 ```
 
-Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value.
+Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms).
 
 ```ts
 rm.adjustFog({
