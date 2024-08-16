@@ -34,7 +34,16 @@ rm.adjustFog({
 There are also additional overloads to move `beat` and `duration` to the function parameters instead of being inside the object literal.
 
 ```ts
-// These 3 (above and below) statements are all the same.
+// These 3 statements are all the same.
+
+rm.adjustFog({
+    beat: 10,
+    duration: 3,
+    attenuation: [[0.0001, 0], [1, 1]],
+    height: [[10, 0], [20, 1]],
+    offset: [[0, 0], [10, 1]],
+    startY: [[-20, 0], [-10, 1]]
+})
 
 rm.adjustFog(10, {
     duration: 3,
