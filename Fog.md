@@ -16,7 +16,7 @@ The process for changing fog parameters is not very straight-forward. It require
 
 In order to simplify this process, all fog related changes are simplified to `FogEvent`s on a difficulty's `fogEvents` array. They simply store the parameter changes/animation, the duration, and the beat of the change. On save, these events are unpacked to the corresponding environment statement and animation events.
 
-The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters. 
+The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters:
 
 ```ts
 rm.adjustFog({
@@ -29,7 +29,7 @@ rm.adjustFog({
 })
 ```
 
-There are also additional overloads to move `beat` and `duration` to be additional parameters instead of being inside the object literal.
+There are also additional overloads to move `beat` and `duration` to the function parameters instead of being inside the object literal:
 
 ```ts
 // These 3 (above and below) statements are all the same.
@@ -50,7 +50,7 @@ rm.adjustFog(10, 3, {
 })
 ```
 
-Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value.
+Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value:
 
 ```ts
 rm.adjustFog({
