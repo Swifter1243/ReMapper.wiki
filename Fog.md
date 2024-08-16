@@ -47,3 +47,13 @@ rm.adjustFog(10, 3, {
     startY: [[-20, 0], [-10, 1]]
 })
 ```
+
+Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms) with a static value.
+
+```ts
+rm.adjustFog({
+    attenuation: 0.0001
+})
+```
+
+This is caused by the fog event being ambiguous between a static environment statement and an animation event. If it becomes an animation event, it will be converted to a simple keyframe on save.
