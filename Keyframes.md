@@ -15,7 +15,7 @@ Keyframes have 2 forms: "Simple" and "Complex".
 "Simple" is just a static value:
 ```ts
 animation: {
-   position: [0,0,0]
+   position: [x, y, z]
 }
 ```
 
@@ -23,9 +23,7 @@ animation: {
 ```ts
 animation: {
    position: [
-      [0, 0, 0, 0],
-      [0, 10, 0, 0.3],
-      [0, 3, 0, 0.7, 'easeInOutExpo']
+      [x, y, z, t, flags?],
    ]
 }
 ```
