@@ -18,7 +18,7 @@ In order to simplify this process, all fog related changes are simplified to `Fo
 
 ***
 
-The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from object parameters:
+The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from an object literal:
 
 ```ts
 rm.adjustFog({
