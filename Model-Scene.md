@@ -17,7 +17,7 @@ The builder functions take in different parameters, but in general you are provi
 
 ***
 
-`static` requests only a [model input](#model-input). This model is intended to stay the entire map. If the model is animated, the very start of the animation is used.
+`static` requests only a [model input](#model-input). This scene is intended to stay the entire map. If the model is animated, the very start of the animation is used.
 ```ts
 const scene = rm.modelScene.static('my_model')
 ```
