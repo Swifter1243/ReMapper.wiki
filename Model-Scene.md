@@ -75,7 +75,7 @@ scene.setTrackGroup('track', {
 })
 ```
 
-Object groups also accept `EnvironmentModelPiece`s, which summarize an environment object's `id`, `lookupMethod`, and the `transform` required to create it. Some are available in the `rm.ENVIRONMENT_MODEL_PIECES` constant.
+Object groups also accept `EnvironmentModelPiece`s, which summarize an environment object's `id`, `lookupMethod` required to create it, and the `transform` to fit it to a unit cube. Some are available in the `rm.ENVIRONMENT_MODEL_PIECES` constant.
 ```ts
 scene.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
 ```
