@@ -11,7 +11,7 @@ The constructor functions take in different parameters, but in general you are p
 rm.modelScene.static('my_model')
 ```
 
-`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input, and there are other properties to describe how the animation is controlled, such as `animationDuration`, `animationOffset`, and `loop`.
+`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input.
 ```ts
 rm.modelScene.multipleAnimated([
     {
@@ -21,6 +21,21 @@ rm.modelScene.multipleAnimated([
     {
         beat: 2,
         model: 'my_model_2'
+    }
+])
+```
+
+There are also other properties on a `SceneSwitch` to describe how the animation is controlled, such as `animationDuration`, `animationOffset`, and `loop`.
+```ts
+// Switch to the scene at beat 1, start the animation at beat 3, and until beat 6, play the animation 3 times.
+
+rm.modelScene.multipleAnimated([
+    {
+        beat: 1,
+        model: 'my_model_1',
+        animationDuration: 3,
+        animationOffset: 2,
+        loop: 3
     }
 ])
 ```
