@@ -6,17 +6,21 @@ Constructor functions for `ModelScene`s are stored under a `modelScene` namespac
 
 ![image](https://github.com/user-attachments/assets/9339d8c1-437e-4db6-9de5-8cffff9a3251)
 
-The constructor functions take in different parameters, but in general you are providing the information about the model and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
-
 There are 3 constructor functions:
 - `static`
 - `multipleAnimated`
 - `singleAnimated`
 
+The constructor functions take in different parameters, but in general you are providing the information about the model and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
+
+***
+
 `static` requests only a model input. If the model is animated, the very start of the animation is used. This is model intended to stay the entire map.
 ```ts
 rm.modelScene.static('my_model')
 ```
+
+***
 
 `multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input.
 ```ts
@@ -46,6 +50,8 @@ rm.modelScene.multipleAnimated([
     }
 ])
 ```
+
+***
 
 `singleAnimated` requests a model input, a time to start the animation, and the duration of the animation.
 ```ts
