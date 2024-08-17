@@ -26,12 +26,12 @@ rm.modelScene.static('my_model')
 ```ts
 rm.modelScene.multipleAnimated([
     {
-        beat: 0,
         model: 'my_model_1',
+        beat: 0
     },
     {
-        beat: 2,
-        model: 'my_model_2'
+        model: 'my_model_2',
+        beat: 2
     }
 ])
 ```
@@ -42,10 +42,10 @@ There are also other properties on a `SceneSwitch` to describe how the animation
 
 rm.modelScene.multipleAnimated([
     {
-        beat: 1,
         model: 'my_model_1',
-        animationDuration: 3,
+        beat: 1,
         animationOffset: 2,
+        animationDuration: 3,
         loop: 3
     }
 ])
