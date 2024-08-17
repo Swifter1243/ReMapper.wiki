@@ -13,7 +13,8 @@ A "model" processed by a `ModelScene` composes of an array of `ModelObject`s. A 
 * Note: `?` notates the element is optional
 
 - `position`, `rotation`, and `scale` describe the position or movement of the object.
-- `color` can be interpreted differently depending on the context of the model. For example, in [model to wall](Walls#model-to-wall)
+- `color` can be interpreted differently depending on the context of the model. For example, in [model to wall](Walls#model-to-wall) it encodes the color of the walls.
+- `group` describes the name of the [group](#groups) this object will be represented by.
 
 # Groups
 
