@@ -21,7 +21,7 @@ rm.animateTrack({
 
 Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
 ```ts
-rm.note({
+rm.colorNote({
     animation: {
        offsetPosition: [
           [0, 10, 0, 0],
