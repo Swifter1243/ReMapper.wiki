@@ -2,18 +2,18 @@
 
 A `ModelScene` is used to easily manage mass [environment/geometry](environment-and-geometry) object creation and recycling, as well as position objects that have a [track](https://github.com/Swifter1243/ReMapper/wiki/Tracks-and-Animation). It can work in tandem with the [remapper blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to manage object positions in Blender.
 
-## Constructor Functions
+## Builder Functions
 
-Constructor functions for `ModelScene`s are stored under a `modelScene` namespace for organization purposes:
+Functions to create a `ModelScene` class are stored under a `modelScene` namespace for organization purposes:
 
 ![image](https://github.com/user-attachments/assets/9339d8c1-437e-4db6-9de5-8cffff9a3251)
 
-There are 3 constructor functions:
+There are 3 builder functions:
 - `static`
 - `multipleAnimated`
 - `singleAnimated`
 
-The constructor functions take in different parameters, but in general you are providing the information about the [model](#model-objects) and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
+The builder functions take in different parameters, but in general you are providing the information about the [model](#model-objects) and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
 
 ***
 
@@ -69,7 +69,7 @@ const scene = rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
 
 ## Model Input
 
-Whenever a constructor function requests a "model input" (whether that be `StaticModelInput` or `AnimatedModelInput`), it's requesting the model and/or information on how to process the model.
+Whenever a `ModelScene` builder function requests a "model input" (whether that be `StaticModelInput` or `AnimatedModelInput`), it's requesting the model and/or information on how to process the model.
 
 The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` extension being optional), which will asynchronously fetch it on instantiation.
 ```ts
