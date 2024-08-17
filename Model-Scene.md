@@ -1,5 +1,7 @@
 # General Usage
 
+A `ModelScene` is used to easily manage mass environment/geometry object creation and pooling, as well as position objects that have a track. It can work in tandem with the [remapper blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to spawn objects from Blender.
+
 ## Constructor Functions
 
 Constructor functions for `ModelScene`s are stored under a `modelScene` namespace for organization purposes:
