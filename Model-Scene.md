@@ -17,14 +17,14 @@ The constructor functions take in different parameters, but in general you are p
 
 ***
 
-`static` requests only a model input. This model is intended to stay the entire map. If the model is animated, the very start of the animation is used.
+`static` requests only a [model input](#model-input). This model is intended to stay the entire map. If the model is animated, the very start of the animation is used.
 ```ts
 const scene = rm.modelScene.static('my_model')
 ```
 
 ***
 
-`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input.
+`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a [model input](#model-input).
 ```ts
 const scene = rm.modelScene.multipleAnimated([
     {
@@ -55,7 +55,7 @@ const scene = rm.modelScene.multipleAnimated([
 
 ***
 
-`singleAnimated` requests a model input, a time to start the animation, and the duration of the animation.
+`singleAnimated` requests a [model input](#model-input), a time to start the animation, and the duration of the animation.
 ```ts
 const scene = rm.modelScene.singleAnimated('my_model', 2, 5)
 ```
