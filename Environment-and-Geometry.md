@@ -16,7 +16,6 @@ You can create an environment statement [just like you would expect](Beatmap-Obj
 rm.environment({
     id: 'Sun',
     lookupMethod: 'Contains', // lookupMethod is "Contains" by default
-    position: [0, 0, 0]
 }).push()
 ```
 
