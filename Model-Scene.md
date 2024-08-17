@@ -80,7 +80,7 @@ Object groups also accept `EnvironmentModelPiece`s, which summarize an environme
 scene.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
 ```
 
-The default group (when the `group` property on a `ModelObject` isn't defined) is an object group, and you can call `scene.setDefaultObjectGroup` to set it.
+The default group (when the `group` property on a `ModelObject` isn't defined) is an object group, and you can call `setDefaultObjectGroup` to set it.
 ```ts
 scene.setDefaultObjectGroup(rm.geometry({
     type: 'Cube'
