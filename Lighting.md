@@ -6,7 +6,7 @@ All deprecated basic events that have an equivalent V3 event in the actual beatm
 
 ## Creating
 
-All of the constructor functions for basic events in ReMapper are stored under a `basicEvent` namespace for organization purposes:
+All of the builder functions for basic events in ReMapper are stored under a `basicEvent` namespace for organization purposes:
 
 ![image](https://github.com/user-attachments/assets/e839456f-153f-402b-9f10-58c160c14576)
 
@@ -19,12 +19,12 @@ rm.basicEvent.rightLaserSpeed({
 }).push()
 ```
 
-or by using their own special constructor with relevant parameters:
+or by using their own special builder function with relevant parameters:
 ```ts
 rm.basicEvent.rightLaserSpeed(4, 2, rm.SpinDirection.CLOCKWISE)
 ```
 
-there's also an `abstract` constructor which can be used to make any basic event, but it is typically unsafe.
+there's also an `abstract` builder function which can be used to make any basic event, but it is typically unsafe.
 ```ts
 rm.basicEvent.abstract({
     beat: 4,
@@ -212,7 +212,7 @@ rm.lightIterator()
 
 # V3 Events
 
-All of the constructor functions for v3 events in ReMapper are stored under a `v3Event` namespace for organization purposes:
+All of the builder functions for v3 events in ReMapper are stored under a `v3Event` namespace for organization purposes:
 
 ![image](https://github.com/user-attachments/assets/ebe945b2-2b3e-47e9-95ff-edad9027bb7a)
 
