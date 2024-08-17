@@ -20,7 +20,7 @@ Notice how there is no actual mesh/shape information in a model, it is up to the
 
 # Groups
 
-Every time a `ModelObject` references a group, it is expected to be "represented" by that group. Here are the different types of groups/ways model objects can be represented:
+Every time a `ModelObject` references a group, it is expected to be "represented" by that group. Here are the different types of ways model objects can be represented:
 - Track groups: Animate a track with the model object's movement.
 - Object groups: Create and animate a geometry/environment object with the model object's movement.
 
