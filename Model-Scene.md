@@ -1,5 +1,7 @@
 # Usage
 
+## Constructor Functions
+
 Constructor functions for `ModelScene`s are stored under a `modelScene` namespace for organization purposes:
 
 ![image](https://github.com/user-attachments/assets/9339d8c1-437e-4db6-9de5-8cffff9a3251)
