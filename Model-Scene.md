@@ -15,7 +15,7 @@ The constructor functions take in different parameters, but in general you are p
 
 ***
 
-`static` requests only a model input. If the model is animated, the very start of the animation is used. This is model intended to stay the entire map.
+`static` requests only a model input. This model is intended to stay the entire map. If the model is animated, the very start of the animation is used.
 ```ts
 rm.modelScene.static('my_model')
 ```
