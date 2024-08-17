@@ -142,7 +142,7 @@ rm.debugFitObjectToUnitCube(object, transform)
 
 ![image](https://github.com/user-attachments/assets/7e431551-f10f-4c8b-b77d-a13ee82ded61)
 
-## Creating
+## Creating Groups
 
 To add a track group to the scene, simply provide the track you wish to effect, it will also be the group name.
 ```ts
