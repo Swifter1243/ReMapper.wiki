@@ -1,3 +1,71 @@
+# Usage
+
+Constructor functions for `ModelScene`s are stored under a `modelScene` namespace for organization purposes:
+
+![image](https://github.com/user-attachments/assets/9339d8c1-437e-4db6-9de5-8cffff9a3251)
+
+The constructor functions take in different parameters, but in general you are providing the information about the model and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
+
+`static` requests only a model input. If the model is animated, the very start of the animation is used. This is model intended to stay the entire map.
+```ts
+rm.modelScene.static('my_model')
+```
+
+`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input, and there are other properties to describe how the animation is controlled, such as `animationDuration`, `animationOffset`, and `loop`.
+```ts
+rm.modelScene.multipleAnimated([
+    {
+        beat: 0,
+        model: 'my_model_1',
+    },
+    {
+        beat: 2,
+        model: 'my_model_2'
+    }
+])
+```
+
+`singleAnimated` requests a model input, a time to start the animation, and the duration of the animation.
+```ts
+rm.modelScene.singleAnimated('my_model', 2, 5)
+```
+
+Internally, this also uses the multi-scene approach, but with one `SceneSwitch`. If you want to access the `SceneSwitch` that is used, you can provide a callback.
+```ts
+rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
+    sceneSwitch.loop = 20
+})
+```
+
+## Model Input
+
+Whenever a constructor function requests a "model input" (whether that be `StaticModelInput` or `AnimatedModelInput`), it's requesting the model and/or information on how to process the model.
+
+The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` extension being optional), which will asynchronously fetch it on instantiation.
+```ts
+rm.modelScene.static('my_model')
+```
+
+You can also provide an array of [model objects](#model-objects):
+```ts
+rm.modelScene.static([
+    {
+        position: [0, 0, 0],
+        rotation: [0, 0, 0],
+        scale: [1, 1, 1]
+    },
+    ...
+])
+```
+
+Finally you can provide an object literal, where the `input` property is equivalent to the last 2 options, plus more that are already documented in the code.
+```ts
+rm.modelScene.static({
+    input: 'my_model',
+    ...
+})
+```
+
 # Model Objects
 
 A "model" processed by a `ModelScene` composes of an array of `ModelObject`s, which are structured like so:
