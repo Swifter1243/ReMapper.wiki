@@ -1,4 +1,4 @@
-# Usage
+# General Usage
 
 ## Constructor Functions
 
@@ -17,14 +17,14 @@ The constructor functions take in different parameters, but in general you are p
 
 `static` requests only a model input. This model is intended to stay the entire map. If the model is animated, the very start of the animation is used.
 ```ts
-rm.modelScene.static('my_model')
+const scene = rm.modelScene.static('my_model')
 ```
 
 ***
 
 `multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a model input.
 ```ts
-rm.modelScene.multipleAnimated([
+const scene = rm.modelScene.multipleAnimated([
     {
         model: 'my_model_1',
         beat: 0
@@ -40,7 +40,7 @@ There are also other properties on a `SceneSwitch` to describe how the animation
 ```ts
 // Switch to the scene at beat 1, start the animation at beat 3, and until beat 6, play the animation 3 times.
 
-rm.modelScene.multipleAnimated([
+const scene = rm.modelScene.multipleAnimated([
     {
         model: 'my_model_1',
         beat: 1,
@@ -55,12 +55,12 @@ rm.modelScene.multipleAnimated([
 
 `singleAnimated` requests a model input, a time to start the animation, and the duration of the animation.
 ```ts
-rm.modelScene.singleAnimated('my_model', 2, 5)
+const scene = rm.modelScene.singleAnimated('my_model', 2, 5)
 ```
 
 Internally, this also uses the multi-scene approach, but with one `SceneSwitch`. If you want to access the `SceneSwitch` that is used, you can provide a callback.
 ```ts
-rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
+const scene = rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
     sceneSwitch.loop = 20
 })
 ```
@@ -71,12 +71,12 @@ Whenever a constructor function requests a "model input" (whether that be `Stati
 
 The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` extension being optional), which will asynchronously fetch it on instantiation.
 ```ts
-rm.modelScene.static('my_model')
+const scene = rm.modelScene.static('my_model')
 ```
 
 You can also provide an array of [model objects](#model-objects):
 ```ts
-rm.modelScene.static([
+const scene = rm.modelScene.static([
     {
         position: [0, 0, 0],
         rotation: [0, 0, 0],
@@ -88,9 +88,53 @@ rm.modelScene.static([
 
 Finally you can provide an object literal, where the `input` property is equivalent to the last 2 options, plus more that are already documented in the code.
 ```ts
-rm.modelScene.static({
+const scene = rm.modelScene.static({
     input: 'my_model',
     ...
+})
+```
+
+## Instantiating
+
+Once you have set all of your [groups](#groups) after constructing the model scene class, you can call `instantiate` on it to actually process the model and place the objects.
+
+```ts
+const scene = rm.modelScene.static('my_model')
+
+...
+
+scene.instantiate()
+```
+
+***
+
+This is an [asynchronous function](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#asynchronous-functions) and awaiting it will give you a report of the scene.
+
+```ts
+const scene = rm.modelScene.static('my_model')
+
+...
+
+const sceneInfo = await scene.instantiate()
+```
+
+If you're doing something that relies on this information, it's best to trigger the instantiation, let the I/O operations happen, and then wait for it when you really need it. For example, let's say we would like to log the count of all objects in every group:
+```ts
+const scene = rm.modelScene.static('my_model')
+
+...
+
+const scenePromise = scene.instantiate()
+
+// do other stuff that doesn't rely on the scene info
+
+const sceneInfo = await scenePromise
+const groupInfo = [
+    ...Object.entries(sceneInfo.objectGroupInfo),
+    ...Object.entries(sceneInfo.trackGroupInfo)
+]
+groupInfo.forEach(([groupName, group]) => {
+    console.log(`Group ${groupName} had ${group.count} objects instantiated!`)
 })
 ```
 
