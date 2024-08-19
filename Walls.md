@@ -116,3 +116,31 @@ w.push()
 ```
 
 Internally this uses the `rm.setWallWorldTransform` function which references the `rm.bakeWallWorldTransform` function if it needs to bake.
+
+# Model To Wall
+
+The `rm.modelToWall` function is designed to represent [model objects](Model-Scene#model-objects) as walls. It takes an array of model objects or a string to the path of a `.rmmodel` file as an input for the model. You are also required to define the start and end of the walls' lifetime.
+
+The model objects are interpreted as unit cubes with the anchor point at their center. The `color` property is interpreted as `Wall.chromaColor`, and the `group` property is ignored.
+
+```ts
+rm.modelToWall('my_model', 0, 200)
+```
+
+The function returns a promise for an array of walls which have been used to construct the model.
+```ts
+const modelWalls = await rm.modelToWall('dormant/env', 0, 200)
+
+// Example: make all resulting walls green
+modelWalls.forEach((x) => {
+    x.chromaColor = [0, 1, 0]
+})
+```
+
+The optional `distribution` property controls the total spacing in beats that the walls are spawned. Walls are slightly shifted backwards from 0 to `distribution` beats in order to combat lag spikes from spawning too many walls at once. By default `distribution` is 0.3 beats.
+
+Their animations account for this shift (unless they are a string pointing to a point definition in the difficulty) in order to make the distribution seamless. `AssignPathAnimation` events will also not be able to account for the differing lifetimes of the walls.
+
+```ts
+rm.modelToWall('dormant/env', 0, 200, 3) // spread spawning of walls over 3 beats
+```
