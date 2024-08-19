@@ -132,8 +132,8 @@ The function returns a promise for an array of walls which have been used to con
 const modelWalls = await rm.modelToWall('dormant/env', 0, 200)
 
 // Example: make all resulting walls green
-modelWalls.forEach((x) => {
-    x.chromaColor = [0, 1, 0]
+modelWalls.forEach((wall) => {
+    wall.chromaColor = [0, 1, 0]
 })
 ```
 
