@@ -137,7 +137,9 @@ modelWalls.forEach((x) => {
 })
 ```
 
-The optional `distribution` property controls the total spacing in beats that the walls are spawned. Walls are slightly shifted backwards from 0 to `distribution` beats in order to combat lag spikes from spawning too many walls at once. By default `distribution` is 0.3 beats.
+***
+
+The optional `distribution` parameter controls the total spacing in beats that the walls are spawned. Walls are slightly shifted backwards from 0 to `distribution` beats in order to combat lag spikes from spawning too many walls at once. By default `distribution` is 0.3 beats.
 
 Their animations account for this shift (unless they are a string pointing to a point definition in the difficulty) in order to make the distribution seamless. `AssignPathAnimation` events will also not be able to account for the differing lifetimes of the walls.
 
