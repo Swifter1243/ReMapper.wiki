@@ -7,6 +7,8 @@ The constructor takes in a path to a [text model](#text-model) which will act as
 const text = await rm.text('my_model')
 ```
 
+## To Objects
+
 You can use the `toObjects` function on it to create an array of read only [model object](Model-Scene#model-objects)s based on an input string.
 ```ts
 const helloWorldText = text.toObjects('Hello World!')
@@ -20,6 +22,15 @@ const helloWorldText = text.toObjects('Hello World!')
 const scene = rm.modelScene.static(helloWorldText)
 scene.instantiate()
 ```
+
+## To Walls
+
+You can also use the `toWalls` function on `Text` to automatically plug the result of `toObjects` into [model to wall](Walls#model-to-wall).
+```ts
+const text = await rm.text('my_model')
+text.toWalls('Hello World!', 0, 20)
+```
+It uses the same parameters as `modelToWall` except the input model is replaced with the text you want to turn into walls.
 
 # Text Model
 
