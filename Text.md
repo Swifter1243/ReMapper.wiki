@@ -12,5 +12,14 @@ You can use the `toObjects` function on it to create an array of read only [mode
 const helloWorldText = text.toObjects('Hello World!')
 ```
 
+You can use these objects in whatever way you please, such as plugging them in as the [model input](Model-Scene#model-input) for a model scene.
+```ts
+const text = await rm.text('my_model')
+const helloWorldText = text.toObjects('Hello World!')
+
+const scene = rm.modelScene.static(helloWorldText)
+scene.instantiate()
+```
+
 # Text Model
 
