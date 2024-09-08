@@ -34,3 +34,8 @@ It uses the same parameters as `modelToWall` except the input model is replaced 
 
 # Text Model
 
+![image](https://github.com/user-attachments/assets/95c095da-652a-426e-bb2a-f4f1352b84b0)
+
+
+
+![image](https://github.com/user-attachments/assets/780a2a44-8647-4ba3-b3f3-04f3ee5716ac)
