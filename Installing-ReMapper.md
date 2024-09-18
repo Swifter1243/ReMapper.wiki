@@ -45,7 +45,7 @@ If you want your script to reload when you save or when key files change (***HIG
 To install it, just run this command in a Powershell window:
 
 ```
-deno install -qAf --unstable https://x.nest.land/denon/denon.ts
+deno install -qAf --unstable https://deno.land/x/denon/denon.ts
 ```
 
 ***
