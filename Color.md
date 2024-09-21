@@ -1,12 +1,14 @@
-All colors in the beatmap are read as an RGB array.
+All colors in the beatmap are read as an RGB (red, green, blue) array, where each channel's influence is encoded between 0-1.
 
 `[r, g, b]`
 
-But before the map is saved, ReMapper provides some useful ways to generate RGB colors by utilizing different formats.
+* Note: RGB values can actually exceed 1, which in terms of lights, causes them to be brighter.
+
+Before the map is saved, ReMapper provides some useful ways to generate RGB colors by utilizing different formats.
 
 # HEX
 
-Hexidecimal numbers use a "base 16" format, meaning that we "carry the 1" at 16 instead of 10. You are probably used to seeing it in other programs, it looks something like:
+Hexidecimal numbers store RGB values in a "base 16" format, meaning that we "carry the 1" at 16 instead of 10. You are probably used to seeing it in other programs, it looks something like:
 ```
 #A9FBE3
 ```
@@ -29,3 +31,14 @@ The `rm.RGBtoHEX` function lets you do the reverse, and input an RGB array to ge
 ```ts
 rm.HEXtoRGB([0.66, 0.98, 0.89]) // ~ #A9FBE3
 ```
+
+# HSV
+
+While RGB reads "red", "green", and "blue" channels, HSV reads as quantities of "hue", "saturation", and "value":
+- Hue: The pure color being displayed, it would be like going around a color wheel. Different hues could be "green", "blue", "red", "yellow".. etc.
+- Saturation: The vibrance of the color. Zero saturation is completely grayscale, while full saturation is super punchy, pure and bright colors.
+- Value: The amount of the color, think of it like a scalar. Zero value is black, while full value is the untouched color made by the other two parameters.
+
+![image](https://github.com/user-attachments/assets/e2081e16-da5e-4420-b346-09a0b6c4e3f8)
+
+This format is an extremely intuitive way to quantify color, which is why you see it in so many color pickers. 
