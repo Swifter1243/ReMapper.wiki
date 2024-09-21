@@ -11,7 +11,6 @@
 - [Beatmap Objects](Beatmap-Objects)
 - [Notemods](Notemods)
 - [Walls](Walls)
-- [Environment and Geometry](Environment-and-Geometry)
 
 ## Animation
 - [Tracks and Animation](Tracks-and-Animation)
@@ -26,6 +25,7 @@
 ## Visuals
 - [Lighting](Lighting)
 - [Fog](Fog)
+- [Environment and Geometry](Environment-and-Geometry)
 
 ## Math
 - [Array Utilities](Array-Utilities)
