@@ -31,6 +31,10 @@
 - [Array Utilities](Array-Utilities)
 - [Vector Utilities](Vector-Utilities)
 - [Matrix Utilities](Matrix-Utilities)
+- [Lerp](Lerp)
+- [Random](Random)
+- [Rounding](Rounding)
+- [Noise](Noise)
 
 ## Misc
 - [Color](Color)
