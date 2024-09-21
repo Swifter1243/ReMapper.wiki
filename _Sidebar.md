@@ -15,6 +15,7 @@
 
 ## Animation
 - [Tracks and Animation](Tracks-and-Animation)
+- [Easings](Easings)
 - [Keyframes](Keyframes)
 - [Animation Baking](Animation-Baking)
 
@@ -27,8 +28,10 @@
 - [Fog](Fog)
 
 ## Math
-- [Array and Vector Utilities](Array-and-Vector-Utilities)
-- [Transformation Utilities](Transformation-Utilities)
+- [Array Utilities](Array-Utilities)
+- [Vector Utilities](Vector-Utilities)
+- [Matrix Utilities[Matrix-Utilities)
 
 ## Misc
+- [Color](Color)
 - [Cache System](Cache-System)
