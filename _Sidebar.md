@@ -18,14 +18,14 @@
 - [Keyframes](Keyframes)
 - [Animation Baking](Animation-Baking)
 
-## Models
-- [Model Scene](Model-Scene)
-- [Text](Text)
-
 ## Visuals
 - [Lighting](Lighting)
 - [Fog](Fog)
 - [Environment and Geometry](Environment-and-Geometry)
+
+## Models
+- [Model Scene](Model-Scene)
+- [Text](Text)
 
 ## Math
 - [Array Utilities](Array-Utilities)
