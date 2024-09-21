@@ -34,8 +34,13 @@ It uses the same parameters as `modelToWall` except the input model is replaced 
 
 # Text Model
 
+A text model basically composes of models for every single character you might want to use.
+
 ![image](https://github.com/user-attachments/assets/95c095da-652a-426e-bb2a-f4f1352b84b0)
 
-
+For all of the objects composing a character, they should all share a material with a name which matches the character you want to use.
+* Tip: If you have a selection of the objects composing your character and want them all to have a shared material, create a material on the active element, and then `Ctrl + L` -> `Link Materials`
 
 ![image](https://github.com/user-attachments/assets/780a2a44-8647-4ba3-b3f3-04f3ee5716ac)
+
+You should then use [ReMapper Blender Exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to turn this into a `.rmmodel` file.
