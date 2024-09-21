@@ -7,7 +7,7 @@
 # Code
 - [High Level Overview](High-Level-Overview)
 
-## Gameplay Objects
+## Beatmap
 - [Beatmap Objects](Beatmap-Objects)
 - [Notemods](Notemods)
 - [Walls](Walls)
