@@ -30,7 +30,7 @@
 ## Math
 - [Array Utilities](Array-Utilities)
 - [Vector Utilities](Vector-Utilities)
-- [Matrix Utilities[Matrix-Utilities)
+- [Matrix Utilities](Matrix-Utilities)
 
 ## Misc
 - [Color](Color)
