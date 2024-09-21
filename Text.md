@@ -43,4 +43,6 @@ For all of the objects composing a character, they should all share a material w
 
 ![image](https://github.com/user-attachments/assets/780a2a44-8647-4ba3-b3f3-04f3ee5716ac)
 
-You should then use [ReMapper Blender Exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to turn this into a `.rmmodel` file.
+You should then use [ReMapper Blender Exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to turn this into a `.rmmodel` file. 
+
+[Here](https://drive.google.com/drive/folders/1AQjNkXDj0W81lSEFAJZAZsmcdlB4yBlI?usp=drive_link) is an example of a working model.
