@@ -4,7 +4,7 @@
 
 All deprecated basic events that have an equivalent V3 event in the actual beatmap (e.g. `BPMEvent`, `BoostEvent`) are converted on load to their V3 counterpart.
 
-## Creating
+## Creating A Basic Event
 
 All of the builder functions for basic events in ReMapper are stored under a `basicEvent` namespace for organization purposes:
 
