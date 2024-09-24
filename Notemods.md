@@ -2,7 +2,7 @@
 
 Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) as well as [animation properties](https://github.com/Aeroluna/Heck/wiki/AnimationProperties) to understand how to manipulate notes.
 
-# Running Custom Code On Each Note
+# Running Code On Each Note
 
 An `AbstractDifficulty` has arrays for all of the notes types; `notes`, `bombs`, `arcs`, and `chains`. It also has an `allNotes` union array which combines all of these. 
 
