@@ -71,7 +71,7 @@ map.allNotes.forEach(note => {
 
 # Fake Notes
 
-As of beatmap V3, fake notes were separated into their own array in the `customData` property of the difficulty. The issue is that this is not the case on beatmap V2. To simplify matters, the `fake` property on ReMapper's notes will either export with the property in V2, or split the array on save in V3.
+As of beatmap V3, fake notes were separated into their own array in the `customData` property of the difficulty. This creates an issue because this is not the case on beatmap V2. To simplify matters, the `fake` property on ReMapper's notes will either export with the property in V2, or split the array on save in V3.
 
 ```ts
 rm.colorNote({
