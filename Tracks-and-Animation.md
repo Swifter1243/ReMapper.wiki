@@ -1,4 +1,6 @@
-## This guide builds upon Heck's [Animation](https://github.com/Aeroluna/Heck/wiki/Animation) schema, which you should read first.
+# Prerequisites
+
+This guide builds upon Heck's animation schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation
 
 # Events
 
