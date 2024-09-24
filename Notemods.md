@@ -24,7 +24,7 @@ Whatever array you're iterating will only give you access to the properties that
 
 ![image](https://github.com/user-attachments/assets/0274eea8-966d-4196-bef8-94293f1fa59f)
 
-The issue is that `Arc` does not have the `disableSpawnEffect` property, so TypeScript won't let you modify it incase you happen to iterate an `Arc`.
+As you can see in the screenshot above, your editor will tell you why the error has occured. The error above is that `Arc` does not have the `disableSpawnEffect` property, so TypeScript won't let you modify it in case you happen to iterate an `Arc`.
 
 In order to get around this, you need to tell TypeScript that at runtime you are only going to change `disableSpawnEffect` on the notes that have it. You can do this with a simple if statement, and it should recognize that you have access to that property inside of the if statement.
 
