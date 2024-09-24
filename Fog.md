@@ -1,8 +1,8 @@
 # Parameters
 
-Beat Saber's fog shader is split into 2 parts, a height fog that dissolves objects vertically, and a distance fog that engulfs objects based on how far they are from the viewer.
+Beat Saber's fog component is split into 2 parts, a height fog that dissolves objects vertically, and a distance fog that engulfs objects based on how far they are from the viewer.
 
-The shader has 4 parameters:
+The component has 4 parameters:
 - `attenuation` The rate of distance fog accumulation (could be thought of as "visibility", where 0 is completely visible and 1 is where no light reaches you)
 - `offset` The distance from the player that distance fog starts
 - `startY` The Y value at which objects get completely dissolved by height fog
@@ -12,7 +12,7 @@ These are explained more thoroughly and visually [here](https://github.com/Nasaf
 
 # Fog Events
 
-The process for changing fog parameters is not very straight-forward. It requires a mix of capturing the [base environment](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry#base-environment), changing it's fog component, adding a track to it, and then animating it's fog component with an AnimateComponent event if you want to change it again later. The process is also entirely different in V2. 
+Without ReMapper, the process for changing fog parameters is not very straight-forward. It requires a mix of capturing the [base environment](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry#base-environment), changing it's fog component, adding a track to it, and then animating it's fog component with an AnimateComponent event if you want to change it again later. The process is also entirely different in V2. 
 
 In order to simplify this process, all fog related changes are simplified to `FogEvent`s on a difficulty's `fogEvents` array. They simply store the parameter changes/animation, the duration, and the beat of the change. On save, these events are unpacked to the corresponding environment statement and animation events.
 
