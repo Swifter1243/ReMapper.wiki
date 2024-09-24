@@ -90,7 +90,7 @@ rm.colorNote({
 
 # Note Iterators
 
-Note iterators are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a verbose for loop.
+Note iterators are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a direct for loop.
 
 ```ts
 rm.noteIterator()
