@@ -29,7 +29,7 @@ rm.basicEvent.backLasers().on(backLasersColor).push()
 
 The `rm.RGBtoHEX` function lets you do the reverse, and input an RGB array to get out a HEX string:
 ```ts
-rm.HEXtoRGB([0.66, 0.98, 0.89]) // ~ #A9FBE3
+rm.HEXtoRGB(0.66, 0.98, 0.89) // ~ #A9FBE3
 ```
 
 # HSV
@@ -42,3 +42,13 @@ While RGB reads "red", "green", and "blue" channels, HSV reads as quantities of 
 ![image](https://github.com/user-attachments/assets/e2081e16-da5e-4420-b346-09a0b6c4e3f8)
 
 This format is an extremely intuitive way to quantify color, which is why you see it in so many color pickers. 
+
+RGB colors can be generated from HSV values using the `rm.HSVtoRGB` function:
+```ts
+rm.HSVtoRGB(0, 1, 1) // ~ [1, 0, 0]
+```
+
+Similarly, HSV colors can be generated from RGB values using the `rm.RGBtoHSV` function:
+```ts
+rm.RGBtoHSV(1, 0, 0) // ~ [0, 1, 1]
+```
