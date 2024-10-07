@@ -66,6 +66,8 @@ You can visualize this as essentially drawing a straight line between our two co
 
 ![image](https://github.com/user-attachments/assets/1cd21507-2fc0-447e-afed-817770d3857b)
 
+* Note: Because of our perception of colors, the line might not be *completely* straight. Though, it is a useful way to think about it.
+
 However, you can also convert the colors to HSV, interpolate their components (while making sure that the hue is SPHERICALLY interpolated), and then convert them back to HSV. This can be done using the `rm.lerpHSV` function.
 
 ```ts
