@@ -37,7 +37,7 @@ rm.HEXtoRGB([0.66, 0.98, 0.89]) // ~ #A9FBE3
 While RGB reads "red", "green", and "blue" channels, HSV reads as quantities of "hue", "saturation", and "value":
 - Hue: The pure color being displayed, it would be like going around a color wheel. Different hues could be "green", "blue", "red", "yellow".. etc.
 - Saturation: The vibrance of the color. Zero saturation is completely grayscale, while full saturation is super punchy, pure and bright colors.
-- Value: The amount of the color, think of it like a scalar. Zero value is black, while full value is the untouched color made by the other two parameters.
+- Value: The amount of the color, think of it like a multiplier for the brightness of the color. Zero value is black, while full value is the untouched color made by the other two parameters.
 
 ![image](https://github.com/user-attachments/assets/e2081e16-da5e-4420-b346-09a0b6c4e3f8)
 
