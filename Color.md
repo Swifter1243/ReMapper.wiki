@@ -65,3 +65,43 @@ rm.lerpRGB([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 0.5, 0.5]
 You can visualize this as essentially drawing a straight line through the color wheel.
 
 ![image](https://github.com/user-attachments/assets/b5f1bda0-61fb-44f5-b389-bae5470b2aef)
+
+However, you can also convert the colors to HSV, interpolate their components (while making sure that hue is SPHERICALLY interpolated), and then convert them back to HSV. This can be done using the `rm.lerpHSV` function.
+
+```ts
+rm.lerpHSV([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 1, 0]
+```
+
+Notice how the resulting color is different this time. This time, you can imagine that we're interpolating the color around the color wheel instead.
+
+![image](https://github.com/user-attachments/assets/d0b2175e-fa8e-45f7-bb6a-00bf0fe5dfa0)
+
+***
+
+To further demonstrate this difference, take a look at what happens if we compare the gradients of the two interpolations side by side. The top half is interpolated with RGB, and the bottom half is interpolated with HSV.
+
+![image](https://github.com/user-attachments/assets/aad3974e-bb48-43b2-8795-061d59cf4a32)
+
+* If you're curious, this image was generated with this code:
+```ts
+const width = 400
+const height = 300
+const image = rm.image(width, height)
+
+const col1: rm.ColorVec = [1, 0, 0]
+const col2: rm.ColorVec = [0, 1, 1]
+
+for (let x = 0; x < width; x++) {
+    const fraction = x / (width - 1)
+
+    for (let y = 0; y < height; y++) {
+        const isAboveMiddle = y < height / 2
+        const color = isAboveMiddle 
+            ? rm.lerpRGB(col1, col2, fraction) 
+            : rm.lerpHSV(col1, col2, fraction)
+        image.setPixel(x, y, color)
+    }
+}
+
+image.save('lerp_rgb_hsv.png')
+```
