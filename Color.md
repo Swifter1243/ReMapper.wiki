@@ -66,13 +66,13 @@ You can visualize this as essentially drawing a straight line through the color 
 
 ![image](https://github.com/user-attachments/assets/b5f1bda0-61fb-44f5-b389-bae5470b2aef)
 
-However, you can also convert the colors to HSV, interpolate their components (while making sure that hue is SPHERICALLY interpolated), and then convert them back to HSV. This can be done using the `rm.lerpHSV` function.
+However, you can also convert the colors to HSV, interpolate their components (while making sure that the hue is SPHERICALLY interpolated), and then convert them back to HSV. This can be done using the `rm.lerpHSV` function.
 
 ```ts
 rm.lerpHSV([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 1, 0]
 ```
 
-Notice how the resulting color is different this time. This time, you can imagine that we're interpolating the color around the color wheel instead.
+Notice how the resulting color is different now. This time, you can imagine that we're interpolating the color around the color wheel instead.
 
 ![image](https://github.com/user-attachments/assets/d0b2175e-fa8e-45f7-bb6a-00bf0fe5dfa0)
 
