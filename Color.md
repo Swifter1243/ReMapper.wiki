@@ -62,7 +62,7 @@ If you want to interpolate (blend) colors in the most simple way possible, you c
 rm.lerpRGB([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 0.5, 0.5]
 ```
 
-You can visualize this as essentially drawing a straight line through the color wheel.
+You can visualize this as essentially drawing a straight line between our two colors on the color wheel.
 
 ![image](https://github.com/user-attachments/assets/1cd21507-2fc0-447e-afed-817770d3857b)
 
@@ -72,7 +72,7 @@ However, you can also convert the colors to HSV, interpolate their components (w
 rm.lerpHSV([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 1, 0]
 ```
 
-Notice how the resulting color is different now. This time, you can imagine that we're interpolating the color around the color wheel instead.
+Notice how the resulting color is different now. This time, you can imagine that we're drawing an arc between our two points to connect them.
 
 ![image](https://github.com/user-attachments/assets/da90ffd9-8e4b-4ce1-bf8c-750c2b3107ef)
 
