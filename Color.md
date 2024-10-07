@@ -64,7 +64,7 @@ rm.lerpRGB([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 0.5, 0.5]
 
 You can visualize this as essentially drawing a straight line through the color wheel.
 
-![image](https://github.com/user-attachments/assets/b5f1bda0-61fb-44f5-b389-bae5470b2aef)
+![image](https://github.com/user-attachments/assets/1cd21507-2fc0-447e-afed-817770d3857b)
 
 However, you can also convert the colors to HSV, interpolate their components (while making sure that the hue is SPHERICALLY interpolated), and then convert them back to HSV. This can be done using the `rm.lerpHSV` function.
 
@@ -74,7 +74,7 @@ rm.lerpHSV([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 1, 0]
 
 Notice how the resulting color is different now. This time, you can imagine that we're interpolating the color around the color wheel instead.
 
-![image](https://github.com/user-attachments/assets/d0b2175e-fa8e-45f7-bb6a-00bf0fe5dfa0)
+![image](https://github.com/user-attachments/assets/da90ffd9-8e4b-4ce1-bf8c-750c2b3107ef)
 
 ***
 
