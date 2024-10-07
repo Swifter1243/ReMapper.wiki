@@ -72,7 +72,7 @@ However, you can also convert the colors to HSV, interpolate their components (w
 rm.lerpHSV([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 1, 0]
 ```
 
-Notice how the resulting color is different now. This time, you can imagine that we're drawing an arc between our two points to connect them.
+Notice how the resulting color is different now. This time, you can imagine that we're drawing an arc between our two points to connect them around the color wheel.
 
 ![image](https://github.com/user-attachments/assets/da90ffd9-8e4b-4ce1-bf8c-750c2b3107ef)
 
