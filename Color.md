@@ -43,6 +43,8 @@ While RGB reads "red", "green", and "blue" channels, HSV reads as quantities of 
 
 This format is an extremely intuitive way to quantify color, which is why you see it in so many color pickers. 
 
+***
+
 RGB colors can be generated from HSV values using the `rm.HSVtoRGB` function:
 ```ts
 rm.HSVtoRGB(0, 1, 1) // ~ [1, 0, 0]
