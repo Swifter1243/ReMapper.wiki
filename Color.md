@@ -6,7 +6,7 @@ All colors in the beatmap are read as an RGB (red, green, blue) array, where eac
 
 Before the map is saved, ReMapper provides some useful ways to generate RGB colors by utilizing different formats.
 
-# HEX
+# Hexidecimal
 
 Hexidecimal numbers store RGB values in a "base 16" format, meaning that we "carry the 1" at 16 instead of 10. You are probably used to seeing it in other programs, it looks something like:
 ```
@@ -32,7 +32,7 @@ The `rm.RGBtoHEX` function lets you do the reverse, and input an RGB array to ge
 rm.HEXtoRGB(0.66, 0.98, 0.89) // ~ #A9FBE3
 ```
 
-# HSV
+# HSV (Hue, Saturation, Value)
 
 While RGB reads "red", "green", and "blue" channels, HSV reads as quantities of "hue", "saturation", and "value":
 - Hue: The pure color being displayed, it would be like going around a color wheel. Different hues could be "green", "blue", "red", "yellow".. etc.
@@ -54,3 +54,14 @@ Similarly, HSV colors can be generated from RGB values using the `rm.RGBtoHSV` f
 ```ts
 rm.RGBtoHSV(1, 0, 0) // ~ [0, 1, 1]
 ```
+
+# Blending Between Colors
+
+If you want to interpolate (blend) colors in the most simple way possible, you can just interpolate all of their values individually. This can be done using the `rm.lerpRGB` function.
+```ts
+rm.lerpRGB([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 0.5, 0.5]
+```
+
+You can visualize this as essentially drawing a straight line through the color wheel.
+
+![image](https://github.com/user-attachments/assets/b5f1bda0-61fb-44f5-b389-bae5470b2aef)
