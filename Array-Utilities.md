@@ -1,36 +1,3 @@
-# Defining Number Arrays With Exact Length
-
-Let me give you an example of a common pitfall which may be confusing to new TypeScript users. Let's say you have a position that you want to use in multiple places, so you make a variable to store it:
-
-```ts
-const myPosition = [0, 0, 0]
-
-rm.geometry({
-    position: myPosition
-}).push()
-```
-
-If you try to plug it in somewhere, you'll get a pretty horrifying and confusing error. It may not be clear what's wrong at first because if you ran this code, it would work fine. So what's wrong?
-
-![image](https://github.com/user-attachments/assets/9aed2ff5-27c9-4b08-a514-ef05953f65e8)
-
-It comes down to that last statement about the array potentially having "fewer elements". Essentially, positions in ReMapper are typically typed as `[number, number, number]` while the `myPosition` variable you just wrote would be inferred as `number[]`.
-
-![image](https://github.com/user-attachments/assets/e0d2b38d-ad03-47de-bd76-9a3bb8dca43e)
-
-The issue is that `number[]` isn't concerned with how many elements it has, just that it's all numbers. While `[number, number, number]` is requesting specifically three numbers. The usual way to get around this is by giving TypeScript a hint that you want only 3 numbers in your variable:
-
-```ts
-const myPosition: [number, number, number] = [0, 0, 0]
-
-// OR use ReMapper built-in "Vec3" type
-const myPosition: rm.Vec3 = [0, 0, 0]
-```
-
-However, I have created a more elegant solution to this, the `rm.vec` function. It will always prefer the exact number of elements you have. Simply pass your elements as parameters to the function, and it will give you a type which corresponds to it's length.
-
-![image](https://github.com/user-attachments/assets/1b6321e3-fceb-4860-a29e-34fabbd5c094)
-
 # "Check" Utilities
 
 * `rm.doesArrayHave` will check an array for a given element and return true if it is present. 
@@ -72,3 +39,36 @@ rm.arrayRemove(myArray, 2)
 
 // myArray: [1, 6, 7]
 ```
+
+# Defining Number Arrays With Exact Length
+
+Let me give you an example of a common pitfall which may be confusing to new TypeScript users. Let's say you have a position that you want to use in multiple places, so you make a variable to store it:
+
+```ts
+const myPosition = [0, 0, 0]
+
+rm.geometry({
+    position: myPosition
+}).push()
+```
+
+If you try to plug it in somewhere, you'll get a pretty horrifying and confusing error. It may not be clear what's wrong at first because if you ran this code, it would work fine. So what's wrong?
+
+![image](https://github.com/user-attachments/assets/9aed2ff5-27c9-4b08-a514-ef05953f65e8)
+
+It comes down to that last statement about the array potentially having "fewer elements". Essentially, positions in ReMapper are typically typed as `[number, number, number]` while the `myPosition` variable you just wrote would be inferred as `number[]`.
+
+![image](https://github.com/user-attachments/assets/e0d2b38d-ad03-47de-bd76-9a3bb8dca43e)
+
+The issue is that `number[]` isn't concerned with how many elements it has, just that it's all numbers. While `[number, number, number]` is requesting specifically three numbers. The usual way to get around this is by giving TypeScript a hint that you want only 3 numbers in your variable:
+
+```ts
+const myPosition: [number, number, number] = [0, 0, 0]
+
+// OR use ReMapper built-in "Vec3" type
+const myPosition: rm.Vec3 = [0, 0, 0]
+```
+
+However, I have created a more elegant solution to this, the `rm.vec` function. It will always prefer the exact number of elements you have. Simply pass your elements as parameters to the function, and it will give you a type which corresponds to it's length.
+
+![image](https://github.com/user-attachments/assets/1b6321e3-fceb-4860-a29e-34fabbd5c094)
