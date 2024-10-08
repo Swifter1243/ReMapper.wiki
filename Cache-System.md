@@ -23,6 +23,6 @@ const myData = await rm.cacheData('My Data', generateMyData, `${myValue}`)
 
 ***
 
-Let's pretend that `generateMyData` created a huge amount of data that takes a while to process. In this very simplified case, `myValue` seeds the data we want to generate. As long as `myValue` doesn't change the next time we run the script, it will generate the same data, so we can save some time by just grabbing it again. If it does change, we can re-generate the data.
+Let's pretend that `generateMyData` created a huge amount of data that takes a while to process. In this example, `myValue` seeds the data we want to generate. As long as `myValue` doesn't change the next time we run the script, it will generate the same data, so we can save some time by just grabbing it again. If it does change, we can re-generate the data.
 
 This is exactly what `cacheData` does. It compares the seed you pass in the current run with the seed stored from the previous run, and if they don't match, the data is regenerated. Otherwise, the existing data is passed to you.
