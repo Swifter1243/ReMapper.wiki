@@ -21,6 +21,20 @@ text.horizontalAnchor = 'Center'
 text.verticalAnchor = 'Bottom'
 ```
 
+## Positioning
+
+A few options are available to transform the text. You can imagine it as effecting all of the text uniformly, similarly to a parent track.
+
+* `position` - Changes the center position of the text.
+* `rotation` - Rotates text around it's center.
+* `scale` - Scales the text from it's center.
+
+```ts
+text.position = [0, 0, 10]
+text.rotation = [30, 0, 0]
+text.scale = [0.5, 0.5, 0.5]
+```
+
 ## Spacing
 
 There also some options to change the spacing of the text. Letters are considered mono-spaced, meaning that each character is the same width.
