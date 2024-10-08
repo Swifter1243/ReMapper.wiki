@@ -69,6 +69,22 @@ const arr2 = [5, 9]
 rm.arrayLerp(arr1, arr2, 0.5) // [3, 7.5]
 ```
 
+# "Split" Utilities
+
+* `rm.arraySplit` takes in an array, as well as a condition to run on each element. Elements that pass the condition will be put into a `success` array, and elements that fail will be put into a `fail` array. Both the `success` and `fail` arrays are returned.
+```ts
+const myArray = [1, 3]
+
+rm.arraySplit(myArray, (x) => x > 2) // { success: [ 3 ], fail: [ 1 ] }
+```
+
+* `rm.arraySplit2` takes in an array, as well as a function to run on each element which will return a "key" for an array that the element will be placed into. All of the keys and their arrays with the elements that went into them will be returned.
+```ts
+const myArray = [1, 3]
+
+rm.arraySplit2(myArray, (x) => x * 2) // { "2": [ 1 ], "6": [ 3 ] }
+```
+
 # Defining Number Arrays With Exact Length
 
 Let me give you an example of a common pitfall which may be confusing to new TypeScript users. Let's say you have a position that you want to use in multiple places, so you make a variable to store it:
