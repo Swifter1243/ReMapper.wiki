@@ -30,3 +30,45 @@ const myPosition: rm.Vec3 = [0, 0, 0]
 However, I have created a more elegant solution to this, the `rm.vec` function. It will always prefer the exact number of elements you have. Simply pass your elements as parameters to the function, and it will give you a type which corresponds to it's length.
 
 ![image](https://github.com/user-attachments/assets/1b6321e3-fceb-4860-a29e-34fabbd5c094)
+
+# "Check" Utilities
+
+* `rm.doesArrayHave` will check an array for a given element and return true if it is present. 
+```ts
+rm.doesArrayHave([1, 2, 3], 3) // true
+
+rm.doesArrayHave([1, 2, 3], 4) // false
+```
+
+# "Find" Utilities
+
+* `rm.arrayFirstElement` and `rm.arrayLastElement` will return the first and last elements of an array, respectively.
+```ts
+const myArray = [1, 2, 3, 4]
+
+rm.arrayFirstElement(myArray) // 1
+rm.arrayLastElement(myArray) // 4
+```
+
+# "Generate" Utilities
+
+* `rm.generateArray` lets you create a new array given a length and a function to generate each element.
+```ts
+rm.generateArray(3, (x) => x * 2) // [0, 2, 4]
+```
+
+* `rm.fillArrayWithValues` gives you a new array which contains all whole numbers between a minimum and maximum.
+```ts
+rm.fillArrayWithValues(3, 5) // [3, 4, 5]
+```
+
+# "Mutate" Utilities
+
+* `rm.arrayRemove` allows you to remove an element at an index of an array, updating it's contents and length.
+```ts
+const myArray = [1, 6, 4, 7]
+
+rm.arrayRemove(myArray, 2)
+
+// myArray: [1, 6, 7]
+```
