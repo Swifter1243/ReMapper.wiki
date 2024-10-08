@@ -1,10 +1,10 @@
-All colors in the beatmap are read as an RGB (red, green, blue) array, where each channel's influence is encoded between 0-1.
+All colors in the beatmap are read as an RGBA (red, green, blue, alpha) array, where each channel's influence is encoded between 0-1.
 
-`[r, g, b]`
+`[r, g, b, a]`
 
-* Note: RGB values can actually exceed 1, which in terms of lights, causes them to be brighter.
+* Note: RGBA values can actually exceed 1, which in terms of lights, causes them to be brighter.
 
-Before the map is saved, ReMapper provides some useful ways to generate RGB colors by utilizing different formats.
+Before the map is saved, ReMapper provides some useful ways to generate the RGB part of colors by utilizing different formats.
 
 # Hexidecimal
 
