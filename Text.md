@@ -1,4 +1,4 @@
-# General Usage
+# Setup
 
 A `Text` class handles creating objects from strings of text.
 
@@ -7,7 +7,7 @@ The constructor takes in a path to a [text model](#text-model) which will act as
 const text = await rm.text('my_model')
 ```
 
-# Alignment
+## Alignment
 
 Before the text is placed, there are certain "anchor" options which determine where the text grows from. You can imagine these as similar to the alignment options in pretty much all text editors.
 
@@ -21,7 +21,7 @@ text.horizontalAnchor = 'Center'
 text.verticalAnchor = 'Bottom'
 ```
 
-# Spacing
+## Spacing
 
 There also some options to change the spacing of the text. Letters are considered mono-spaced, meaning that each character is the same width.
 
@@ -32,6 +32,10 @@ There also some options to change the spacing of the text. Letters are considere
 text.letterSpacing = 0.8
 text.wordSpacing = 0.8
 ```
+
+# Placing Text As Objects
+
+Make sure all alignment, positioning, and spacing settings are set before creating objects out of the text.
 
 ## To Objects
 
@@ -48,8 +52,6 @@ const helloWorldText = text.toObjects('Hello World!')
 const scene = rm.modelScene.static(helloWorldText)
 scene.instantiate()
 ```
-
-* Note: This function (and any functions that use it) should set the `Text`'s alignment/positioning/spacing before generating the objects.
 
 ## To Walls
 
