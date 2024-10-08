@@ -48,6 +48,27 @@ rm.arrayAppend(arr1, arr2)
 // arr1: [1, 6, 5, 9]
 ```
 
+# "Operation" Utilities
+
+* `rm.arrayAdd`, `rm.arraySubtract`, `rm.arrayMultiply` and `rm.arrayDivide` all take in some arrays A and B, where A and B have the same length. A new array which is the result of `A <operation> B` is then returned.
+```ts
+const arr1 = [1, 6]
+const arr2 = [5, 9]
+
+rm.arrayAdd(arr1, arr2) // [6, 15]
+rm.arraySubtract(arr1, arr2) // [-4, -3]
+rm.arrayMultiply(arr1, arr2) // [5, 54]
+rm.arrayDivide(arr1, arr2) // [0.2, 0.666...]
+```
+
+* `rm.arrayLerp` takes in array A and B of the same length, as well as a "fraction" value between 0 and 1. It returns a new array which is the result of [lerping](#Lerp) each component with each other based on the fraction.
+```ts
+const arr1 = [1, 6]
+const arr2 = [5, 9]
+
+rm.arrayLerp(arr1, arr2, 0.5) // [3, 7.5]
+```
+
 # Defining Number Arrays With Exact Length
 
 Let me give you an example of a common pitfall which may be confusing to new TypeScript users. Let's say you have a position that you want to use in multiple places, so you make a variable to store it:
