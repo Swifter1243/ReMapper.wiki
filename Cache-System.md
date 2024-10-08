@@ -1,8 +1,8 @@
 # Explanation
 
-Did you ever notice the `RM_Cache.json` file in your map directory? This file serves to preserve custom data between runs of the script.
+Did you ever notice the `RM_Cache.json` file in your map directory? This file serves to preserve custom data between runs of the script. More specifically, it's used to prevent intensive data from being generated multiple times across multiple runs of a script.
 
-It's particularly useful for [Model Scene](#Model-Scene), as it allows you to skip processing the sometimes hefty animations every single run for each model.
+It's particularly useful for [Model Scene](#Model-Scene), as it allows you to skip processing the sometimes hefty animations every single run for each model, given that the model file hasn't changed.
 
 # Usage
 
@@ -14,9 +14,13 @@ To use the cache, simply call the `rm.cacheData` function. It has three paramete
 ```ts
 const myValue = 4
 
-rm.cacheData('My Data', generateMyData, `${myValue}`)
-
 async function generateMyData() {
-    return myValue
+    return myValue * 2
 }
+
+const myData = rm.cacheData('My Data', generateMyData, `${myValue}`)
 ```
+
+In this very simplified case, `myValue` seeds the data we want to generate. Let's pretend that `generateMyData` created a huge amount of data that takes a while to process. As long as `myValue` doesn't change the next time we run the script, it will generate the same data, so we can save some time by just grabbing it again. If it does change, we can re-generate the data.
+
+This is exactly what `cacheData` does. It compares the seed you pass in the current script with the seed stored from the previous script, and if they don't match, the data is regenerated. Otherwise, the existing data is passed to you.
