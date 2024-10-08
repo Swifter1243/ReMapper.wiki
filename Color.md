@@ -86,7 +86,7 @@ To further demonstrate this difference, take a look at what happens if we compar
 
 In general, interpolating through RGB tends to desaturate the colors as it crosses the color wheel. In contrast, HSV stays within the same saturation as much as possible. As a result, HSV typically tends to give punchier, though more wildly shifting gradients.
 
-* If you're curious, this image was generated with this code:
+* If you're curious, this image was generated with this code using the [Image](#Image) class:
 ```ts
 const width = 400
 const height = 300
