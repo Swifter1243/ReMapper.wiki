@@ -7,6 +7,32 @@ The constructor takes in a path to a [text model](#text-model) which will act as
 const text = await rm.text('my_model')
 ```
 
+# Alignment
+
+Before the text is placed, there are certain "anchor" options which determine where the text grows from. You can imagine these as similar to the alignment options in pretty much all text editors.
+
+![S168I36U7EHc2Q10l0lyaw](https://github.com/user-attachments/assets/49a03932-2e10-4851-b6d4-cb6a7a5f3587)
+
+* `horizontalAnchor` - Determines where the text is anchored horizontally (can be "Left", "Center", and "Right").
+* `verticalAnchor` - Determines where the text is anchored vertically (can be "Top", "Center" and "Bottom").
+
+```ts
+text.horizontalAnchor = 'Center'
+text.verticalAnchor = 'Bottom'
+```
+
+# Spacing
+
+There also some options to change the spacing of the text. Letters are considered mono-spaced, meaning that each character is the same width.
+
+* `letterSpacing` - determines the distance between individual letters.
+* `wordSpacing` - determines the width of spaces, which is the only exception to the mono-spaced format.
+
+```ts
+text.letterSpacing = 0.8
+text.wordSpacing = 0.8
+```
+
 ## To Objects
 
 You can use the `toObjects` function on it to create an array of read only [model object](Model-Scene#model-objects)s based on an input string.
@@ -22,6 +48,8 @@ const helloWorldText = text.toObjects('Hello World!')
 const scene = rm.modelScene.static(helloWorldText)
 scene.instantiate()
 ```
+
+* Note: This function (and any functions that use it) should set the `Text`'s alignment/positioning/spacing before generating the objects.
 
 ## To Walls
 
