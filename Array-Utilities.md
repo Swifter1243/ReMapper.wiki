@@ -36,8 +36,16 @@ rm.fillArrayWithValues(3, 5) // [3, 4, 5]
 const myArray = [1, 6, 4, 7]
 
 rm.arrayRemove(myArray, 2)
-
 // myArray: [1, 6, 7]
+```
+
+* `rm.arrayAppend` allows you to add the elements of one array to another, modifying it.
+```ts
+const arr1 = [1, 6]
+const arr2 = [5, 9]
+
+rm.arrayAppend(arr1, arr2)
+// arr1: [1, 6, 5, 9]
 ```
 
 # Defining Number Arrays With Exact Length
