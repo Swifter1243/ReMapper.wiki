@@ -34,7 +34,12 @@ rm.magnitude([1, 0, 0]) // 1
 rm.magnitude([1, 1, 0]) // 1.414..
 ```
 
-* `rm.distance` will take in two vectors A and B and return the magnitude of `(A - B)`.
+* `rm.distance` will take in two vectors A and B and return the magnitude of `(B - A)`.
 ```ts
-rm.distance([1, 0, 0], [3, 0, 0]) // 2
+rm.distance([1, 0, 0], [3, 2, 0]) // 2.828...
+```
+
+* `rm.normalize` will take in a vector and return a vector in the same direction with a magnitude of 1.
+```ts
+rm.normalize([3, 1, 4]) // ~ [0.588, 0.196, 0.784]
 ```
