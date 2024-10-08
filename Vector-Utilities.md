@@ -36,3 +36,15 @@ rm.distance([1, 0], [3, 2]) // 2.828...
 ```ts
 rm.normalize([3, 1, 4]) // ~ [0.588, 0.196, 0.784]
 ```
+
+* `rm.dotProduct` will take in 2 vectors and give the resulting dot product.
+```ts
+rm.dotProduct([1, 0], [0, 1]) // 0
+```
+
+* `rm.crossProduct` will take in 2 three-dimensional vectors and give the resulting cross product.
+```ts
+rm.crossProduct([0, 0, 1], [1, 0, 0]) // [0, 1, 0]
+```
+It is worth noting that the cross product operates using the right-hand rule, while unity is in left-hand space.
+https://en.wikipedia.org/wiki/Right-hand_rule#/media/File:Right-hand_rule_for_cross_product.png
