@@ -12,7 +12,7 @@ You should know about what vectors are mathematically. Here is a great resource 
 * `rm.areVectorsEqual` will simply check 2 vectors of the same length against each other to see if their elements are all equal.
 ```ts
 rm.areVectorsEqual([1, 2, 3], [1, 2, 3]) // true
-rm.areVectorsEqual([1, 2, 3], [2, 2, 3]) // false
+rm.areVectorsEqual([1, 2, 3], [0, 0, 0]) // false
 ```
 
 You may also provide a third parameter `leniency` which will describe the maximum difference between numbers that are allowed for them to still be considered "equal".
