@@ -11,32 +11,25 @@ You should know about what vectors are mathematically. Here is a great resource 
 
 * `rm.areVectorsEqual` will simply check 2 vectors of the same length against each other to see if their elements are all equal.
 ```ts
-const arr1 = [1, 2, 3]
-const arr2 = [1, 2, 3]
-const arr3 = [2, 2, 3]
-
-rm.areVectorsEqual(arr1, arr2) // true
-rm.areVectorsEqual(arr2, arr3) // false
+rm.areVectorsEqual([1, 2, 3], [1, 2, 3]) // true
+rm.areVectorsEqual([1, 2, 3], [2, 2, 3]) // false
 ```
 
 You may also provide a third parameter `leniency` which will describe the maximum difference between numbers that are allowed for them to still be considered "equal".
 ```ts
-const arr1 = [1, 2, 3]
-const arr2 = [1, 2, 3.5]
-
-rm.areVectorsEqual(arr1, arr2, 0.5) // true
-rm.areVectorsEqual(arr1, arr2, 0.25) // false
+rm.areVectorsEqual([2, 3], [2, 3.5], 0.5) // true
+rm.areVectorsEqual([2, 3], [2, 3.5], 0.25) // false
 ```
 
 * `rm.magnitude` will calculate the magnitude of a vector.
 ```ts
-rm.magnitude([1, 0, 0]) // 1
-rm.magnitude([1, 1, 0]) // 1.414..
+rm.magnitude([1, 0]) // 1
+rm.magnitude([1, 1]) // 1.414..
 ```
 
 * `rm.distance` will take in two vectors A and B and return the magnitude of `(B - A)`.
 ```ts
-rm.distance([1, 0, 0], [3, 2, 0]) // 2.828...
+rm.distance([1, 0], [3, 2]) // 2.828...
 ```
 
 * `rm.normalize` will take in a vector and return a vector in the same direction with a magnitude of 1.
