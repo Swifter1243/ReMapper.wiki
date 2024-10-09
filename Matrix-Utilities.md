@@ -57,3 +57,22 @@ rm.getTransformFromMatrix(matrix)
 }
 */
 ```
+
+* `rm.matrixFromBasisVectors` will create a `three.Matrix4` from 3 `rm.Vec3`s which represent the X, Y, and Z axis after the transformation.
+```ts
+// 90 degree rotation, 2x scale
+const matrix = rm.matrixFromBasisVectors(
+    [0, 0, -2],
+    [0, 2, 0],
+    [2, 0, 0]
+)
+
+rm.getTransformFromMatrix(matrix)
+/*
+{
+    position: [0, 0, 0],
+    rotation: [0, 90, 0],
+    scale: [2, 2, 2]
+}
+*/
+```
