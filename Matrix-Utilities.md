@@ -24,7 +24,7 @@ All properties are optional. The default values for each property are:
 
 ***
 
-* `getMatrixFromTransform` will take in a `rm.Transform` and give the corresponding `Matrix4` that represents that transformation.
+* `rm.getMatrixFromTransform` will take in a `rm.Transform` and give the corresponding `three.Matrix4` that represents that transformation.
 ```ts
 rm.getMatrixFromTransform({
     position: [0, 10, 0],
@@ -32,8 +32,28 @@ rm.getMatrixFromTransform({
 })
 /* 
 2, 0, 0, 0
-0, 2, 0, 0
+0, 2, 0, 10
 0, 0, 2, 0,
-0, 10, 0, 1
+0, 0, 0, 1
+*/
+```
+
+* `rm.getTransformFromMatrix` will take in a `three.Matrix4` and give the corresponding `rm.Transform` that represents that transformation. Do note that any non-orthogonal matrices will not translate correctly, as an `rm.Transform` is not able to represent it.
+
+```ts
+const matrix = new rm.three.Matrix4(
+    2, 0, 0, 0,
+    0, 2, 0, 10,
+    0, 0, 2, 0,
+    0, 0, 0, 1
+)
+
+rm.getTransformFromMatrix(matrix)
+/*
+{
+    position: [0, 10, 0],
+    rotation: [0, 0, 0],
+    scale: [2, 2, 2]
+}
 */
 ```
