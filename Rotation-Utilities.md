@@ -25,3 +25,17 @@ rm.lookAt([0, 0, 1], [1, 0, 1]) // ~ [0, 90, 0]
 ```ts
 rm.combineRotations([90, 0, 0], [180, 90, 0]) // ~ [-90, 90, 0]
 ```
+
+* `rm.toRadians` and `rm.toDegrees` take in rotations that are either in radians or degrees, and converts them respectively.
+```ts
+const degrees = rm.vec(0, -180, 180)
+const radians = rm.toRadians(degrees) // ~ [0, -3.14, 3.14]
+rm.toDegrees(radians) // ~ [0, -180, 180]
+```
+
+You can also provide a single `number` to convert.
+```ts
+const degrees = 180
+const radians = rm.toRadians(degrees) // ~ 3.14
+rm.toDegrees(radians) // ~ 180
+```
