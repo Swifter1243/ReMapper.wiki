@@ -32,6 +32,7 @@
 ## Math
 - [Array Utilities](Array-Utilities)
 - [Vector Utilities](Vector-Utilities)
+- [Transform Utilities](Transform-Utilities)
 - [Matrix Utilities](Matrix-Utilities)
 - [Rotation Utilities](Rotation-Utilities)
 - [Lerp](Lerp)
