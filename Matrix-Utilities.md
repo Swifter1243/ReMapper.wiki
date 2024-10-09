@@ -76,3 +76,14 @@ rm.getTransformFromMatrix(matrix)
 }
 */
 ```
+
+* `rm.applyMatrixToPoint` takes a `three.Matrix4` and applies it's transformation to a `rm.Vec3`.
+```ts
+// 90 degree rotation, 2x scale
+const matrix = rm.getMatrixFromTransform({
+    rotation: [0, 90, 0],
+    scale: [2, 2, 2]
+})
+
+rm.applyMatrixToPoint(matrix, [0, 0, 1]) // ~ [2, 0, 0]
+```
