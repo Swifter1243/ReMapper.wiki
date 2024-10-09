@@ -20,3 +20,8 @@ rm.rotatePoint([0, 0, 1], [0, 90, 0], [0, 0, 0.5]) // ~ [0.5, 0, 0.5]
 ```ts
 rm.lookAt([0, 0, 1], [1, 0, 1]) // ~ [0, 90, 0]
 ```
+
+* `rm.combineRotations` takes in two rotations and returns a new rotation, which is the result of performing both of them.
+```ts
+rm.combineRotations([90, 0, 0], [180, 90, 0]) // ~ [-90, 90, 0]
+```
