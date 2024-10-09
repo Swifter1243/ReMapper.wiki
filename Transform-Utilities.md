@@ -64,5 +64,5 @@ rm.applyTransformToPoint([0, 0, 10], {
 }, [0, 0, 10]) // ~ [0, 20, 10]
 ```
 
-* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms` unless one of the transforms is animated. In that case, it will use the [baking system](Animation-Baking).
+* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms`, unless one of the transforms is animated. In that case, it will use the [baking system](Animation-Baking).
 
