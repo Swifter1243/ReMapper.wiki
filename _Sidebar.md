@@ -33,6 +33,7 @@
 - [Array Utilities](Array-Utilities)
 - [Vector Utilities](Vector-Utilities)
 - [Matrix Utilities](Matrix-Utilities)
+- [Rotation Utilities](Rotation-Utilities)
 - [Lerp](Lerp)
 - [Random](Random)
 - [Rounding](Rounding)
