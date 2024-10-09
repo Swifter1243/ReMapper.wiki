@@ -6,7 +6,7 @@
 
 ***
 
-* `rm.rotatePoint` takes in a point and a rotation and rotates the point around the origin (0,0,0).
+* `rm.rotatePoint` takes in a point and a rotation. The result of rotating the point around (0,0,0) is returned.
 ```ts
 rm.rotatePoint([0, 0, 1], [0, 90, 0]) // ~ [1, 0, 0]
 ```
