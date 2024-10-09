@@ -2,7 +2,7 @@
 
 You should know about how matrices work mathematically. Here is a great resource where you can learn about them: https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
 
-You should read [Transform Utilities](#Transform-Utilities) first to understand how `rm.Transform` objects work.
+You should read [Transform Utilities](Transform-Utilities) first to understand how `rm.Transform` objects work.
 
 # Utilities
 
