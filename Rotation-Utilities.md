@@ -28,14 +28,12 @@ rm.combineRotations([90, 0, 0], [180, 90, 0]) // ~ [-90, 90, 0]
 
 * `rm.toRadians` and `rm.toDegrees` take in rotations that are either in radians or degrees, and converts them respectively.
 ```ts
-const degrees = rm.vec(0, -180, 180)
-const radians = rm.toRadians(degrees) // ~ [0, -3.14, 3.14]
-rm.toDegrees(radians) // ~ [0, -180, 180]
+rm.toRadians([0, -180, 180]) // ~ [0, -3.14, 3.14]
+rm.toDegrees([0, -3.14, 3.14]) // ~ [0, -180, 180]
 ```
 
 You can also provide a single `number` to convert.
 ```ts
-const degrees = 180
-const radians = rm.toRadians(degrees) // ~ 3.14
-rm.toDegrees(radians) // ~ 180
+rm.toRadians(180) // ~ 3.14
+rm.toDegrees(3.14) // ~ 180
 ```
