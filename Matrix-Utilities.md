@@ -2,9 +2,38 @@
 
 You should know about how matrices work mathematically. Here is a great resource where you can learn about them: https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
 
+# Transform
+
+The `rm.Transform` type in ReMapper is used to represent a position, rotation, and scale.
+```ts
+type Transform = {
+    position?: rm.Vec3,
+    rotation?: rm.Vec3,
+    scale?: rm.Vec3
+}
+```
+
+All properties are optional. The default values for each property are:
+- `position`: `[0, 0, 0]`
+- `rotation`: `[0, 0, 0]`
+- `scale`: `[1, 1, 1]`
+
 # Utilities
 
 "Matrices" in ReMapper use the [Matrix4 class from threejs](https://threejs.org/docs/index.html?q=matri#api/en/math/Matrix4). This is mainly for it's functionality of being able to compose and decompose euler rotations from matrices.
 
 ***
 
+* `getMatrixFromTransform` will take in a `rm.Transform` and give the corresponding `Matrix4` that represents that transformation.
+```ts
+rm.getMatrixFromTransform({
+    position: [0, 10, 0],
+    scale: [2, 2, 2]
+})
+/* 
+2, 0, 0, 0
+0, 2, 0, 0
+0, 0, 2, 0,
+0, 10, 0, 1
+*/
+```
