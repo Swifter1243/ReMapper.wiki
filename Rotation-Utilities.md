@@ -37,3 +37,8 @@ You can also provide a single `number` to convert.
 rm.toRadians(180) // ~ 3.14
 rm.toDegrees(3.14) // ~ 180
 ```
+
+* `rm.lerpRotation` takes two rotations and blends between them based on a `fraction` value.
+```ts
+rm.lerpRotation([0, 0, 0], [0, 0, 180], 0.5) // ~ [0, 0, 90]
+```
