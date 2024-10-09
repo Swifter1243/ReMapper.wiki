@@ -31,3 +31,19 @@ rm.combineTransforms({
 }
 */
 ```
+
+You also have the option to pass in an `anchor` value. This will perform the transformation as though this position was the origin.
+```ts
+rm.combineTransforms({
+    position: [0, 10, 0]
+}, {
+    scale: [2, 2, 2]
+}, [0, 10, 0])
+/*
+{
+    position: [0, 10, 0],
+    rotation: [0, 0, 0],
+    scale: [2, 2, 2]
+}
+*/
+```
