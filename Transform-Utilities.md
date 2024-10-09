@@ -48,7 +48,7 @@ rm.combineTransforms({
 */
 ```
 
-* `rm.applyTransformToPoint` takes in a transform and a point and returns the result of applying the transform to the point.
+* `rm.applyTransformToPoint` takes in a point and a transform and returns the result of applying the transform to the point.
 ```ts
 rm.applyTransformToPoint([0, 0, 10], {
     position: [0, 20, 0],
