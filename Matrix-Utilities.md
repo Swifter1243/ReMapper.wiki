@@ -38,7 +38,7 @@ rm.getMatrixFromTransform({
 */
 ```
 
-* `rm.getTransformFromMatrix` will take in a `three.Matrix4` and give the corresponding `rm.Transform` that represents that transformation. Do note that any non-orthogonal matrices will not translate correctly, as an `rm.Transform` is not able to represent it.
+* `rm.getTransformFromMatrix` will take in a `three.Matrix4` and give the corresponding `rm.Transform` that represents that transformation. Do note that any non-orthogonal matrices will not translate correctly.
 
 ```ts
 const matrix = new rm.three.Matrix4(
