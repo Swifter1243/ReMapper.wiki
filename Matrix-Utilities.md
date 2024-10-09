@@ -4,7 +4,7 @@ You should know about how matrices work mathematically. Here is a great resource
 
 # Utilities
 
-"Matrices" in ReMapper use the [Matrix4 class from threejs](https://threejs.org/docs/index.html?q=matri#api/en/math/Matrix4).
+"Matrices" in ReMapper use the [Matrix4 class from threejs](https://threejs.org/docs/index.html?q=matri#api/en/math/Matrix4). This is mainly for it's functionality of being able to compose and decompose euler rotations from matrices.
 
 ***
 
