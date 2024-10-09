@@ -47,3 +47,19 @@ rm.combineTransforms({
 }
 */
 ```
+
+* `rm.applyTransformToPoint` takes in a transform and a point and returns the result of applying the transform to the point.
+```ts
+rm.applyTransformToPoint([0, 0, 10], {
+    position: [0, 20, 0],
+    rotation: [0, 90, 0]
+}) // ~ [10, 20, 0]
+```
+
+Similarly to `rm.combineTransforms`, you can provide an `anchor` value. This will perform the transformation as though this position was the origin.
+```ts
+rm.applyTransformToPoint([0, 0, 10], {
+    position: [0, 20, 0],
+    rotation: [0, 90, 0]
+}, [0, 0, 10]) // ~ [0, 20, 10]
+```
