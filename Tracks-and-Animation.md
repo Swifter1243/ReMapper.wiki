@@ -6,7 +6,7 @@ This guide builds upon Heck's animation schema, which you should read first. htt
 
 All animation events from Heck are implemented, but with the animated properties extracted to an `animation` object. Here's an example of AnimateTrack:
 ```ts
-rm.animateTrack({
+rm.animateTrack(map, {
     beat: 3,
     duration: 2,
     track: 'myTrack',
@@ -16,21 +16,21 @@ rm.animateTrack({
             [1, 1, 1, 0, 1],
         ],
     },
-}).push()
+})
 ```
 
 # Individual Path Animation
 
 Every gameplay object has an `animation` property which lets you animate it's properties throughout it's lifetime.
 ```ts
-rm.colorNote({
+rm.colorNote(map, {
     animation: {
        offsetPosition: [
           [0, 10, 0, 0],
           [0, 0, 0, 0.5]
        ] // starts the note 10 units up and then moves it down by the time it's hit (t = 0.5)
     }
-}).push()
+})
 ```
 
 # Point Definitions
@@ -42,11 +42,11 @@ map.pointDefinitions['Blue To Red'] = [
     [1, 0, 0, 0, 1],
 ]
 
-rm.colorNote({
+rm.colorNote(map, {
     animation: {
         color: 'Blue To Red',
     },
-}).push()
+})
 ```
 
 # Tracks
@@ -66,7 +66,7 @@ The issue with this approach is that it makes it difficult to add or remove trac
 
 Instead, every gameplay object in ReMapper has the `rm.Track` class as the `track` property. It has the goal of simplifying these cases and has the following members:
 - `add(value: rm.TrackValue)` Takes in a string or array of strings and adds them to the class.
-- `remove(value: rm.TrackValue)` Takes in a string or array of strings and removes existing tracks that match from the class.
+- `delete(value: rm.TrackValue)` Takes in a string or array of strings and removes existing tracks that match from the class.
 - `array()` Returns all of the tracks as an array no matter what. If there are no tracks, an empty array is returned.
 - `has(value: rm.TrackValue)` Takes in a string or array of strings and checks if they exist in the class.
 - `some(condition: (track: string) => boolean)` Takes in a callback to run on each track and returns true if one of the tracks in the class cause the callback to return true.
