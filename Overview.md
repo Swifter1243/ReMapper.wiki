@@ -49,43 +49,12 @@ To load any beatmap version, use the `rm.readDifficulty` function instead. Thoug
 const map = await rm.readDifficulty("<input>", "<output>")
 ```
 
-### Active Difficulty
-When a `readDifficulty` function is called, it sets ReMapper's internal `activeDifficulty` to the difficulty it creates. This essentially sets the context of your workspace to that difficulty. If you are trying to work with multiple difficulties at once, it is something to be aware of! Most functions that interact with the difficulty will work with whatever is considered "active".
-
-```ts
-rm.colorNote().push() // this pushes to the `notes` array of `activeDifficulty`
-```
-
 ### Automatic Zipping
 Want to automatically zip your map for playtests or uploading? The `rm.exportZip` function has your back!
 
 ```ts
 rm.exportZip(['ExpertPlusNoArrows']) // We can pass an array of difficulties to exclude from the zip, like our input difficulty!
 ```
-
-### Multi-Difficulty Visuals/Effects
-Do you have visual elements in one map you want to quickly transfer to others? You can use `rm.transferVisuals`!
-
-```ts
-rm.transferVisuals(['ExpertStandard', 'HardStandard']) // array of other difficulties to transfer effects to
-```
-
-This will transfer custom events, environment, uninteractable walls, and much more from the active difficulty to the other difficulties! It will also delete all of those existing things in those difficulties so they don't stack up.
-
-If you want to do common notemods across all of the difficulties, there is also a callback to the difficulties being loaded so you can do something like so:
-
-```ts
-function doNotemods(difficulty: rm.AbstractDifficulty) {
-    difficulty.allNotes.forEach(note => {
-        note.beat += 1 // add 1 to each note's beat
-    })
-}
-
-doNotemods(map) // run notemods on current difficulty
-rm.transferVisuals(['ExpertStandard', 'HardStandard'], doNotemods) // also run it on other difficulties
-```
-
-BEWARE WITH THIS APPROACH! Changes will persist on the other difficulties across loading the script, since there's no input/output equivalent for them! If you are really going to mutate notes or other objects like this, have a way to reset them!
 
 ### Workspace Directory
 
