@@ -4,9 +4,12 @@ If you are confused on what Environment statements are, see: https://github.com/
 
 # Creating
 
-While Heck uses a single array for environment and geometry objects, ReMapper splits them into separate `Environment` and `Geometry` arrays. They are accessible on an `AbstractDifficulty`'s `environment` and `geometry` arrays, along with `rawEnvironment` which builds a union array of both. 
+While Heck uses a single array on the difficulty for environment and geometry objects called `environment`, ReMapper splits them into separate `environment` and `geometry` arrays.  
 
-* Note: pushing to the union array will not reflect the respective arrays in the difficulty!
+```ts
+map.environment
+map.geometry
+```
 
 ## Environment
 
@@ -72,11 +75,9 @@ When trying to use the `Regex` lookup method on `Environment`, there are a lot o
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1d983175-9645-4f10-8129-84fbdd5434c3)
 
-To try to capitalize on these patterns, the `Regex` class can be used to construct an id by chaining functions.
+To try to capitalize on these patterns, the `Regex` class can be used to construct a string by chaining functions.
 ```ts
-rm.environment(map, {
-    id: rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
-})
+rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
 ```
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to:
@@ -88,7 +89,7 @@ LightRailingSegment \(2\)\.\[1\]NeonTubeDirectionalL$
 
 The `rm.regex()` function creates an `rm.Regex` class. It has an optional parameter to initialize the string. `rm.Regex` contains the following members:
 - `string` the internal string.
-- `add(string: string)` appends to the internal string.
+- `add(string: string)` adds text to the end of the string.
 - `end()` returns the final string with `$` appended, which signifies the end of the line in regex.
 - `start()` specifies the start of the string with the end of a previous separator: `"]"`.
 - `separate(index?: number)` handles the `.[x]` part of IDs (e.g. `Object.[0]Object`).
@@ -103,7 +104,7 @@ The `rm.regex()` function creates an `rm.Regex` class. It has an optional parame
 
 If you want to clear out a bunch of objects at the start of the map to make way for what you'll be doing, you can use the `rm.environmentRemoval()` function to list a bunch of them out.
 
-It will take an array of strings, as well as a lookup method to construct `Environment` objects with. These objects are automatically pushed to the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Their position will be set really far away, which virtually removes them from the scene.
+It will take an array of strings, as well as a lookup method to construct `Environment` objects with. Their position will be set really far away, which virtually removes them from the scene.
 
 ```ts
 // Lookup method not provided, defaults to `Contains`
@@ -131,6 +132,14 @@ rm.environmentRemoval(map, [
 The "base environment" refers to the root object in the environment hierarchy.
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/c34286f4-f04c-464d-805f-94dfa8ed92f0)
 
-There should only ever be one statement in the entire map for this object, so `rm.getBaseEnvironment` returns an `rm.Environment` instance that targets the object which is gauranteed to already be in the active difficulty's `environment` array.
+`rm.getBaseEnvironment` will find an environment statement for this object and ensure there is only ever one in the difficulty passed to it.
+
+You can then edit this environment statement however you want.
+
+```ts
+rm.getBaseEnvironment(map, env => {
+    env.position = [0, -10000, 0]
+})
+```
 
 An additional `rm.setBaseEnvironmentTrack` helper function exists that is used by the [fog system](Fog).

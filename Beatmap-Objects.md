@@ -51,7 +51,16 @@ note.destroy()
 
 # Life/Life Start
 
-All beatmap objects have `life` and `lifeStart` properties. They are essentially the object equivalent of custom event's `duration` and `beat`.
+All gameplay objects (objects that show up physically) have `life` and `lifeStart` properties.
 
-* `life` is the definite duration of the object's lifetime in beats. This is calculated based on the note's jump speed, offset, and the song's BPM. If it is set, it will also use these factors to calculate the offset such that the lifetime matches what you want.
-* `lifeStart` is the definite beat that the object's lifetime begins. If it is set, it will calculate the object's new `beat` such that it lines up with what is set. This calculation is based on `life`, so it's important to set that first.
+* `life` is the duration of the object's lifetime in beats. This is calculated based on the note's jump speed, offset, and the song's BPM. If it is set, it will also use these factors.
+* `lifeStart` is the beat that the object's lifetime begins. This is not to be confused with `beat`, which is typically halfway through it's lifetime.
+
+```ts
+// This object will spawn at beat 1 and stay for 4 beats
+
+rm.colorNote(map, {
+    lifeStart: 1,
+    life: 4
+})
+```

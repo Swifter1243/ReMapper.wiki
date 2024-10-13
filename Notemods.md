@@ -4,9 +4,7 @@ Make sure you've read about Heck's [object properties](https://github.com/Aerolu
 
 # Running Code On Each Note
 
-An `AbstractDifficulty` has arrays for all of the notes types; `notes`, `bombs`, `arcs`, and `chains`. It also has an `allNotes` union array which combines all of these. 
-
-* Note: pushing to the union array will not reflect the respective arrays in the difficulty!
+A difficulty has arrays for all of the notes types: `notes`, `bombs`, `arcs`, and `chains`. It also has an `allNotes` array which combines all of these. 
 
 An example of iterating every note in the difficulty and, adding a track to them for example, is as follows:
 
@@ -15,8 +13,6 @@ map.allNotes.forEach(note => {
     note.track.add('someTrack')
 })
 ```
-
-* Note: `map` is assumed to be your `AbstractDifficulty`
 
 ## Specifying Note Subtypes
 
@@ -58,12 +54,11 @@ map.allNotes.forEach(note => {
 
 # Fake Notes
 
-As of beatmap V3, fake notes were separated into their own array in the `customData` property of the difficulty. This creates an issue because this is not the case on beatmap V2. So, to simplify matters, the `fake` property on ReMapper's notes will either export with the property in V2, or split the array on save in V3.
+As of beatmap V3, fake notes were separated into their own array in the difficulty. To simplify matters, notes in ReMapper have a `fake` property that can easily be changed.
 
 ```ts
 rm.colorNote(map, {
-    fake: true,
-    track: 'myFakeNote'
+    fake: true
 })
 ```
 
@@ -101,7 +96,7 @@ map.allNotes.forEach(note => {
 
 ## Conditions/Processes
 
-When the `run` function is called on a note iterator, it will run all of the conditions on every note in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
+When the `run` function is called on a note iterator, it will run all of the conditions on every note in the provided difficulty. Based on whatever notes pass all of the conditions, all of the processes will then be run on each one.
 
 There are lots of provided conditions (example: `betweenTime`) and processes (example: `addTrack`) but you can also add your own.
 
@@ -119,7 +114,7 @@ rm.noteIterator()
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a note and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the note iterator on notes other than the active difficulty's, you can use the `processNotes` function to pass an array of notes of your choice.
+You can process an array of notes through a note iterator with the `processNotes` function.
 ```ts
 rm.noteIterator()
     .addTrack('myNotesTrack')

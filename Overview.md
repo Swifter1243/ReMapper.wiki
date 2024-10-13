@@ -1,10 +1,10 @@
 # How it works
 
-ReMapper is based around an input/output difficulty system handled by the `AbstractDifficulty` class.
+ReMapper is based around an input/output difficulty structure.
 
 Essentially the idea is, you will have an input difficulty file, let's say `ExpertPlusNoArrows.dat`, that you will do mapping/lighting in your editor of choice. Players generally will not be playing on this difficulty. ([see how to exclude difficulties in the export](#automatic-zipping))
 
-`AbstractDifficulty` will then import this difficulty file and modify it. After you're done, the `AbstractDifficulty.save` function will save the result to your output difficulty file. Let's say, `ExpertPlusStandard.dat`. 
+You will then import this difficulty file and modify it. After you're done, you will save the result to your output difficulty file. Let's say, `ExpertPlusStandard.dat`. 
 
 ```ts
 const map = await rm.readDifficultyV3("ExpertPlusNoArrows", "ExpertPlusStandard");
@@ -17,7 +17,9 @@ map.save();
 ```
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/1215e79b-2ac4-4978-b566-04012978c66f)
 
-The advantage of this approach is that you get a clean slate for your effects every time you run your script. If we for example loaded the same difficulty up again over and over, our changes would be present from previous runs. This could cause unintended side effects such as the map growing potentially exponentially in size.
+The advantage of this approach is that you get a clean slate for your effects every time you run your script. 
+
+If we for example loaded the same difficulty up again over and over, our changes would be present from previous runs. This could cause unintended side effects such as the map growing potentially exponentially in size.
 
 # Good things to know
 
@@ -31,7 +33,7 @@ map.require("Noodle Extensions")
 map.require("Noodle Extensions", false) // to remove Noodle Extensions requirement, we specify an optional parameter for whether it will be required or not.
 
 ```
-This example works verbatim for the `AbstractDifficulty.suggest` function.
+This example works verbatim for the `suggest` function.
 
 ### Beatmap Version
 ReMapper `4.0.0` and up will load beatmap V2 and beatmap V3. 
@@ -63,9 +65,11 @@ Want to script externally (outside of the map directory)? Before any difficultie
 rm.setWorkingDirectory("<path to map folder>")
 ```
 
-From that point forward, any functions working with the map folder (such as `transferVisuals` or `exportZip`) will be relative to the working directory you set.
+From that point forward, any functions working with the map folder (such as [`exportZip`](#automatic-zipping)) will be relative to the working directory you set.
 
 ### Asynchronous Functions
+
+https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous
 
 If any functions return a `Promise`, they are asynchronous. This means your code may not necessarily wait for them to finish before moving on. This is useful for doing things such as sending out a bunch of requests to read/write things in your computer (I/O), and in the meantime running independent code.
 
@@ -79,6 +83,6 @@ const finishedModel = await model // declare that you're waiting for "model" to 
 
 * This is **NOT** multithreading! Everything is still a single thread, it's just that read/write requests are not CPU bound, so they can happen simultaneously. JS will simply prioritize what code to process depending on when requests are done.
 
-Why this is important is that any functions that deal with I/O in ReMapper are going to do so asynchronously. Some examples include `AbstractDifficulty.save` or `rm.readDifficulty`.
+Why this is important is that any functions that deal with I/O in ReMapper are going to do so asynchronously.
 
-Often functions that are dealing with the active difficulty will add their process to the active difficulty's internal `awaitingCompletion` field. The `AbstractDifficulty.save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.
+Often functions that are dealing with a difficulty will add their process to the difficulty's internal `awaitingCompletion` field. The difficulty's `save` function will automatically await all of those, so you don't need to worry about awaiting difficulty-bound stuff before saving.

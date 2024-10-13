@@ -1,6 +1,8 @@
 # Parameters
 
-Beat Saber's fog component is split into 2 parts, a height fog that dissolves objects vertically, and a distance fog that engulfs objects based on how far they are from the viewer.
+Beat Saber's fog component is split into 2 parts:
+- Height fog that dissolves lower objects
+- Distance fog that engulfs objects based on how far they are from the viewer
 
 The component has 4 parameters:
 - `attenuation` The rate of distance fog accumulation (could be thought of as "visibility", where 0 is completely visible and 1 is where no light reaches you)
@@ -18,7 +20,7 @@ In order to simplify this process, all fog related changes are simplified to `Fo
 
 ***
 
-The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from an object literal:
+The `rm.adjustFog` function creates a `FogEvent`.
 
 ```ts
 rm.adjustFog(map, {
@@ -31,10 +33,10 @@ rm.adjustFog(map, {
 })
 ```
 
-There are also additional overloads to move `beat` and `duration` to the function parameters instead of being inside the object literal.
+There are also additional options to move `beat` and `duration` to the function parameters instead of being inside the object literal.
 
 ```ts
-// These 3 statements are all the same.
+// These 3 statements all create the same fog event.
 
 rm.adjustFog(map, {
     beat: 10,

@@ -107,7 +107,7 @@ map.lightEvents.forEach((light) => {
 
 ## Conditions/Processes
 
-When the `run` function is called on a light iterator, it will run all of the conditions on every light event in the [active difficulty](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#active-difficulty). Based on whatever lights pass all of the conditions, all of the processes will then be run on each one.
+When the `run` function is called on a light iterator, it will run all of the conditions on every light event in the provided difficulty. Based on whatever lights pass all of the conditions, all of the processes will then be run on each one.
 
 The built-in functions require a bit of explanation. Some functions are designed to work with existing light events incoming from the editor. These functions become unavailable after using `setIDs` because they're no longer relevant.
 
@@ -126,7 +126,7 @@ rm.lightIterator()
 - The `addCondition` function accepts a function parameter that takes in a light event and returns true or false. It adds this function to it's internal `conditions`.
 - The `addProcess` function accepts a function parameter that takes in a light event and returns nothing. It adds this function to it's internal `processes`.
 
-If you want to run the light iterator on light events other than the active difficulty's, you can use the `processEvents` function to pass an array of light events of your choice.
+You can process an array of events through a light iterator with the `processEvents` function.
 
 ```ts
 rm.lightIterator()

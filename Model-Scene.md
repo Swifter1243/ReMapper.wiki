@@ -105,6 +105,9 @@ The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` ex
 const scene = rm.modelScene.static(sceneSettings, 'my_model')
 ```
 
+Note: `.rmmodel` files are basically just JSON. They are outputted by [remapper blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter).
+
+
 You can also provide an array of [model objects](#model-objects):
 ```ts
 const scene = rm.modelScene.static(sceneSettings, [
