@@ -3,13 +3,13 @@
 Walls can be created [like any other beatmap object](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating): 
 
 ```ts
-rm.wall({
+rm.wall(map, {
     width: 2,
     height: 2,
     x: 0,
     y: 1,
     color: [0,0,0]
-}).push()
+})
 ```
 
 An `AbstractDifficulty` has a `walls` array instead of an `obstacles` array. If more obstacles end up being a thing, they will have separate arrays too.
@@ -42,7 +42,7 @@ const transform: rm.Transform = {
 }
 const wtw = rm.worldToWall(transform, false)
 
-rm.wall({
+rm.wall(map, {
     life: 69420,
     lifeStart: 0,
     size: wtw.scale,
@@ -51,7 +51,7 @@ rm.wall({
         definitePosition: wtw.position,
         localRotation: transform.rotation,
     },
-}).push()
+})
 ```
 
 If we're using an animated scale instead, we interpret the result like so:
@@ -64,7 +64,7 @@ const transform: rm.Transform = {
 }
 const wtw = rm.worldToWall(transform, true)
 
-rm.wall({
+rm.wall(map, {
     life: 69420,
     lifeStart: 0,
     size: [1, 1, 1], // size MUST be 1
@@ -74,7 +74,7 @@ rm.wall({
         definitePosition: wtw.position,
         localRotation: transform.rotation,
     },
-}).push()
+})
 ```
 
 # Set World Transform
@@ -82,7 +82,7 @@ rm.wall({
 If you don't want to interact with `worldToWall` and just want to set a wall's world transform, you can use the `Wall.setWorldTransform` function. It can handle animated transforms as well, which automatically use the [bake system](Animation-Baking).
 
 ```ts
-const w = rm.wall({
+const w = rm.wall(map, {
     life: 10,
     lifeStart: 0,
 })
@@ -111,25 +111,23 @@ w.setWorldTransform(
         ],
     },
 )
-
-w.push()
 ```
 
 Internally this uses the `rm.setWallWorldTransform` function which references the `rm.bakeWallWorldTransform` function if it needs to bake.
 
 # Model To Wall
 
-The `rm.modelToWall` function is designed to represent [model objects](Model-Scene#model-objects) as walls. It takes an array of model objects or a string to the path of a `.rmmodel` file as an input for the model. You are also required to define the start and end of the walls' lifetime.
+The `rm.modelToWall` function is designed to represent [model objects](Model-Scene#model-objects) as walls. It takes in the relevant difficulty and an array of model objects or a string to the path of a `.rmmodel` file as an input for the model. You are also required to define the start and end of the walls' lifetime.
 
 The model objects are interpreted as unit cubes with the anchor point at their center. The `color` property is interpreted as `Wall.chromaColor`, and the `group` property is ignored.
 
 ```ts
-rm.modelToWall('my_model', 0, 200)
+rm.modelToWall(map, 'my_model', 0, 200)
 ```
 
 The function returns a promise for an array of walls which have been used to construct the model.
 ```ts
-const modelWalls = await rm.modelToWall('dormant/env', 0, 200)
+const modelWalls = await rm.modelToWall(map, 'dormant/env', 0, 200)
 
 // Example: make all resulting walls green
 modelWalls.forEach((wall) => {
@@ -144,5 +142,5 @@ The optional `distribution` parameter controls the total spacing in beats that t
 Their animations account for this shift (unless they are a string pointing to a point definition in the difficulty) in order to make the distribution seamless. `AssignPathAnimation` events will also not be able to account for the differing lifetimes of the walls.
 
 ```ts
-rm.modelToWall('dormant/env', 0, 200, 3) // spread spawning of walls over 3 beats
+rm.modelToWall(map 'dormant/env', 0, 200, 3) // spread spawning of walls over 3 beats
 ```
