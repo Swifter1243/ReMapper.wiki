@@ -7,7 +7,7 @@
 ***
 
 # Code
-- [High Level Overview](High-Level-Overview)
+- [Overview](Overview)
 
 ## Beatmap
 - [Beatmap Objects](Beatmap-Objects)
