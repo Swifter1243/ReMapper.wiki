@@ -13,22 +13,22 @@ While Heck uses a single array for environment and geometry objects, ReMapper sp
 You can create an environment statement [just like you would expect](Beatmap-Objects#creating):
 
 ```ts
-rm.environment({
+rm.environment(map, {
     id: 'Sun',
     lookupMethod: 'Contains', // lookupMethod is "Contains" by default
-}).push()
+})
 ```
 
 ## Geometry
 
 A geometry statement is also created similarly:
 ```ts
-rm.geometry({
+rm.geometry(map, {
     type: 'Cube',
     material: {
         shader: 'Standard'
     }
-}).push()
+})
 ```
 
 If you are using the same `material` for multiple objects, it is a good idea to make materials part of the difficulty and then reference them. This allows them to all be rendered in one draw call, which is important for performance.
@@ -38,10 +38,10 @@ map.geometryMaterials['myMaterial'] = {
     shader: 'Standard'
 }
 
-rm.geometry({
+rm.geometry(map, {
     type: 'Cube', // type is 'Cube' by default
     material: 'myMaterial'
-}).push()
+})
 ```
 
 ***
@@ -49,21 +49,21 @@ rm.geometry({
 On both `Environment` and `Geometry`, `lightID` and `lightType` will initialize the corresponding properties in the `ILightWithId` component:
 
 ```ts
-rm.geometry({
+rm.geometry(map, {
    lightID: 3,
    lightType: rm.EventGroup.BACK_LASERS
-}).push()
+})
 
 // equivalent to:
 
-rm.geometry({
+rm.geometry(map, {
     components: {
         ILightWithId: {
             lightID: 3,
             type: rm.EventGroup.BACK_LASERS
         }
     }
-}).push()
+})
 ```
 
 # Regex
@@ -74,9 +74,9 @@ When trying to use the `Regex` lookup method on `Environment`, there are a lot o
 
 To try to capitalize on these patterns, the `Regex` class can be used to construct an id by chaining functions.
 ```ts
-rm.environment({
+rm.environment(map, {
     id: rm.regex('LightRailingSegment').vary(2).separate(1).add('NeonTubeDirectionalL').end()
-}).push()
+})
 ```
 
 This statement targets `LightRailingSegment (2).[1]NeonTubeDirectionalL`, and evaluates to:
@@ -107,7 +107,7 @@ It will take an array of strings, as well as a lookup method to construct `Envir
 
 ```ts
 // Lookup method not provided, defaults to `Contains`
-rm.environmentRemoval([
+rm.environmentRemoval(map, [
     'Clouds',
     'Mountains',
     'WaterRainRipples',
@@ -117,7 +117,7 @@ rm.environmentRemoval([
 
 // or 
 
-rm.environmentRemoval([
+rm.environmentRemoval(map, [
     'Clouds',
     'Mountains',
     'WaterRainRipples',

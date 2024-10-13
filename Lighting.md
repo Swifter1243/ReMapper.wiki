@@ -18,27 +18,27 @@ All of the builder functions for basic events in ReMapper are stored under a `ba
 
 All basic events can be created either [using the object constructor](Beatmap-Objects#creating):
 ```ts
-rm.basicEvent.rightLaserSpeed({
+rm.basicEvent.rightLaserSpeed(map, {
     beat: 4,
     speed: 2,
     direction: rm.SpinDirection.CLOCKWISE
-}).push()
+})
 ```
 
 or by using their own special builder function with relevant parameters:
 ```ts
-rm.basicEvent.rightLaserSpeed(4, 2, rm.SpinDirection.CLOCKWISE)
+rm.basicEvent.rightLaserSpeed(map, 4, 2, rm.SpinDirection.CLOCKWISE)
 ```
 
 there's also an `abstract` builder function which can be used to make any basic event, but it is typically unsafe.
 ```ts
-rm.basicEvent.abstract({
+rm.basicEvent.abstract(map, {
     beat: 4,
     customData: {
         speed: 2,
         direction: rm.SpinDirection.CLOCKWISE
     }
-}).push()
+})
 ```
 
 ## Light IDs
@@ -61,16 +61,16 @@ Not only are there base environment light IDs, but the `ILightWithId` component 
 Here are some examples:
 ```ts
 // Back lasers "red fade" event at beat 2.
-rm.basicEvent.backLasers(2).fade('Red').push()
+rm.basicEvent.backLasers(map, 2).fade('Red')
 
 // Type 3 "on" event at beat 3. Color defaults to blue.
-rm.basicEvent.fromType(3).on().push()
+rm.basicEvent.fromType(map, 3).on()
 
 // Left lasers "value 0 (off)" event at beat 0.
-rm.basicEvent.leftLasers().push()
+rm.basicEvent.leftLasers(map)
 
 // Center lasers "green on" event effecting light ID 100 at beat 0.
-rm.basicEvent.centerLasers().on([0,1,0], 100).push()
+rm.basicEvent.centerLasers(map).on([0,1,0], 100)
 ```
 
 # Light Iterators
@@ -81,7 +81,7 @@ Light iterators are designed to run `LightEvent`s through a sequence of "conditi
 rm.lightIterator()
     .checkIDs([1, 2, 3])
     .setIDs(4)
-    .run()
+    .run(map)
 ```
 
 * Note: this is equivalent to: 
@@ -120,7 +120,7 @@ rm.lightIterator()
     .addProcess(event => {
         event.beat += 1
     })
-    .run()
+    .run(map)
 ```
 
 - The `addCondition` function accepts a function parameter that takes in a light event and returns true or false. It adds this function to it's internal `conditions`.
@@ -151,7 +151,7 @@ Let's say you have events on IDs `1, 2, 3`, and you want them to correspond to I
 ```ts
 rm.lightIterator()
     .shiftIDs(1000)
-    .run()
+    .run(map)
 ```
 
 ***
@@ -166,7 +166,7 @@ For this purpose, we can easily use `normalizeLinear`. It takes in parameters `s
 rm.lightIterator()
     .normalizeLinear(1, 2)
     .shiftIDs(1000)
-    .run()
+    .run(map)
 ```
 
 ***
@@ -191,7 +191,7 @@ rm.lightIterator()
         2: 2,
     })
     .shiftIDs(1000)
-    .run()
+    .run(map)
 ```
 
 ***
@@ -213,7 +213,7 @@ rm.lightIterator()
         5: 1002,
         6: 1003
     })
-    .run()
+    .run(map)
 ```
 
 # V3 Events

@@ -21,7 +21,7 @@ In order to simplify this process, all fog related changes are simplified to `Fo
 The `rm.adjustFog` function creates a `FogEvent` on the active difficulty from an object literal:
 
 ```ts
-rm.adjustFog({
+rm.adjustFog(map, {
     beat: 10,
     duration: 3,
     attenuation: [[0.0001, 0], [1, 1]],
@@ -36,7 +36,7 @@ There are also additional overloads to move `beat` and `duration` to the functio
 ```ts
 // These 3 statements are all the same.
 
-rm.adjustFog({
+rm.adjustFog(map, {
     beat: 10,
     duration: 3,
     attenuation: [[0.0001, 0], [1, 1]],
@@ -45,7 +45,7 @@ rm.adjustFog({
     startY: [[-20, 0], [-10, 1]]
 })
 
-rm.adjustFog(10, {
+rm.adjustFog(map, 10, {
     duration: 3,
     attenuation: [[0.0001, 0], [1, 1]],
     height: [[10, 0], [20, 1]],
@@ -53,7 +53,7 @@ rm.adjustFog(10, {
     startY: [[-20, 0], [-10, 1]]
 })
 
-rm.adjustFog(10, 3, {
+rm.adjustFog(map, 10, 3, {
     attenuation: [[0.0001, 0], [1, 1]],
     height: [[10, 0], [20, 1]],
     offset: [[0, 0], [10, 1]],
@@ -64,7 +64,7 @@ rm.adjustFog(10, 3, {
 Static fog values must be notated as single numbers as opposed to a [simple keyframe](https://github.com/Swifter1243/ReMapper/wiki/Keyframes#keyframe-forms).
 
 ```ts
-rm.adjustFog({
+rm.adjustFog(map, {
     attenuation: 0.0001
 })
 ```

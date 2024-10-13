@@ -22,7 +22,7 @@ rm.HEXtoRGB("#A9FBE3") // ~ [0.66, 0.98, 0.89]
 ![image](https://github.com/user-attachments/assets/b73dc087-c5a8-4e6d-9fbb-99ab44ad630a)
 ```ts
 const backLasersColor = rm.HEXtoRGB("#eb4034") // paste in result here
-rm.basicEvent.backLasers().on(backLasersColor).push()
+rm.basicEvent.backLasers(map).on(backLasersColor)
 ```
 
 ***

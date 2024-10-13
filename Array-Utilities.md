@@ -92,9 +92,9 @@ Let me give you an example of a common pitfall which may be confusing to new Typ
 ```ts
 const myPosition = [0, 0, 0]
 
-rm.geometry({
+rm.geometry(map, {
     position: myPosition
-}).push()
+})
 ```
 
 If you try to plug it in somewhere, you'll get a pretty horrifying and confusing error. It may not be clear what's wrong at first because if you ran this code, it would work fine. So what's wrong?

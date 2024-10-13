@@ -42,7 +42,7 @@ An easy way to iterate notes in a given area of a song is to use the various "no
 The first argument is the minimum beat (inclusive), and the second argument is the maximum beat (exclusive). Here's an example of iterating the first 20 beats of a song:
 
 ```ts
-rm.allNotesBetween(0, 20, note => {
+rm.allNotesBetween(map, 0, 20, note => {
     // code here
 })
 ```
@@ -61,10 +61,10 @@ map.allNotes.forEach(note => {
 As of beatmap V3, fake notes were separated into their own array in the `customData` property of the difficulty. This creates an issue because this is not the case on beatmap V2. So, to simplify matters, the `fake` property on ReMapper's notes will either export with the property in V2, or split the array on save in V3.
 
 ```ts
-rm.colorNote({
+rm.colorNote(map, {
     fake: true,
     track: 'myFakeNote'
-}).push()
+})
 ```
 
 * V3:
@@ -84,7 +84,7 @@ rm.noteIterator()
     .betweenTime(0, 20)
     .betweenXPositions(0, 2)
     .addTrack('myNote')
-    .run()
+    .run(map)
 ```
 
 * Note: this is equivalent to: 
@@ -113,7 +113,7 @@ rm.noteIterator()
     .addProcess(note => {
         note.beat += 1
     })
-    .run()
+    .run(map)
 ```
 
 - The `addCondition` function accepts a function parameter that takes in a note and returns true or false. It adds this function to it's internal `conditions`.
@@ -134,7 +134,7 @@ Note iterator are generic and extend all note types by default. If you wish to o
 rm.noteIterator()
     .onlyArcs()
     .addTrack('myArc')
-    .run()
+    .run(map)
 ```
 
 The code snippet above will allow only arcs to pass. But on top of that, it also types the entire class so that all conditions and processes use the correct type based on the filter.
@@ -146,5 +146,5 @@ If you wish to filter more than one type of note, the `setTypeFilter` function w
 ```ts
 rm.noteIterator()
     .setTypeFilter(['Arc', 'Bomb'])
-    .run() // only runs on Arcs and Bombs.
+    .run(map) // only runs on Arcs and Bombs.
 ```

@@ -63,6 +63,7 @@ You can use these objects in whatever way you please, such as plugging them in a
 const text = await rm.text('my_model')
 const helloWorldText = text.toObjects('Hello World!')
 
+// TODO: update this!!
 const scene = rm.modelScene.static(helloWorldText)
 scene.instantiate()
 ```
@@ -72,7 +73,7 @@ scene.instantiate()
 You can also use the `toWalls` function on `Text` to automatically plug the result of `toObjects` into [model to wall](Walls#model-to-wall).
 ```ts
 const text = await rm.text('my_model')
-text.toWalls('Hello World!', 0, 20)
+text.toWalls(map, 'Hello World!', 0, 20)
 ```
 It uses the same parameters as `modelToWall` except the input model is replaced with the text you want to turn into walls.
 
