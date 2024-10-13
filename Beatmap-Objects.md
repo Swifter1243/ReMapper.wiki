@@ -1,8 +1,11 @@
 # Creating
 
-ReMapper comes with functions to construct beatmap objects that echo the parameters of the class constructor, as well as an optional "shortcut" version.
+ReMapper typically comes with 2 functions to create beatmap objects.
 
-For example, let's look at a `ColorNote`. We can either use the overload which echoes the `ColorNote` constructor, which is just an object literal that will initialize the object's fields:
+For example, let's look at creating a new `ColorNote`. The `rm.colorNote` function will be used to create it, and there's multiple ways we can use it.
+
+### Option #1
+First we pass the difficulty, and then was pass an object `{}` with all of the fields we want on the note.
 
 ```ts
 rm.colorNote(map, {
@@ -19,13 +22,14 @@ rm.colorNote(map, {
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/04b157cd-9e4b-4876-8b77-2d81739b0896)
 
-OR we can use the "shortcut" version which lets you set fields in the note, in order of relevance:
+### Option #2
+We pass the difficulty, and then we provide individual properties that are organized in order of relevance (e.g. beat, color, cut direction...).
 
 ```ts
 rm.colorNote(map, 3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 ```
 
-* TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters of the current overload. Use arrow keys to navigate different overloads.
+* TIP: Press `Ctrl + Space` while inside the parenthesis of a function (where the parameters are being written) to display all of the parameters you can write. You can use the arrow keys to switch between the 2 options.
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/aacf87b8-0098-4046-bf0f-18efb29e7023)
 
