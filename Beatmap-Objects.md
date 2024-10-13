@@ -35,7 +35,7 @@ rm.colorNote(map, 3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 
 # Duplicating
 
-Let's say you have some note on the beatmap you'd like to duplicate. To do this, you can use the `copy` function on objects. This will create a copy of the note and push it to the same difficulty automatically.
+Let's say you have some note on the beatmap you'd like to duplicate. To do this, you can use the `copy` function on it. This will create a copy of the note and push it to the same difficulty automatically.
 
 ```ts
 const note2 = note1.copy()
@@ -43,12 +43,11 @@ const note2 = note1.copy()
 
 # Destroying
 
-If you want some object to no longer be on the beatmap anymore, you can call the `destroy` function.
+If you want some object to no longer be on the beatmap anymore, you can call the `destroy` function on it.
 
 ```ts
 note.destroy()
 ```
-
 
 # Life/Life Start
 
