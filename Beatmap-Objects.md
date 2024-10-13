@@ -29,6 +29,23 @@ rm.colorNote(map, 3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/aacf87b8-0098-4046-bf0f-18efb29e7023)
 
+# Duplicating
+
+Let's say you have some note on the beatmap you'd like to duplicate. To do this, you can use the `copy` function on objects. This will create a copy of the note and push it to the same difficulty automatically.
+
+```ts
+const note2 = note1.copy()
+```
+
+# Destroying
+
+If you want some object to no longer be on the beatmap anymore, you can call the `destroy` function.
+
+```ts
+note.destroy()
+```
+
+
 # Life/Life Start
 
 All beatmap objects have `life` and `lifeStart` properties. They are essentially the object equivalent of custom event's `duration` and `beat`.
