@@ -142,5 +142,5 @@ The optional `distribution` parameter controls the total spacing in beats that t
 Their animations account for this shift (unless they are a string pointing to a point definition in the difficulty) in order to make the distribution seamless. `AssignPathAnimation` events will also not be able to account for the differing lifetimes of the walls.
 
 ```ts
-rm.modelToWall(map 'dormant/env', 0, 200, 3) // spread spawning of walls over 3 beats
+rm.modelToWall(map, 'dormant/env', 0, 200, 3) // spread spawning of walls over 3 beats
 ```
