@@ -2,6 +2,33 @@
 
 A `ModelScene` is used to easily manage mass [environment/geometry](environment-and-geometry) object creation and recycling, as well as position objects that have a [track](https://github.com/Swifter1243/ReMapper/wiki/Tracks-and-Animation). It can work in tandem with the [remapper blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) to manage object positions in Blender.
 
+# Settings
+
+Every `ModelScene` must be created with `ModelSceneSettings`.
+
+The settings provide information about how to translate your model into beat saber objects. More specifically, it contains all of the [model groups](#groups).
+
+Here's what creating settings might look like:
+```ts
+// Create settings
+const sceneSettings = new rm.ModelSceneSettings()
+
+// Provide object for the default group
+sceneSettings.setDefaultObjectGroup((d) => rm.geometry(d, {}))
+```
+
+Here, we're just creating a `ModelSceneSettings` object and then setting the default group to a geometry object.
+
+***
+
+Additionally, there are some parameters we can adjust on the settings object:
+
+* `shouldInitializeObjects` (boolean)
+This determines whether objects will be in-place at beat 0 of the map, even if the first scene isn't until later.
+
+* `throwOnMissingGroup` (boolean)
+This determines whether to throw an exception if a [model object](#model-objects) is calling for a group that isn't in the settings.
+
 ## Builder Functions
 
 Functions to create a `ModelScene` class are stored under a `modelScene` namespace for organization purposes:
@@ -13,20 +40,22 @@ There are 3 builder functions:
 - `multipleAnimated`
 - `singleAnimated`
 
-The builder functions take in different parameters, but in general you are providing the information about the [model](#model-objects) and how it will be displayed. Note that this doesn't CREATE the scene, it only sets up the class.
+The builder functions take in different parameters, but in general you are providing the information about the [model](#model-objects) and how it will be used (static, animated, etc). 
+
+You are also always providing [settings](#settings) for the scene to be created with.
 
 ***
 
-`static` requests only a [model input](#model-input). This scene is intended to stay the entire map. If the model is animated, the very start of the animation is used.
+* `static` requests only a [model input](#model-input). This scene is intended to stay the entire map. If the model is animated, the very start of the animation is used.
 ```ts
-const scene = rm.modelScene.static('my_model')
+const scene = rm.modelScene.static(sceneSettings, 'my_model')
 ```
 
 ***
 
-`multipleAnimated` requests a `SceneSwitch` array, where each scene switch essentially defines a different model and when it will take place. The `model` property is a [model input](#model-input).
+* `multipleAnimated` requests an array of objects called `SceneSwitch`, which essentially define a when a model will take place. The `model` property on it is a [model input](#model-input).
 ```ts
-const scene = rm.modelScene.multipleAnimated([
+const scene = rm.modelScene.multipleAnimated(sceneSettings, [
     {
         model: 'my_model_1',
         beat: 0
@@ -42,7 +71,7 @@ There are also other properties on a `SceneSwitch` to describe how the animation
 ```ts
 // Switch to the scene at beat 1, start the animation at beat 3, and until beat 6, play the animation 3 times.
 
-const scene = rm.modelScene.multipleAnimated([
+const scene = rm.modelScene.multipleAnimated(sceneSettings, [
     {
         model: 'my_model_1',
         beat: 1,
@@ -55,14 +84,14 @@ const scene = rm.modelScene.multipleAnimated([
 
 ***
 
-`singleAnimated` requests a [model input](#model-input), a time to start the animation, and the duration of the animation.
+* `singleAnimated` requests a [model input](#model-input), a time to start the animation, and the duration of the animation.
 ```ts
-const scene = rm.modelScene.singleAnimated('my_model', 2, 5)
+const scene = rm.modelScene.singleAnimated(sceneSettings, 'my_model', 2, 5)
 ```
 
 Internally, this also uses the multi-scene approach, but with one `SceneSwitch`. If you want to access the `SceneSwitch` that is used, you can provide a callback.
 ```ts
-const scene = rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
+const scene = rm.modelScene.singleAnimated(sceneSettings, 'my_model', 2, 5, (sceneSwitch) => {
     sceneSwitch.loop = 20
 })
 ```
@@ -71,14 +100,14 @@ const scene = rm.modelScene.singleAnimated('my_model', 2, 5, (sceneSwitch) => {
 
 Whenever a `ModelScene` builder function requests a "model input" (whether that be `StaticModelInput` or `AnimatedModelInput`), it's requesting the model and/or information on how to process the model.
 
-The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` extension being optional), which will asynchronously fetch it on instantiation.
+The most simple case is just a path to a `.rmmodel` file (with the `.rmmodel` extension being optional).
 ```ts
-const scene = rm.modelScene.static('my_model')
+const scene = rm.modelScene.static(sceneSettings, 'my_model')
 ```
 
 You can also provide an array of [model objects](#model-objects):
 ```ts
-const scene = rm.modelScene.static([
+const scene = rm.modelScene.static(sceneSettings, [
     {
         position: [0, 0, 0],
         rotation: [0, 0, 0],
@@ -88,24 +117,31 @@ const scene = rm.modelScene.static([
 ])
 ```
 
-Finally you can provide an object literal, where the `input` property is equivalent to the last 2 options, plus more that are already documented in the code.
+Finally you can provide an object `{}`. The `input` property can be either a file path or model objects like before. The object also has other parameters you can use to process the model differently.
 ```ts
-const scene = rm.modelScene.static({
+const scene = rm.modelScene.static(sceneSettings, {
     input: 'my_model',
-    ...
+    reverseAnimation: true,
+    mirrorAnimation: true
 })
 ```
 
 ## Instantiating
 
-Once you have set all of your [groups](#groups) after constructing the model scene class, you can call `instantiate` on it to actually process the model and place the objects.
+Once you have a `ModelScene`, you can call `instantiate` on it to actually place the objects in a difficulty.
 
 ```ts
-const scene = rm.modelScene.static('my_model')
+// Create settings
+const sceneSettings = new rm.ModelSceneSettings()
 
-...
+// Provide object for the default group
+sceneSettings.setDefaultObjectGroup((d) => rm.geometry(d, {}))
 
-scene.instantiate()
+// Create ModelScene based on settings
+const scene = rm.modelScene.static(sceneSettings, 'my_model')
+
+// Create scene in our difficulty
+scene.instantiate(map)
 ```
 
 ***
@@ -117,27 +153,7 @@ const scene = rm.modelScene.static('my_model')
 
 ...
 
-const sceneInfo = await scene.instantiate()
-```
-
-If you're doing something that relies on this information, it's best to trigger the instantiation, let the I/O operations happen, and then wait for it when you really need it. For example, let's say we would like to log the count of all objects in every group:
-```ts
-const scene = rm.modelScene.static('my_model')
-
-...
-
-const scenePromise = scene.instantiate()
-
-// do other stuff that doesn't rely on the scene info
-
-const sceneInfo = await scenePromise
-const groupInfo = [
-    ...Object.entries(sceneInfo.objectGroupInfo),
-    ...Object.entries(sceneInfo.trackGroupInfo)
-]
-groupInfo.forEach(([groupName, group]) => {
-    console.log(`Group ${groupName} had ${group.count} objects instantiated!`)
-})
+const sceneInfo = await scene.instantiate(map)
 ```
 
 # Model Objects
@@ -162,13 +178,79 @@ Notice how there is no actual mesh/shape information in a model, it is up to the
 
 # Groups
 
-Every time a `ModelObject` references a group, it is expected to be "represented" by that group. Here are the different types of ways model objects can be represented:
-- Track groups: Animate a track with the model object's movement. There should only be one model object per model with this group name.
+Every time a [model object](#model-objects) references a group, it is expected to be "represented" by that group. Here are the different types of ways model objects can be represented:
+- Track groups: Animate a track with the model object's movement. There should only be one object per model with this group name.
 - Object groups: Create and animate a geometry/environment object with the model object's movement.
 
-Groups also come with a `transform` property, which describe a static `position`, `rotation`, and `scale` to apply before the model object's movements get applied.
+### Creating Track Groups
 
-* Tip: If you would like to help fit your geometry/environment objects to a unit cube, use the `rm.debugFitObjectToUnitCube` function which will spawn the object and let you inspect how closely each side fits to each face of the cube.
+To add a track group to the scene, simply provide the track you wish to effect.
+```ts
+scene.setTrackGroup('myTrack')
+```
+
+The group name is "myTrack", but it will also create an `AnimateTrack` event that animates "myTrack".
+
+
+You also have the option to provide a [transform](Transform-Utilities#transform) to apply to the animation. 
+
+```ts
+scene.setTrackGroup('myTrack', {
+    position: [0, 10, 0] // move the track 10 meters up
+})
+```
+
+### Creating Object Groups
+
+Let's say we have some group "cubes" that we want to be represented with a geometry cube.
+
+We can call the `setObjectGroup` function to tell the scene to place geometry cubes for the "cubes" group.
+```ts
+function createGeometryCube(difficulty: rm.AbstractDifficulty) {
+    return rm.geometry(difficulty, {
+        type: 'Cube'
+    })
+}
+```
+
+
+```ts
+scene.setObjectGroup('cubes', createGeometryCube)
+```
+
+***
+
+You also have the option to provide a [transform](Transform-Utilities#transform) to apply to the object when it's spawned.
+```ts
+scene.setObjectGroup('cubes', createGeometryCube, {
+    position: [0, 10, 0] // move the cube 10 meters up
+})
+```
+
+***
+
+Object groups also accept `EnvironmentModelPiece`s, which summarize an environment object's `id`, `lookupMethod` required to create it, and the `transform` to fit it to a unit cube. Some are available in the `rm.ENVIRONMENT_MODEL_PIECES` constant.
+```ts
+scene.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
+```
+
+### Default Group
+
+The default group (when the `group` property on a `ModelObject` isn't defined) is an object group, and you can call `setDefaultObjectGroup` to set it.
+```ts
+function createGeometrySphere(difficulty: rm.AbstractDifficulty) {
+    return rm.geometry(difficulty, {
+        type: 'Sphere'
+    })
+}
+```
+```ts
+scene.setDefaultObjectGroup(createGeometrySphere)
+```
+
+## Fix Objects Not Being The Right Size
+
+If you would like to help fit your geometry/environment objects to a unit cube, use the `rm.debugFitObjectToUnitCube` function which will spawn the object and let you inspect how closely each side fits to each face of the cube.
 
 ```ts
 // Let's try to fit the BTS pillar to a unit cube.
@@ -188,43 +270,4 @@ rm.debugFitObjectToUnitCube(object, transform)
 
 ![image](https://github.com/user-attachments/assets/7e431551-f10f-4c8b-b77d-a13ee82ded61)
 
-## Creating Groups
-
-To add a track group to the scene, simply provide the track you wish to effect, it will also be the group name.
-```ts
-scene.setTrackGroup('track')
-```
-
-To add an object group to the scene, you pass the group name and group object.
-```ts
-scene.setObjectGroup('cubes', rm.geometry({
-    type: 'Cube'
-}))
-```
-
-You also have the option to provide a transform for the group.
-```ts
-scene.setObjectGroup('cubes', rm.geometry({
-    type: 'Cube'
-}), {
-    position: [0, 10, 0]
-})
-```
-
-```ts
-scene.setTrackGroup('track', {
-    position: [0, 10, 0]
-})
-```
-
-Object groups also accept `EnvironmentModelPiece`s, which summarize an environment object's `id`, `lookupMethod` required to create it, and the `transform` to fit it to a unit cube. Some are available in the `rm.ENVIRONMENT_MODEL_PIECES` constant.
-```ts
-scene.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
-```
-
-The default group (when the `group` property on a `ModelObject` isn't defined) is an object group, and you can call `setDefaultObjectGroup` to set it.
-```ts
-scene.setDefaultObjectGroup(rm.geometry({
-    type: 'Cube'
-}))
-```
+Once the `transform` seems to fit properly, you can plug it into the [`setObjectGroup` function](#creating-object-groups).
