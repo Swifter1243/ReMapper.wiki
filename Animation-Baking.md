@@ -8,7 +8,7 @@ The baking system is used to generate a new animation from an old one by samplin
 
 The reason this could be useful is that you get to define what happens at every moment, when usually you're relying on the game to interpolate the animation.
 
-* Note: It is unlikely you will be using the baking system directly, as it's usually used internally for things like `rm.emulateParent` (see [Transform-Utilities](Transform-Utilities#utilities)). But it's still important to understand what is happening when I say an animation is "baked"!
+* Note: It is unlikely you will be using the baking system directly, as it's usually used internally for much easier and user friendly solutions like `rm.emulateParent` (see [Transform-Utilities](Transform-Utilities#utilities)). But it's still important to understand what is happening when I say an animation is "baked"!
 
 ---
 
