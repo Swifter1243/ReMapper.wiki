@@ -14,6 +14,16 @@ All properties are optional. The default values for each property are:
 - `rotation`: `[0, 0, 0]`
 - `scale`: `[1, 1, 1]`
 
+There's also `rm.AnimatedTransform` which is structured similarly, but allows keyframes. (See [keyframe definitions](Keyframes#keyframe-definitions))
+
+```ts
+type AnimatedTransform = {
+    position?: rm.RawKeyframesVec3,
+    rotation?: rm.RawKeyframesVec3,
+    scale?: rm.RawKeyframesVec3
+}
+```
+
 # Utilities
 
 * `rm.combineTransforms` takes in a child and parent transform and returns the result of applying the parent to the child.
