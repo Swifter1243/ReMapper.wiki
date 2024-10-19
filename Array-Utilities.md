@@ -61,7 +61,7 @@ rm.arrayMultiply(arr1, arr2) // [5, 54]
 rm.arrayDivide(arr1, arr2) // [0.2, 0.666...]
 ```
 
-* `rm.arrayLerp` takes in array A and B of the same length, as well as a "fraction" value between 0 and 1. It returns a new array which is the result of [lerping](#Lerp) each component with each other based on the fraction.
+* `rm.arrayLerp` takes in array A and B of the same length, as well as a "fraction" value between 0 and 1. It returns a new array which is the result of [lerping](Lerp) each component with each other based on the fraction.
 ```ts
 const arr1 = [1, 6]
 const arr2 = [5, 9]
