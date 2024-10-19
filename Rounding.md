@@ -34,7 +34,7 @@ rm.clamp(4, 1, 3) // 3
 
 ---
 
-You can also leave either bound as `undefined` to ignore it.
+You can also leave either the low bow or the high bound as `undefined` to ignore them.
 
 ```ts
 // Ignore minimum
