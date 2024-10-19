@@ -1,5 +1,7 @@
 * `rm.roundTo` lets you round a number to the nearest multiple of another number.
 
+`rm.roundTo(input, step)`
+
 ```ts
 rm.roundTo(1, 1) // 1
 rm.roundTo(1, 2) // 2
@@ -8,6 +10,8 @@ rm.roundTo(1, 3) // 0
 
 * `rm.floorTo` lets you floor a number to the nearest multiple of another number.
 
+`rm.floorTo(input, step)`
+
 ```ts
 rm.floorTo(5, 1) // 5
 rm.floorTo(5, 2) // 4
@@ -15,6 +19,8 @@ rm.floorTo(5, 3) // 3
 ```
 
 * `rm.ceilTo` lets you ceil a number to the nearest multiple of another number.
+
+`rm.ceilTo(input, step)`
 
 ```ts
 rm.ceilTo(3, 1) // 1
