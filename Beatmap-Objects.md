@@ -49,6 +49,18 @@ If you want some object to no longer be on the beatmap anymore, you can call the
 note.destroy()
 ```
 
+# Fake Objects
+
+All objects that have "fake" arrays (`fakeColorNotes`, `fakeBombs`, `fakeObstacles`, etc.) are simply flagged as fake with a "fake" parameter. On save, they're split back into their respective arrays.
+
+If you want to create a fake object, you can simply flag it with `fake: true`.
+
+```ts
+rm.colorNote(map, {
+    fake: true
+})
+```
+
 # Life/Life Start
 
 All gameplay objects (objects that show up physically) have `life` and `lifeStart` properties.
