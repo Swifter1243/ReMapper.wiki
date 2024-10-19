@@ -58,6 +58,35 @@ rm.combineTransforms({
 */
 ```
 
+* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms`, unless one of the transforms are animated. In that case, it will use the [baking system](Animation-Baking).
+
+```ts
+rm.emulateParent({
+    position: [0, 10, 0],
+}, {
+    scale: [
+        [1, 1, 1, 0],
+        [2, 2, 2, 1],
+    ],
+})
+/*
+{
+    position: [
+        [0, 10, 0, 0],
+        [0, 20, 0, 1]
+    ],
+    rotation: [
+        [0, 0, 0, 0],
+        [0, 0, 0, 1]
+    ],
+    scale: [
+        [1, 1, 1, 0],
+        [2, 2, 2, 1],
+    ],
+}
+*/
+```
+
 * `rm.applyTransformToPoint` takes in a point and a transform and returns the result of applying the transform to the point.
 ```ts
 rm.applyTransformToPoint([0, 0, 10], {
@@ -73,6 +102,3 @@ rm.applyTransformToPoint([0, 0, 10], {
     rotation: [0, 90, 0]
 }, [0, 0, 10]) // ~ [0, 20, 10]
 ```
-
-* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms`, unless one of the transforms is animated. In that case, it will use the [baking system](Animation-Baking).
-
