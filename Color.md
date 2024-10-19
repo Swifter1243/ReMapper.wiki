@@ -57,7 +57,7 @@ rm.RGBtoHSV(1, 0, 0) // ~ [0, 1, 1]
 
 # Blending Between Colors
 
-If you want to interpolate (blend) colors in the most simple way possible, you can just interpolate all of their values individually. This can be done using the `rm.lerpRGB` function.
+If you want to interpolate (blend) colors in the most simple way possible, you can just interpolate all of their values individually. This can be done using the `rm.lerpRGB` function. (see [Lerp](Lerp))
 ```ts
 rm.lerpRGB([1, 0, 0], [0, 1, 1], 0.5) // ~ [0.5, 0.5, 0.5]
 ```
