@@ -1,6 +1,6 @@
 # What is lerp?
 
-Lerp (or _**l**inear int**erp**olation_) is a mathematical concept which can be used to blend 2 values together.
+Lerp (or _**l**inear int**erp**olation_) is a mathematical concept which can be used to blend between 2 values.
 
 It is defined as `lerp(a, b, t) = (b - a) * t + a` where:
 - `a` is the start point.
