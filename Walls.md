@@ -12,7 +12,7 @@ rm.wall(map, {
 })
 ```
 
-An `AbstractDifficulty` has a `walls` array instead of an `obstacles` array. If more obstacles end up being a thing, they will have separate arrays too.
+A difficulty has a `walls` array instead of an `obstacles` array. If more obstacles end up being a thing, they will have separate arrays too.
 
 # World To Wall
 
