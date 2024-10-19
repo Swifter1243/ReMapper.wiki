@@ -51,7 +51,7 @@ note.destroy()
 
 # Fake Objects
 
-All objects that have "fake" arrays (`fakeColorNotes`, `fakeBombs`, `fakeObstacles`, etc.) are simply flagged as fake with a "fake" parameter. On save, they're split back into their respective arrays.
+All objects that have "fake" arrays (`fakeColorNotes`, `fakeBombNotes`, `fakeObstacles`, etc.) are simply flagged as fake with a "fake" parameter. On save, they're split back into their respective arrays.
 
 If you want to create a fake object, you can simply flag it with `fake: true`.
 
