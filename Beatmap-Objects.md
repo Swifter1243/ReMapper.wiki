@@ -63,10 +63,11 @@ rm.colorNote(map, {
 
 # Life/Life Start
 
-All gameplay objects (objects that show up physically) have `life` and `lifeStart` properties.
+All gameplay objects (objects that show up physically) have `life`, `lifeStart`, and `lifeEnd` properties.
 
 * `life` is the duration of the object's lifetime in beats. This is calculated based on the note's jump speed, offset, and the song's BPM. If it is set, it will also use these factors.
 * `lifeStart` is the beat that the object's lifetime begins. This is not to be confused with `beat`, which is typically halfway through it's lifetime.
+* `lifeEnd` is the beat that the object's lifetime ends. 
 
 ```ts
 // This object will spawn at beat 1 and stay for 4 beats
