@@ -62,7 +62,7 @@ rm.clamp(4, 1, undefined) // 4
 rm.positiveMod(-0.3, 1) // 0.7
 ```
 
-Red is `x % 1`, blue is `rm.positiveMod(x, 1)`
+Blue is `x % 1`, red is `rm.positiveMod(x, 1)`
 
 ![alt text](<images/positive mod graph.png>)
 
