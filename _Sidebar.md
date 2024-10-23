@@ -21,6 +21,7 @@
 - [Easings](Easings)
 - [Keyframes](Keyframes)
 - [Animation Baking](Animation-Baking)
+- [Animation Settings](Animation-Settings)
 
 ## Visuals
 - [Lighting](Lighting)
