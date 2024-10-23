@@ -8,6 +8,7 @@
 
 # Code
 - [Overview](Overview)
+- [ReMapper Settings](ReMapper-Settings)
 
 ## Beatmap
 - [Info](Info)
