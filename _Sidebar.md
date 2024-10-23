@@ -10,6 +10,7 @@
 - [Overview](Overview)
 
 ## Beatmap
+- [Info](Info)
 - [Beatmap Objects](Beatmap-Objects)
 - [Notemods](Notemods)
 - [Walls](Walls)

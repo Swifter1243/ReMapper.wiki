@@ -58,7 +58,7 @@ Want to automatically zip your map for playtests or uploading? The `rm.exportZip
 rm.exportZip(['ExpertPlusNoArrows']) // We can pass an array of difficulties to exclude from the zip, like our input difficulty!
 ```
 
-### Workspace Directory
+### Working Directory
 
 Want to script externally (outside of the map directory)? Before any difficulties are loaded, you can set a working directory like so:
 ```ts
