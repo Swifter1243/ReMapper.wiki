@@ -50,6 +50,7 @@ There are a couple properties you can set on it:
 }
 ```
 - `additionalOptimizers` - Custom [optimize functions](#optimize-functions) to run on all the keyframes.
+- `passes` - How many times to run all of the [optimize functions](#optimize-functions).
 
 ## Optimize Functions
 
