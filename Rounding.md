@@ -75,4 +75,4 @@ rm.setDecimals(Math.PI, 5) // 3.14159
 rm.setDecimals(Math.PI, 6) // 3.141593
 ```
 
-Note: If you're thinking about having to do this to save file size on your map, that is already handled by [settings](ReMapper-Settings).
+Note: If you're thinking about having to do this to save file size on your map, that is already handled by [settings](ReMapper-Settings#decimal-precision).
