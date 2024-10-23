@@ -61,7 +61,7 @@ rm.colorNote(map, {
 })
 ```
 
-# Life/Life Start
+# Life
 
 All gameplay objects (objects that show up physically) have `life`, `lifeStart`, and `lifeEnd` properties.
 
