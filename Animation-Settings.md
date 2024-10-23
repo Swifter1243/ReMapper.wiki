@@ -33,9 +33,8 @@ There are a couple properties you can set on it:
 ```ts
 {
     active: true,
-    differenceThreshold: 0.03,
-    timeDifferenceThreshold: 0.025,
-    yInterceptDifferenceThreshold: 0.5
+    differenceThreshold: 1,
+    timeDifferenceThreshold: 0.001
 }
 ```
 - `optimizeSimilarPointsSlope` - An object that has options for an [optimize function](#optimize-functions) that removes keyframes that are not contributing to the path of the animation. 
