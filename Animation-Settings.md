@@ -26,7 +26,7 @@ const optimizeSettings = new rm.OptimizeSettings()
 
 There are a couple properties you can set on it:
 
-- `disabled` - Whether the animation will be optimized.
+- `disabled` - Whether the optimizer is bypassed.
 - `performanceLog` - Whether to log the percentage of keyframes that were removed by the optimizer.
 - `optimizeDuplicates` - Whether to run an [optimize function](#optimize-functions) that removes adjacent keyframes that have the same value.
 - `optimizeSimilarPoints` - An object that has options for an [optimize function](#optimize-functions) that removes keyframes that are similar in value to each other.
