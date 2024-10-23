@@ -2,6 +2,8 @@
 
 Learn about what an Info.dat files is before proceeding. https://bsmg.wiki/mapping/map-format/info.html
 
+## ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
+
 # Active Info
 
 The active info is the Info.dat which is loaded for the current difficulty. It is loaded in one of two ways:
@@ -10,8 +12,6 @@ The active info is the Info.dat which is loaded for the current difficulty. It i
 2. It is loaded by calling the `rm.loadActiveInfo` function.
 
 The reason it isn't loaded immediately is so you can change your [working directory](Overview#working-directory) before loading it.
-
-ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
 
 ---
 
