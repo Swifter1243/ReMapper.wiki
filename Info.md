@@ -6,7 +6,7 @@ Learn about what an Info.dat files is before proceeding. https://bsmg.wiki/mappi
 
 # Active Info
 
-The active info is the Info.dat which is loaded for the current difficulty. It is loaded in one of two ways:
+The active info is the Info.dat which is loaded for the current beatmap folder. It is loaded in one of two ways:
 
 1. It is loaded after you create a difficulty.
 2. It is loaded by calling the `rm.loadActiveInfo` function.
