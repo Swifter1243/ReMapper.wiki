@@ -70,6 +70,7 @@ All gameplay objects (objects that show up physically) have `life`, `lifeStart`,
 * `lifeEnd` is the beat that the object's lifetime ends. 
 
 ⚠️ `lifeStart` and `lifeEnd` both set `beat` and are mutually exclusive.
+
 ⚠️ `lifeStart` and `lifeEnd` are calculated from `life`, so they should be set after.
 
 ```ts
