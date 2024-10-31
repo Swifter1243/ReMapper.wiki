@@ -5,7 +5,7 @@ ReMapper typically comes with 2 functions to create beatmap objects.
 For example, let's look at creating a new `ColorNote`. The `rm.colorNote` function will be used to create it, and there's multiple ways we can use it.
 
 ### Option #1
-First we pass the difficulty, and then was pass an object `{}` with all of the fields we want on the note.
+First we pass the difficulty, and then we pass an object `{}` with all of the fields we want on the note.
 
 ```ts
 rm.colorNote(map, {
