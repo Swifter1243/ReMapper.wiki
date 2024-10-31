@@ -69,6 +69,8 @@ All gameplay objects (objects that show up physically) have `life`, `lifeStart`,
 * `lifeStart` is the beat that the object's lifetime begins. This is not to be confused with `beat`, which is typically halfway through it's lifetime.
 * `lifeEnd` is the beat that the object's lifetime ends. 
 
+⚠️ `lifeStart` and `lifeEnd` both set `beat` and are mutually exclusive.
+
 ```ts
 // This object will spawn at beat 1 and stay for 4 beats
 
