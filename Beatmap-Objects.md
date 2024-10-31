@@ -70,12 +70,13 @@ All gameplay objects (objects that show up physically) have `life`, `lifeStart`,
 * `lifeEnd` is the beat that the object's lifetime ends. 
 
 ⚠️ `lifeStart` and `lifeEnd` both set `beat` and are mutually exclusive.
+⚠️ `lifeStart` and `lifeEnd` are calculated from `life`, so they should be set after.
 
 ```ts
 // This object will spawn at beat 1 and stay for 4 beats
 
 rm.colorNote(map, {
-    lifeStart: 1,
-    life: 4
+    life: 4,
+    lifeStart: 1
 })
 ```
