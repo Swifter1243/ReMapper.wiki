@@ -5,7 +5,7 @@ ReMapper typically comes with 2 functions to create beatmap objects.
 For example, let's look at creating a new `ColorNote`. The `rm.colorNote` function will be used to create it, and there's multiple ways we can use it.
 
 ### Option #1
-First we pass the difficulty, and then was pass an object `{}` with all of the fields we want on the note.
+First we pass the difficulty, and then we pass an object `{}` with all of the fields we want on the note.
 
 ```ts
 rm.colorNote(map, {
@@ -69,11 +69,15 @@ All gameplay objects (objects that show up physically) have `life`, `lifeStart`,
 * `lifeStart` is the beat that the object's lifetime begins. This is not to be confused with `beat`, which is typically halfway through it's lifetime.
 * `lifeEnd` is the beat that the object's lifetime ends. 
 
+⚠️ `lifeStart` and `lifeEnd` both set `beat` and are mutually exclusive.
+
+⚠️ `lifeStart` and `lifeEnd` are calculated from `life`, so they should be set after.
+
 ```ts
 // This object will spawn at beat 1 and stay for 4 beats
 
 rm.colorNote(map, {
-    lifeStart: 1,
-    life: 4
+    life: 4,
+    lifeStart: 1
 })
 ```
