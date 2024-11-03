@@ -13,7 +13,8 @@
 ## Beatmap
 - [Info](Info)
 - [Beatmap Objects](Beatmap-Objects)
-- [Notemods](Notemods)
+- [Basic Notemods](Basic-Notemods)
+- [Note Iterators](Note-Iterators)
 - [Walls](Walls)
 
 ## Animation
