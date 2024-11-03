@@ -1,8 +1,8 @@
 ## Prerequisites
 
 - Read about [beatmap objects](Beatmap-Objects) first. 
-- Read about [tracks and animation](Tracks-and-Animation.md) first if you want to do animation.
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on notes.
+- Read about [tracks and animation](Tracks-and-Animation.md) first if you want to do animation.
 
 # Running Code On Each Note
 
