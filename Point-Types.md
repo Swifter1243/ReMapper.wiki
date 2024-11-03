@@ -21,7 +21,7 @@ animation: {
 ```ts
 animation: {
    position: [
-      [x, y, z, t, flags?],
+      [x, y, z, t, ...optional easings/splines/flags],
       ...
    ]
 }
