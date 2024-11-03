@@ -72,7 +72,7 @@ const p1: rm.RawPointsVec3 = [[0,0,0,0,'easeOutExpo']]
 const p2: rm.RawPointsVec3 = [0,0,0]
 ```
 
-"Difficulty" points allow complex points, simple points, or a string to reference a point definition on the difficulty..
+"Difficulty" points allow complex points, simple points, or a string to reference a point definition on the difficulty.
 ```ts
 const p1: rm.DifficultyPointsVec3 = [[0,0,0,0,'easeOutExpo']]
 const p2: rm.DifficultyPointsVec3 = [0,0,0]
