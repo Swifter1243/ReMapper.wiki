@@ -1,10 +1,12 @@
 # What Is This?
 
-Due to the consequences of ReMapper being a library that wraps around Beat Saber's JSON schema, there's a lot of inconsistent and undesirable property names compared to the base schema.
+For a couple reasons, the base JSON schema for the game is quite undesireable.
 
-There's already the contrast between the Heck suite using human readable properties (such as `color`) and the base game which uses single letters (such as `c`).
+- The Heck suite uses human readable properties (such as `color`) and the base game uses single letters (such as `c`).
+- The above point is not the case for the Info.dat, which prepends everything with underscores (e.g. `_beatmapFilename`).
+- Some properties are un-descriptive, such as `_mainEffectGraphicsSettings`.
 
-Because of this, as well as a few properties being descriptive or ugly, **ReMapper aliases some properties to something else**.
+Because of this, **ReMapper aliases some properties to something else**.
 
 ---
 
