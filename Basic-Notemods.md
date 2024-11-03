@@ -58,6 +58,22 @@ rm.animateTrack(map, {
 })
 ```
 
+# Filtering Notes
+
+"Filtering" notes is like [running code on each note](#running-code-on-each-note) and then only continuing with the types of notes you want.
+
+For example, let's say we want to filter only red **color notes**. We can iterate color notes and then add an if statement to only continue with red notes.
+
+```ts
+map.colorNotes.forEach(note => {
+    if (note.color === rm.NoteColor.RED) {
+        // code
+    }
+})
+```
+
+* Notice how we used the `colorNotes` array instead of the `allNotes` array because bombs don't have a color!
+
 # Filter Notes By Time
 
 An easy way to iterate notes in a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
