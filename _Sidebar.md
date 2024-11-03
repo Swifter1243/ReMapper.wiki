@@ -21,7 +21,8 @@
 ## Animation
 - [Tracks and Animation](Tracks-and-Animation)
 - [Easings](Easings)
-- [Points](Points)
+- [Point Types](Point-Types)
+- [Point Utilities](Point-Utilities)
 - [Animation Baking](Animation-Baking)
 - [Animation Settings](Animation-Settings)
 

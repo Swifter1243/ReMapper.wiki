@@ -67,7 +67,7 @@ rm.adjustFog(map, 10, 3, {
 })
 ```
 
-Static fog values must be notated as single numbers as opposed to a [simple point](https://github.com/Swifter1243/ReMapper/wiki/Points#point-forms).
+Static fog values must be notated as single numbers as opposed to a [simple point](Point-Types#point-forms).
 
 ```ts
 rm.adjustFog(map, {

@@ -14,7 +14,7 @@ All properties are optional. The default values for each property are:
 - `rotation`: `[0, 0, 0]`
 - `scale`: `[1, 1, 1]`
 
-There's also `rm.AnimatedTransform` which is structured similarly, but allows points. (See [What are points?](Points#what-are-points))
+There's also `rm.AnimatedTransform` which is structured similarly, but allows points. (See [What are points?](Point-Types#what-are-points))
 
 ```ts
 type AnimatedTransform = {
