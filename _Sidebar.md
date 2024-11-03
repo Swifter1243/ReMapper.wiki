@@ -1,50 +1,53 @@
 [Home](Home)
 
 # Setup
-- [Installing ReMapper](Installing-ReMapper)
-- [Setting Maps Up](Setting-Maps-Up)
+- [Installing ReMapper](Installing-ReMapper.md)
+- [Setting Maps Up](Setting-Maps-Up.md)
 
 ***
 
 # Code
-- [Overview](Overview)
-- [ReMapper Settings](ReMapper-Settings)
+- [Overview](Overview.md)
 
 ## Beatmap
-- [Info](Info)
-- [Beatmap Objects](Beatmap-Objects)
-- [Basic Notemods](Basic-Notemods)
-- [Note Iterators](Note-Iterators)
-- [Walls](Walls)
+- [Info](Info.md)
+- [Beatmap Objects](Beatmap-Objects.md)
+- [Walls](Walls.md)
+- [Basic Notemods](Basic-Notemods.md)
+- [Note Iterators](Note-Iterators.md)
+- [Basic Events](Basic-Events.md)
+- [V3 Events](V3-Events.md)
 
 ## Animation
-- [Tracks and Animation](Tracks-and-Animation)
-- [Easings](Easings)
-- [Points](Points)
-- [Animation Baking](Animation-Baking)
-- [Animation Settings](Animation-Settings)
+- [Tracks and Animation](Tracks-and-Animation.md)
+- [Easings](Easings.md)
+- [Points](Points.md)
+- [Animation Baking](Animation-Baking.md)
+- [Animation Settings](Animation-Settings.md)
 
 ## Visuals
-- [Lighting](Lighting)
-- [Fog](Fog)
-- [Environment and Geometry](Environment-and-Geometry)
+- [Basic Lighting Events](Basic-Lighting-Events.md)
+- [Light Iterators](Light-Iterators.md)
+- [Fog](Fog.md)
+- [Environment and Geometry](Environment-and-Geometry.md)
 
 ## Models
-- [Model Scene](Model-Scene)
-- [Text](Text)
+- [Model Scene](Model-Scene.md)
+- [Text](Text.md)
 
 ## Math
-- [Array Utilities](Array-Utilities)
-- [Vector Utilities](Vector-Utilities)
-- [Transform Utilities](Transform-Utilities)
-- [Matrix Utilities](Matrix-Utilities)
-- [Rotation Utilities](Rotation-Utilities)
-- [Lerp](Lerp)
-- [Random](Random)
-- [Rounding](Rounding)
-- [Noise](Noise)
+- [Array Utilities](Array-Utilities.md)
+- [Vector Utilities](Vector-Utilities.md)
+- [Transform Utilities](Transform-Utilities.md)
+- [Matrix Utilities](Matrix-Utilities.md)
+- [Rotation Utilities](Rotation-Utilities.md)
+- [Lerp](Lerp.md)
+- [Random](Random.md)
+- [Rounding](Rounding.md)
+- [Noise](Noise.md)
 
 ## Misc
-- [Color](Color)
-- [Cache System](Cache-System)
-- [Image](Image)
+- [ReMapper Settings](ReMapper-Settings.md)
+- [Cache System](Cache-System.md)
+- [Color](Color.md)
+- [Image](Image.md)
