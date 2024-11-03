@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Make sure you've read the [overview](Overview.md) before continuing.
+- Make sure you've read the [overview](Overview) before continuing.
 
 # Creating
 

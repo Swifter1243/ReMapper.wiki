@@ -1,53 +1,53 @@
 [Home](Home)
 
 # Setup
-- [Installing ReMapper](Installing-ReMapper.md)
-- [Setting Maps Up](Setting-Maps-Up.md)
+- [Installing ReMapper](Installing-ReMapper)
+- [Setting Maps Up](Setting-Maps-Up)
 
 ***
 
 # Code
-- [Overview](Overview.md)
+- [Overview](Overview)
 
 ## Beatmap
-- [Info](Info.md)
-- [Beatmap Objects](Beatmap-Objects.md)
-- [Walls](Walls.md)
-- [Basic Notemods](Basic-Notemods.md)
-- [Note Iterators](Note-Iterators.md)
-- [Basic Events](Basic-Events.md)
-- [V3 Events](V3-Events.md)
+- [Info](Info)
+- [Beatmap Objects](Beatmap-Objects)
+- [Walls](Walls)
+- [Basic Notemods](Basic-Notemods)
+- [Note Iterators](Note-Iterators)
+- [Basic Events](Basic-Events)
+- [V3 Events](V3-Events)
 
 ## Animation
-- [Tracks and Animation](Tracks-and-Animation.md)
-- [Easings](Easings.md)
-- [Points](Points.md)
-- [Animation Baking](Animation-Baking.md)
-- [Animation Settings](Animation-Settings.md)
+- [Tracks and Animation](Tracks-and-Animation)
+- [Easings](Easings)
+- [Points](Points)
+- [Animation Baking](Animation-Baking)
+- [Animation Settings](Animation-Settings)
 
 ## Visuals
-- [Basic Lighting Events](Basic-Lighting-Events.md)
-- [Light Iterators](Light-Iterators.md)
-- [Fog](Fog.md)
-- [Environment and Geometry](Environment-and-Geometry.md)
+- [Basic Lighting Events](Basic-Lighting-Events)
+- [Light Iterators](Light-Iterators)
+- [Fog](Fog)
+- [Environment and Geometry](Environment-and-Geometry)
 
 ## Models
-- [Model Scene](Model-Scene.md)
-- [Text](Text.md)
+- [Model Scene](Model-Scene)
+- [Text](Text)
 
 ## Math
-- [Array Utilities](Array-Utilities.md)
-- [Vector Utilities](Vector-Utilities.md)
-- [Transform Utilities](Transform-Utilities.md)
-- [Matrix Utilities](Matrix-Utilities.md)
-- [Rotation Utilities](Rotation-Utilities.md)
-- [Lerp](Lerp.md)
-- [Random](Random.md)
-- [Rounding](Rounding.md)
-- [Noise](Noise.md)
+- [Array Utilities](Array-Utilities)
+- [Vector Utilities](Vector-Utilities)
+- [Transform Utilities](Transform-Utilities)
+- [Matrix Utilities](Matrix-Utilities)
+- [Rotation Utilities](Rotation-Utilities)
+- [Lerp](Lerp)
+- [Random](Random)
+- [Rounding](Rounding)
+- [Noise](Noise)
 
 ## Misc
-- [ReMapper Settings](ReMapper-Settings.md)
-- [Cache System](Cache-System.md)
-- [Color](Color.md)
-- [Image](Image.md)
+- [ReMapper Settings](ReMapper-Settings)
+- [Cache System](Cache-System)
+- [Color](Color)
+- [Image](Image)

@@ -7,7 +7,7 @@
 
 "Basic events" refer to what is basically known as "V2 events". They are considered legacy but the current modcharting paradigm still requires them for certain functions such as the `ILightWithId` functionality of [Environment and Geometry](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry).
 
-All deprecated basic events that have an equivalent V3 event in the actual beatmap (e.g. `BPMEvent`, `BoostEvent`) are converted on load to their [V3 counterpart](V3-Events.md).
+All deprecated basic events that have an equivalent V3 event in the actual beatmap (e.g. `BPMEvent`, `BoostEvent`) are converted on load to their [V3 counterpart](V3-Events).
 
 ## Creating A Basic Event
 
@@ -15,7 +15,7 @@ All the builder functions for basic events in ReMapper are stored under a `basic
 
 ![image](https://github.com/user-attachments/assets/e839456f-153f-402b-9f10-58c160c14576)
 
-All basic events can be created either [using the object constructor](Beatmap-Objects.md#option-1):
+All basic events can be created either [using the object constructor](Beatmap-Objects#option-1):
 ```ts
 rm.basicEvent.rightLaserSpeed(map, {
     beat: 4,

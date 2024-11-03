@@ -1,6 +1,6 @@
 # Prerequisites
 
-- You should learn about [basic lighting events](Basic-Lighting-Events.md) first.
+- You should learn about [basic lighting events](Basic-Lighting-Events) first.
 
 # How To Use
 
@@ -73,7 +73,7 @@ Some of the light ID functions on light iterators are a little confusing at firs
 - `normalizeWithChanges`
 - `remapIDs`
 
-As [talked about above](#Light-Iterators), the purpose of light iterators focus on transferring "allocated" existing IDs to custom IDs.
+As [talked about above](Light-Iterators), the purpose of light iterators focus on transferring "allocated" existing IDs to custom IDs.
 
 ***
 

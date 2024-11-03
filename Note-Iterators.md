@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read about how to do [basic notemods](Basic-Notemods.md) before continuing.
+- Read about how to do [basic notemods](Basic-Notemods) before continuing.
 
 # How To Use
 

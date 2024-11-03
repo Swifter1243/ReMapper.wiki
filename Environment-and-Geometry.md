@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read about [beatmap objects](Beatmap-Objects.md) first.
+- Read about [beatmap objects](Beatmap-Objects) first.
 - If you are confused on what environment statements are, see: https://github.com/Aeroluna/Heck/wiki/Environment
 
 # Creating

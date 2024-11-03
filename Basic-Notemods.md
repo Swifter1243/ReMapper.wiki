@@ -2,7 +2,7 @@
 
 - Read about [beatmap objects](Beatmap-Objects) first. 
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on notes.
-- Read about [tracks and animation](Tracks-and-Animation.md) first if you want to do animation.
+- Read about [tracks and animation](Tracks-and-Animation) first if you want to do animation.
 
 # Running Code On Each Note
 
@@ -37,7 +37,7 @@ map.allNotes.forEach(note => {
 
 ### Option 2
 
-You can animate notes using a track. Set the note's `track` property to the same track you want to animate with an [animation event](Tracks-and-Animation.md#events).
+You can animate notes using a track. Set the note's `track` property to the same track you want to animate with an [animation event](Tracks-and-Animation#events).
 
 ```ts
 map.allNotes.forEach(note => {

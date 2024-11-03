@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read about [beatmap objects](Beatmap-Objects.md) first.
+- Read about [beatmap objects](Beatmap-Objects) first.
 - This guide builds upon Heck's animation schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation
 
 # Events

@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read the [Environment and Geometry](Environment-and-Geometry.md) page first.
+- Read the [Environment and Geometry](Environment-and-Geometry) page first.
 
 # General Usage
 
