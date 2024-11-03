@@ -8,7 +8,7 @@ Because of this, as well as a few properties being undescriptive or ugly, **ReMa
 
 ---
 
-In order to minimize confusion, every relevant section will have a **"Property Translations"** section that shows how properties in the base JSON translate to properties you write in ReMapper.
+In order to minimize confusion, every page that includes JSON objects will have a **"Property Translations"** section that shows how properties in the base JSON translate to properties you write in ReMapper.
 
 If you can't find a property translation on the page you're on, try traversing the **Prerequisites**, as they are hierarchical.
 
