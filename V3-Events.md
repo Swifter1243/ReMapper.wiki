@@ -28,6 +28,8 @@
 | `e`, `et`                       | `early`    |
 | `r`, `i`, `customData.rotation` | `rotation` |
 
+
+<br>
 <details>
 <summary>Light Events</summary>
 
