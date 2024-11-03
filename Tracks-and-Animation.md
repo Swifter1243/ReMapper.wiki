@@ -3,6 +3,17 @@
 - Read about [beatmap objects](Beatmap-Objects) first.
 - This guide builds upon Heck's animation schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+`CustomEvent`
+
+| Raw JSON | ReMapper |
+|----------|----------|
+| `d`      | `data`   |
+| `t`      | `type`   |
+
 # Events
 
 All animation events from Heck are implemented, but with the animated properties extracted to an `animation` object. Here's an example of AnimateTrack:

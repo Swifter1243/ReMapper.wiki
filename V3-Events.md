@@ -7,7 +7,6 @@
 
 [What is this?](Property-Translations)
 
-
 `BPMEvent`
 
 | Raw JSON | ReMapper          |

@@ -48,7 +48,7 @@ rm.geometry(map, {
 })
 ```
 
-***
+# Light ID and Light Type Shortcuts
 
 On both `Environment` and `Geometry`, `lightID` and `lightType` will initialize the corresponding properties in the `ILightWithId` component:
 

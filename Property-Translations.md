@@ -13,3 +13,11 @@ In order to minimize confusion, every relevant section will have a **"Property T
 If you can't find a property translation on the page you're on, try traversing the **Prerequisites**, as they are hierarchical.
 
 For example, [Notes](Basic-Notemods) are [Gameplay Objects](Gameplay-Objects) which are [Beatmap Objects](Beatmap-Objects). So any property for notes you would find in one of those 3.
+
+# Ignored Aliases
+
+I don't report aliases that:
+
+- Have more nuance and are explained further on the page.
+- Translate from either `customData` or `data` onto the object directly (e.g. `customData.size -> size`)
+- Only differ from the underscore suffix (e.g. `_customData -> customData`)

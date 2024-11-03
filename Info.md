@@ -2,6 +2,32 @@
 
 - Learn about what an Info.dat file is before proceeding: https://bsmg.wiki/mapping/map-format/info.html
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+`V2Info`
+
+| Raw JSON          | ReMapper        |
+|-------------------|-----------------|
+| `_songAuthorName` | `song.author`   |
+| `_songName`       | `song.title`    |
+| `_songSubName`    | `song.subTitle` |
+
+`IDifficultyInfoV2`
+
+| Raw JSON                     | ReMapper         |
+|------------------------------|------------------|
+| `_beatmapCharacteristicName` | `characteristic` |
+| `_noteJumpMovementSpeed`     | `noteJumpSpeed`  |
+| `_noteJumpStartBeatOffset`   | `noteJumpOffset` |
+
+`SettingsSetter`
+
+| Raw JSON                                | ReMapper                         |
+|-----------------------------------------|----------------------------------|
+| `_graphics._mainEffectGraphicsSettings` | `graphics.bloomGraphicsSettings` |
+
 ## ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
 
 # Active Info
@@ -111,10 +137,7 @@ On difficulty info, there's a `settingsSetter` property that works like the [set
 map.difficultyInfo.settingsSetter
 ```
 
-All of the properties you can set are the same as Hecks, with the exception of:
-
-- Integers used as enums or booleans have been exchanged for more descriptive strings. (e.g. `0, 1` -> `"Off", "On"`)
-- `mainEffectGraphicsSettings` -> `bloomGraphicsSettings`
+Integers used as enums or booleans have been exchanged for more descriptive strings. (e.g. `0, 1` -> `"Off", "On"`)
 
 Here's an example of setting smoke off.
 
