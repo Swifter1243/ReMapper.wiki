@@ -12,6 +12,8 @@ map.environment
 map.geometry
 ```
 
+This also means that environment and geometry objects are different, so `Environment` has no `geometry` object on it.
+
 ## Environment
 
 You can create an environment statement [just like you would expect](Beatmap-Objects#creating):
