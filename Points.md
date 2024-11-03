@@ -1,6 +1,6 @@
 # Prerequisites
 
-This guide is based on the point definition section of the Heck schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation#point-definitions
+- This guide is based on the point definition section of the Heck schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation#point-definitions
 
 # What are points?
 

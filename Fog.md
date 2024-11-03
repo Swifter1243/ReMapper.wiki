@@ -1,3 +1,7 @@
+# Prerequisites
+
+- You should be familiar with Heck's [component system](https://github.com/Aeroluna/Heck/wiki/Environment#components) before continuing.
+
 # Parameters
 
 Beat Saber's fog component is split into 2 parts:

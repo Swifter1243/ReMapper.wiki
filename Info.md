@@ -1,6 +1,6 @@
-# Prerequisities
+# Prerequisites
 
-Learn about what an Info.dat files is before proceeding. https://bsmg.wiki/mapping/map-format/info.html
+- Learn about what an Info.dat file is before proceeding: https://bsmg.wiki/mapping/map-format/info.html
 
 ## ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
 

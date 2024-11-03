@@ -1,3 +1,9 @@
+# Prerequisites
+
+- Read about how to do [basic notemods](Basic-Notemods.md) before continuing.
+
+# How To Use
+
 Note iterators are designed to run notes through a sequence of "conditions" and "processes" in order to modularly create notemod effects that would normally have to be written with a direct for loop.
 
 ```ts

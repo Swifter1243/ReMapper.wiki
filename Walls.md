@@ -1,3 +1,8 @@
+# Prerequisites
+
+- Read about [beatmap objects](Beatmap-Objects.md) first.
+- Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on walls.
+
 # Creating
 
 Walls can be created [like any other beatmap object](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating): 

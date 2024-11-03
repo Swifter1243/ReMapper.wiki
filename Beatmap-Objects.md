@@ -1,3 +1,7 @@
+# Prerequisites
+
+- Make sure you've read the [overview](Overview.md) before continuing.
+
 # Creating
 
 ReMapper typically comes with 2 functions to create beatmap objects.
