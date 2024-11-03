@@ -2,6 +2,14 @@
 
 - Make sure you've read the [overview](Overview) before continuing.
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+| Raw JSON | ReMapper |
+|----------|----------|
+| `b`      | `beat`   |
+
 # Creating
 
 ReMapper typically comes with 2 functions to create beatmap objects.

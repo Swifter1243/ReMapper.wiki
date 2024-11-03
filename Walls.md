@@ -3,6 +3,16 @@
 - Read about [gameplay objects](Gameplay-Objects) first.
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on walls.
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+| Raw JSON | ReMapper   |
+|----------|------------|
+| `d`      | `duration` |
+| `h`      | `height`   |
+| `w`      | `width`    |
+
 # Creating
 
 Walls can be created [like any other beatmap object](https://github.com/Swifter1243/ReMapper/wiki/Beatmap-Objects#creating): 
@@ -13,7 +23,7 @@ rm.wall(map, {
     height: 2,
     x: 0,
     y: 1,
-    color: [0,0,0]
+    chromaColor: [0,0,0]
 })
 ```
 

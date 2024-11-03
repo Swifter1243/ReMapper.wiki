@@ -2,6 +2,16 @@
 
 - Learn about [beatmap objects](Beatmap-Objects) before continuing.
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+| Raw JSON                             | ReMapper         |
+|--------------------------------------|------------------|
+| `customData.color`                   | `chromaColor`    |
+| `customData.noteJumpMovementSpeed`   | `noteJumpSpeed`  |
+| `customData.noteJumpStartBeatOffset` | `noteJumpOffset` |
+
 # Fake Objects
 
 All objects that have "fake" arrays (`fakeColorNotes`, `fakeBombNotes`, `fakeObstacles`, etc.) are simply flagged as fake with a "fake" parameter. On save, they're split back into their respective arrays.

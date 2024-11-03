@@ -3,6 +3,17 @@
 - Read about [beatmap objects](Beatmap-Objects) first.
 - You should understand how basic events work before jumping into this: https://bsmg.wiki/mapping/map-format/lightshow.html#basic-events
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+| Raw JSON           | ReMapper      |
+|--------------------|---------------|
+| `et`               | `type`        |
+| `i`                | `value`       |
+| `f`                | `floatValue`  |
+| `customData.color` | `chromaColor` |
+
 # Basic Events
 
 "Basic events" refer to what is basically known as "V2 events". They are considered legacy but the current modcharting paradigm still requires them for certain functions such as the `ILightWithId` functionality of [Environment and Geometry](https://github.com/Swifter1243/ReMapper/wiki/Environment-and-Geometry).

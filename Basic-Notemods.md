@@ -4,6 +4,26 @@
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on notes.
 - Read about [tracks and animation](Tracks-and-Animation) first if you want to do animation.
 
+# Property Translations
+
+[What is this?](Property-Translations)
+
+| Raw JSON                 | ReMapper                        |
+|--------------------------|---------------------------------|
+| `c`                      | `color`                         |
+| `d`                      | `cutDirection`                  |
+| `a`                      | `angleOffset`                   |
+| `tb`                     | `tailBeat`                      |
+| `tx`                     | `tailX`                         |
+| `ty`                     | `tailY`                         |
+| `tc`                     | `tailCutDirection`              |
+| `mu`                     | `headLength`                    |
+| `tmu`                    | `tailLength`                    |
+| `m`                      | `anchorMode`                    |
+| `sc`                     | `links`                         |
+| `s`                      | `squish`                        |
+| `customData.spawnEffect` | `disableSpawnEffect` (inverted) |
+
 # Running Code On Each Note
 
 A difficulty has arrays for all of the notes types: `notes`, `bombs`, `arcs`, and `chains`. It also has an `allNotes` array which combines all of these.
