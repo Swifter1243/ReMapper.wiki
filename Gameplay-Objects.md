@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Learn about [beatmap objects](Beatmap-Objects.md) before continuing.
+- Learn about [beatmap objects](Beatmap-Objects) before continuing.
 
 # Fake Objects
 
