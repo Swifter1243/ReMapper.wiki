@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read about [beatmap objects](Beatmap-Objects) first.
+- Read about [gameplay objects](Gameplay-Objects) first.
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on walls.
 
 # Creating

@@ -12,6 +12,7 @@
 ## Beatmap
 - [Info](Info)
 - [Beatmap Objects](Beatmap-Objects)
+- [Gameplay Objects](Gameplay-Objects)
 - [Walls](Walls)
 - [Basic Notemods](Basic-Notemods)
 - [Note Iterators](Note-Iterators)

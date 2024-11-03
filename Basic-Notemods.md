@@ -1,6 +1,6 @@
 ## Prerequisites
 
-- Read about [beatmap objects](Beatmap-Objects) first. 
+- Read about [gameplay objects](Gameplay-Objects) first.
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on notes.
 - Read about [tracks and animation](Tracks-and-Animation) first if you want to do animation.
 
