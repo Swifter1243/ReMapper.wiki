@@ -4,7 +4,7 @@ Due to the consequences of ReMapper being a library that wraps around Beat Saber
 
 There's already the contrast between the Heck suite using human readable properties (such as `color`) and the base game which uses single letters (such as `c`).
 
-Because of this, as well as a few properties being descriptive or ugly, **ReMapper aliases some properties to something else**.
+Because of this, as well as a few properties being undescriptive or ugly, **ReMapper aliases some properties to something else**.
 
 ---
 
