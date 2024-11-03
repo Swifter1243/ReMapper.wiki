@@ -14,13 +14,13 @@ All properties are optional. The default values for each property are:
 - `rotation`: `[0, 0, 0]`
 - `scale`: `[1, 1, 1]`
 
-There's also `rm.AnimatedTransform` which is structured similarly, but allows keyframes. (See [keyframe definitions](Keyframes#keyframe-definitions))
+There's also `rm.AnimatedTransform` which is structured similarly, but allows points. (See [What are points?](Points#what-are-points))
 
 ```ts
 type AnimatedTransform = {
-    position?: rm.RawKeyframesVec3,
-    rotation?: rm.RawKeyframesVec3,
-    scale?: rm.RawKeyframesVec3
+    position?: rm.RawPointsVec3,
+    rotation?: rm.RawPointsVec3,
+    scale?: rm.RawPointsVec3
 }
 ```
 

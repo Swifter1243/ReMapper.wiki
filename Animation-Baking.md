@@ -188,4 +188,4 @@ rm.bakeAnimation(animation, undefined, undefined, { min: 0.5, max: 1 })
 
 </details><br>
 
-By default, this is just the minimum and maximum time of all the keyframes combined.
+By default, this is just the minimum and maximum time of all the points combined.

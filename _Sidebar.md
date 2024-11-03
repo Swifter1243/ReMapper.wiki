@@ -19,7 +19,7 @@
 ## Animation
 - [Tracks and Animation](Tracks-and-Animation)
 - [Easings](Easings)
-- [Keyframes](Keyframes)
+- [Points](Points)
 - [Animation Baking](Animation-Baking)
 - [Animation Settings](Animation-Settings)
 
