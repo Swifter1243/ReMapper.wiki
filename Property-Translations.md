@@ -2,7 +2,7 @@
 
 For a couple reasons, the base JSON schema for the game is quite undesireable.
 
-- The Heck suite uses human readable properties (such as `color`) and the base game uses single letters (such as `c`).
+- In the difficulty JSON, the Heck suite uses human readable properties (such as `color`) and the base game uses single letters (such as `c`).
 - The above point is not the case for the Info.dat, which prepends everything with underscores (e.g. `_beatmapFilename`).
 - Some properties are un-descriptive, such as `_mainEffectGraphicsSettings`.
 
