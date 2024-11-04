@@ -14,7 +14,7 @@ In order to minimize confusion, every page that includes JSON objects will have 
 
 If you can't find a property translation on the page you're on, try traversing the **Prerequisites**, as they are hierarchical.
 
-For example, [Notes](Basic-Notemods) are [Gameplay Objects](Gameplay-Objects) which are [Beatmap Objects](Beatmap-Objects). So any property for notes you would find in one of those 3.
+For example, [Notes](Basic-Notemods) are [Gameplay Objects](Gameplay-Objects) which are [Beatmap Objects](Beatmap-Objects). So any property for notes you would find in one of those 3 pages.
 
 # Ignored Aliases
 

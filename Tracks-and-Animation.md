@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Read about [beatmap objects](Beatmap-Objects) first.
+- Read about [gameplay objects](Gameplay-Objects) first.
 - This guide builds upon Heck's animation schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation
 
 # Property Translations
