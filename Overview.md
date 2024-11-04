@@ -1,3 +1,9 @@
+# Prerequisites
+
+- You should make yourself familiar with how beatmap projects are structured before continuing: https://bsmg.wiki/mapping/map-format.html
+  * File structure
+  * Beatmap versions
+
 # How it works
 
 ReMapper is based around an input/output difficulty structure.
