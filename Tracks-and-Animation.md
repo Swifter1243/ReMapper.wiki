@@ -1,18 +1,8 @@
 # Prerequisites
 
 - Read about [gameplay objects](Gameplay-Objects) first.
+- Read about [custom events](Custom-Events) first.
 - This guide builds upon Heck's animation schema, which you should read first. https://github.com/Aeroluna/Heck/wiki/Animation
-
-# Property Translations
-
-[What is this?](Property-Translations)
-
-`CustomEvent`
-
-| Raw JSON | ReMapper |
-|----------|----------|
-| `d`      | `data`   |
-| `t`      | `type`   |
 
 # Events
 
@@ -69,7 +59,7 @@ Did you know Heck's track system supports more than one track? It can be in the 
 track: 'track1'
 ```
 ```ts
-track: ['track1', 'track2', 'track3'...]
+track: ['track1', 'track2', 'track3', ...]
 ```
 The issue with this approach is that it makes it difficult to add or remove tracks. You need to handle the cases where the object may have: 
 - No tracks.

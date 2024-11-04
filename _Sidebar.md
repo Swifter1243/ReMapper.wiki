@@ -18,6 +18,7 @@
 - [Note Iterators](Note-Iterators)
 - [Basic Events](Basic-Events)
 - [V3 Events](V3-Events)
+- [Custom Events](Custom-Events)
 
 ## Animation
 - [Tracks and Animation](Tracks-and-Animation)
