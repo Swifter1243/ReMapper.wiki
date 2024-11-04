@@ -1,6 +1,6 @@
 # Prerequisites
 
-- You should make yourself familiar with how beatmap projects are structured before continuing: https://bsmg.wiki/mapping/map-format.html
+- You should make yourself familiar with [how beatmap projects are structured](https://bsmg.wiki/mapping/map-format.html) before continuing, such that you understand the following:
   * File structure
   * Beatmap versions
 
