@@ -60,3 +60,51 @@ If you want some object to no longer be on the beatmap anymore, you can call the
 ```ts
 note.destroy()
 ```
+
+# Unsafe Custom Data
+
+You might have noticed properties that are usually in `customData` are directly on the class instead.
+
+For example, `customData.localRotation` becomes just `localRotation`.
+
+```ts
+// RAW
+note.customData.localRotation
+
+// REMAPPER
+note.localRotation
+```
+
+**You should always prefer properties that are directly on the class.**
+
+---
+
+On load, all the properties that will be directly on the class are taken off of the `customData` object. The remaining `customData` object is given to the class as `unsafeCustomData`.
+
+```ts
+// This is a simplified example of what happens on load
+
+const inputJson = {
+    customData: {
+        localRotation: [0, 0, 0]
+    }
+}
+
+note.localRotation = inputJson.customData.localRotation
+delete inputJson.customData.localRotation
+
+note.unsafeCustomData = inputJson.customData
+```
+
+On save, all the `customData` related properties (such as `localRotation`) are recombined with `unsafeCustomData`.
+
+```ts
+// This is a simplified example of what happens on save
+
+const outputJson = {
+    customData: {
+        localRotation: note.localRotation,
+        ...note.unsafeCustomData
+    }
+}
+```
