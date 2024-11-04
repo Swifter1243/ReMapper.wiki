@@ -50,7 +50,7 @@ rm.colorNote(map, 3, rm.NoteType.BLUE, rm.NoteCut.DOWN)
 Let's say you have some note on the beatmap you'd like to duplicate. To do this, you can use the `copy` function on it. This will create a copy of the note and push it to the same difficulty automatically.
 
 ```ts
-const note2 = note1.copy()
+const object2 = object1.copy()
 ```
 
 # Destroying
@@ -58,7 +58,7 @@ const note2 = note1.copy()
 If you want some object to no longer be on the beatmap anymore, you can call the `destroy` function on it.
 
 ```ts
-note.destroy()
+object.destroy()
 ```
 
 # Unsafe Custom Data
@@ -69,10 +69,10 @@ For example, `customData.localRotation` becomes just `localRotation`.
 
 ```ts
 // RAW
-note.customData.localRotation
+object.customData.localRotation
 
 // REMAPPER
-note.localRotation
+object.localRotation
 ```
 
 **You should always prefer properties that are directly on the class.**
@@ -90,10 +90,10 @@ const inputJson = {
     }
 }
 
-note.localRotation = inputJson.customData.localRotation
+object.localRotation = inputJson.customData.localRotation
 delete inputJson.customData.localRotation
 
-note.unsafeCustomData = inputJson.customData
+object.unsafeCustomData = inputJson.customData
 ```
 
 On save, all the `customData` related properties (such as `localRotation`) are recombined with `unsafeCustomData`.
@@ -103,8 +103,8 @@ On save, all the `customData` related properties (such as `localRotation`) are r
 
 const outputJson = {
     customData: {
-        localRotation: note.localRotation,
-        ...note.unsafeCustomData
+        localRotation: object.localRotation,
+        ...object.unsafeCustomData
     }
 }
 ```
