@@ -1,6 +1,7 @@
 # Prerequisites
 
 - Read about [beatmap objects](Beatmap-Objects) first.
+- Look at how custom events are structured first: https://github.com/Aeroluna/CustomJSONData?tab=readme-ov-file#custom-events
 
 # Property Translations
 
@@ -66,4 +67,38 @@ rm.abstractCustomEvent(map, 2, 'AnimateTrack', {
     duration: 4,
     dissolve: [[0, 0], [1, 1]]
 })
+```
+
+# Unsafe Data
+
+Just like how beatmap objects have their [`customData` properties extracted on load](Beatmap-Objects#unsafe-custom-data), custom events have their `d` (data) extracted on load.
+
+On load, all the properties that will be directly on the class are taken off of the `d` object. The remaining `d` object is given to the class as `unsafeData`.
+
+```ts
+// This is a simplified example of what happens on load
+
+const inputJson = {
+    d: {
+        duration: 3
+    }
+}
+
+event.duration = inputJson.d.duration
+delete inputJson.d.duration
+
+event.unsafeData = inputJson.d
+```
+
+On save, all the `d` related properties (such as `duration`) are recombined with `unsafeData`.
+
+```ts
+// This is a simplified example of what happens on save
+
+const outputJson = {
+    d: {
+        duration: event.duration,
+        ...event.unsafeData
+    }
+}
 ```
