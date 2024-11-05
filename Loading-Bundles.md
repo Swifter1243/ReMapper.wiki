@@ -18,9 +18,7 @@ The `rm.loadBundle` function will then take in `bundleInfo` and return a typed l
 const bundle = rm.loadBundle(bundleInfo)
 ```
 
----
-
-The second parameter also determines whether to add the bundle CRCs from the `bundleInfo` to the [info file](Info). It is true by default.
+**It will also update the [info file bundle checksums](Vivify-Basics#info-file-bundle-checksums) automatically.** If you want to disable this behavior, the second parameter in the `rm.loadBundle` determines whether this will happen.
 
 ```ts
 const bundle = rm.loadBundle(bundleInfo, false) // false to not update Info.dat CRCs
