@@ -20,7 +20,7 @@ It can be frustrating to have to scroll through the entire song list to find you
 
 ### Option 1
 
-You can use [SongBrowser](https://github.com/halsafar/BeatSaberSongBrowser) to filter the song list to the name of your map. This means that every time you refresh playlists, your map will be the only one that shows up in the WIP tab.
+You can use [SongBrowser](https://github.com/halsafar/BeatSaberSongBrowser) to filter the song list to the name of your map. This means that every time you refresh playlists, your map will be the only one that shows up in the WIP playlist.
 
 The nice thing is that it also saves this filter upon quitting and restarting the game.
 
@@ -28,7 +28,7 @@ The nice thing is that it also saves this filter upon quitting and restarting th
 2. Click **"Search"**. ![img.png](<images/songbrowser search.png>)
 3. Search for your map.![img.png](<images/songbrowser song search.png>)
 
-Now whenever you press `r` to reload playlists, you can click on the WIP tab and it will focus your map immediately.
+Now whenever you press `r` to reload playlists, you can click on the WIP playlist and it will focus your map immediately.
 
 ![img.png](<images/songbrowser result.png>)
 
@@ -36,6 +36,6 @@ Now whenever you press `r` to reload playlists, you can click on the WIP tab and
 
 You can use [BetterSongList](https://github.com/kinsi55/BeatSaber_BetterSongList) to keep your position in the song list when you reload.
 
-The advantage of this approach is that you don't need to filter for your song, but the disadvantage is that you will need to find it in the list again every time your game is restarted or you switch tabs.
+The advantage of this approach is that you don't need to filter for your song, but the disadvantage is that you will need to find it in the list again every time your game is restarted or you switch playlists.
 
 However, BetterSongList is considered more modern than SongBrowser and is typically supported faster and in newer versions.
