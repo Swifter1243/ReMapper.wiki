@@ -20,7 +20,7 @@ const bundle = rm.loadBundle(bundleInfo)
 
 ---
 
-The second parameter also determines whether to add the bundle CRCs from the `bundleInfo` to the Info.dat. It is true by default.
+The second parameter also determines whether to add the bundle CRCs from the `bundleInfo` to the [info file](Info). It is true by default.
 
 ```ts
 const bundle = rm.loadBundle(bundleInfo, false) // false to not update Info.dat CRCs
