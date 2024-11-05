@@ -40,3 +40,15 @@ As it stands, Visual Studio Code does not automatically detect changes in the `b
 This means that when you export your bundle again and change assets inside of it, you may not be working with those updated changes in code just yet.
 
 In order to fix this, press `Ctrl + Shift + P` and run `Deno: Restart Language Server`. This will force the Deno plugin to reimport `bundleinfo.json` and your code should be up-to-date with the actual JSON file.
+
+# Export Zip With Bundles
+
+When distributing your map, you can use the [`exportZip` function](Overview#automatic-zipping).
+
+By default, it does not include the bundle files. However, if you pass the `bundleInfo` as the third parameter, it will include them.
+
+```ts
+rm.exportZip(['ExpertPlusNoArrows'], undefined, bundleInfo)
+```
+
+**DO NOT UPLOAD THIS ZIP FILE TO BEATSAVER. IT DOES NOT HOST BUNDLE FILES. ONLY USE IT TO SEND TO PLAYTESTERS.**
