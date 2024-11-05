@@ -20,7 +20,7 @@ You can add launch options by right-clicking Beat Saber in your library, and goi
 
 ![img.png](<images/launch options.png>)
 
-As shown above, you can have multiple launch options.
+As shown above, you can have multiple launch options by separating them with a space.
 
 ---
 
