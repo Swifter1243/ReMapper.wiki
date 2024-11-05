@@ -1,16 +1,36 @@
 # Previewing Maps On Desktop
 
-An essential step in developing maps is setting up your game to work on desktop. This is referred to as "FPFC" (First Person Flying Controller). You'll need `fpfc` in your game's launch arguments in order to enable it.
+An essential step in developing maps is setting up your game to work on desktop. This is referred to as "FPFC" (First Person Flying Controller). You'll need `fpfc` in your game's [launch options](#launch-options) in order to enable it.
 
-By default, having the `fpfc` argument will make the game unplayable in VR. However, one of the core mods [SiraUtil](https://github.com/Auros/SiraUtil) allows you to switch in and out of FPFC by pressing G.
+By default, having the `fpfc` launch option will make the game unplayable in VR. However, one of the core mods [SiraUtil](https://github.com/Auros/SiraUtil) allows you to switch in and out of FPFC by pressing G, and automatically enables/disables it depending on if you have your headset active.
 
 SiraUtil also gives you the ability to pause/unpause, and allows you to actually exit the song.
+
+# Viewing Game Log
+
+When developing maps, it is possible to screw something up and cause the game to throw errors. It's important to be able to see the log, so you know when these errors are happening. 
+
+You can enable a terminal window which will display the game's log by using the `--verbose` [launch option](#launch-options).
+
+# Launch Options
+
+The Steam version of Beat Saber allows you to launch the game with certain flags (launch options) that tell the game how to launch.
+
+You can add launch options by right-clicking Beat Saber in your library, and going to **Properties**.
+
+![img.png](<images/launch options.png>)
+
+As shown above, you can have multiple launch options.
+
+---
+
+If you're using [BSManager](https://github.com/Zagrios/bs-manager), these flags are automatically added by the buttons in the interface. You have the option to add more (such as `-aerolunaisthebestmodder`) with the "Advanced launch" button.
 
 # Hot Reloading Maps
 
 Something you'll want to consider for quick iteration is **hot reloading**.
 
-https://github.com/Aeroluna/Heck/wiki/ReLoader
+https://github.com/Aeroluna/Heck/wiki/ReLoader (also see [launch options](#launch-options))
 
 After setting this up, you'll be able to scrub the map and hot reload certain beatmap elements. However, hot reloading using space **does not reload the environment**.
 
