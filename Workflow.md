@@ -36,6 +36,6 @@ Now whenever you press `r` to reload playlists, you can click on the WIP tab and
 
 You can use [BetterSongList](https://github.com/kinsi55/BeatSaber_BetterSongList) to keep your position in the song list when you reload.
 
-The advantage of this approach is that you don't need to filter for your song, but the disadvantage is that you will need to find it in the list again every time your game is restarted.
+The advantage of this approach is that you don't need to filter for your song, but the disadvantage is that you will need to find it in the list again every time your game is restarted or you switch tabs.
 
 However, BetterSongList is considered more modern than SongBrowser and is typically supported faster and in newer versions.
