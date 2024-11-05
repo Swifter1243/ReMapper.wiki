@@ -8,7 +8,7 @@ After setting this up, you'll be able to scrub the map and hot reload certain be
 
 In order to reload the environment, you should go into the `UserData/Heck.json` file and change `ReloadOnRestart` to `true`.
 
-![img.png](images/reload on restart.png)
+![img.png](<images/reload on restart.png>)
 
 Now, whenever you reload the map using `r`, the environment will be reloaded as well.
 
@@ -24,13 +24,13 @@ You can use [SongBrowser](https://github.com/halsafar/BeatSaberSongBrowser) to f
 
 The nice thing is that it also saves this filter upon quitting and restarting the game.
 
-1. Click **"Filter By"** in the bottom of the song list. ![img.png](images/songbrowser filter by.png)
-2. Click **"Search"**. ![img.png](images/songbrowser search.png)
-3. Search for your map.![img.png](images/songbrowser song search.png)
+1. Click **"Filter By"** in the bottom of the song list. ![img.png](<images/songbrowser filter by.png>)
+2. Click **"Search"**. ![img.png](<images/songbrowser search.png>)
+3. Search for your map.![img.png](<images/songbrowser song search.png>)
 
 Now whenever you press `r` to reload playlists, you can click on the WIP tab and it will focus your map immediately.
 
-![img.png](images/songbrowser result.png)
+![img.png](<images/songbrowser result.png>)
 
 ### Option 2
 
