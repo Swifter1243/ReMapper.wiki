@@ -1,6 +1,6 @@
 # Prerequisites
 
-- You should learn about how [vivify custom events](Vivify-Custom-Events) work before continuing.
+- You should learn about how [vivify custom events](Vivify-Basics#events) work before continuing.
 - For animated properties, learn about [heck animations](Heck-Tracks-and-Animation).
 
 # Loading Bundles
@@ -60,7 +60,7 @@ materials.myMaterial.set(
 
 - `blit` - Apply the material as an image effect using the [Blit](https://vivify.aeroluna.dev/docs/#blit) custom event.
 
-The event is constructed the same way as other [vivify custom events](Vivify-Custom-Events#events), but the `asset` field is filled out for you.
+The event is constructed the same way as other [vivify custom events](Vivify-Basics#events), but the `asset` field is filled out for you.
 
 `(difficulty, time, duration, properties?, easing?)`
 ```ts

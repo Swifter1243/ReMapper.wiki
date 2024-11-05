@@ -40,7 +40,7 @@
 - [Text](Text)
 
 ### Vivify
-- [Vivify Custom Events](Vivify-Custom-Events)
+- [Vivify Basics](Vivify-Basics)
 - [Loading Bundles](Loading-Bundles)
 
 ## Math
