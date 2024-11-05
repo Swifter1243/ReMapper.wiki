@@ -35,7 +35,7 @@
 - [Fog](Fog)
 - [Environment and Geometry](Environment-and-Geometry)
 
-### Environment/Geometry Models
+### Non-Vivify Models
 - [Model Scene](Model-Scene)
 - [Text](Text)
 
