@@ -16,7 +16,7 @@ You can enable a terminal window which will display the game's log by using the 
 
 The Steam version of Beat Saber allows you to launch the game with certain flags (launch options) that tell the game how to launch.
 
-You can add launch options by right-clicking Beat Saber in your library, and going to **Properties**.
+You can add launch options by right-clicking Beat Saber in your library, and going to the **General** settings.
 
 ![img.png](<images/launch options.png>)
 
