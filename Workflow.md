@@ -12,6 +12,16 @@ When developing maps, it is possible to screw something up and cause the game to
 
 You can enable a terminal window which will display the game's log by using the `--verbose` [launch option](#launch-options).
 
+## Reading Map Errors
+
+Some errors will be sort of meaningless to the average user and should be reported to the mod author. However, some are a lot more friendly and give useful information.
+
+![img.png](<images/map error.png>)
+
+The region I highlighted with blue is called the stack trace, and essentially describes to the program where the error took place. Above that though, you can see a more human-readable error message: `Could not parse custom data for custom event [AnimateTrack] at [0]` `Could not find track [myTrack]`. 
+
+This means I made an `AnimateTrack` event at beat 0 that tries to animate a track that no objects have. This information is vital to solving problems.
+
 # Launch Options
 
 The Steam version of Beat Saber allows you to launch the game with certain flags (launch options) that tell the game how to launch.
