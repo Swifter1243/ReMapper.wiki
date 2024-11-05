@@ -21,13 +21,13 @@
 - [V3 Events](V3-Events)
 - [Custom Events](Custom-Events)
 
-## Animation
-- [Tracks and Animation](Tracks-and-Animation)
+## Heck Animation
+- [Heck Tracks and Animation](Heck-Tracks-and-Animation)
 - [Easings](Easings)
 - [Point Types](Point-Types)
 - [Point Utilities](Point-Utilities)
-- [Animation Baking](Animation-Baking)
-- [Animation Settings](Animation-Settings)
+- [Heck Animation Baking](Heck-Animation-Baking)
+- [Heck Animation Settings](Heck-Animation-Settings)
 
 ## Visuals
 - [Basic Lighting Events](Basic-Lighting-Events)
@@ -35,9 +35,13 @@
 - [Fog](Fog)
 - [Environment and Geometry](Environment-and-Geometry)
 
-## Models
+### Environment/Geometry Models
 - [Model Scene](Model-Scene)
 - [Text](Text)
+
+### Vivify
+- [Vivify Custom Events](Vivify-Custom-Events)
+- [Loading Bundles](Loading-Bundles)
 
 ## Math
 - [Array Utilities](Array-Utilities)

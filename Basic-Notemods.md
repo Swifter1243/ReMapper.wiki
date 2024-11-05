@@ -2,7 +2,7 @@
 
 - Read about [gameplay objects](Gameplay-Objects) first.
 - Make sure you've read about Heck's [object properties](https://github.com/Aeroluna/Heck/wiki/Objects) to understand what can be changed on notes.
-- Read about [tracks and animation](Tracks-and-Animation) first if you want to do animation.
+- Read about [tracks and animation](Heck-Tracks-and-Animation) first if you want to do animation.
 
 # Property Translations
 
@@ -30,7 +30,7 @@ A difficulty has arrays for all of the notes types: `notes`, `bombs`, `arcs`, an
 
 When we have an array (collection) of objects, we can "iterate" them, basically meaning we can go through the entire array and run code on every item.
 
-An example of iterating every note in the difficulty and, adding a [track](Tracks-and-Animation#tracks) to them for example, is as follows:
+An example of iterating every note in the difficulty and, adding a [track](Heck-Tracks-and-Animation#tracks) to them for example, is as follows:
 
 ```ts
 map.allNotes.forEach(note => {
@@ -57,7 +57,7 @@ map.allNotes.forEach(note => {
 
 ### Option 2
 
-You can animate notes using a track. Set the note's `track` property to the same track you want to animate with an [animation event](Tracks-and-Animation#events).
+You can animate notes using a track. Set the note's `track` property to the same track you want to animate with an [animation event](Heck-Tracks-and-Animation#events).
 
 ```ts
 map.allNotes.forEach(note => {

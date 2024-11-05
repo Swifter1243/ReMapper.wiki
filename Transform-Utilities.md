@@ -58,7 +58,7 @@ rm.combineTransforms({
 */
 ```
 
-* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms`, unless one of the transforms are animated. In that case, it will use the [baking system](Animation-Baking).
+* `rm.emulateParent` works much like `rm.combineTransforms`, but it allows animated transforms as well. It will attempt to use `rm.combineTransforms`, unless one of the transforms are animated. In that case, it will use the [baking system](Heck-Animation-Baking).
 
 ```ts
 rm.emulateParent({
