@@ -42,6 +42,8 @@
 ### Vivify
 - [Vivify Basics](Vivify-Basics)
 - [Loading Bundles](Loading-Bundles)
+- [Materials](Materials)
+- [Prefabs](Prefabs)
 
 ## Math
 - [Array Utilities](Array-Utilities)
