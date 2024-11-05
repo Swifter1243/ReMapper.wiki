@@ -1,3 +1,11 @@
+# Previewing Maps On Desktop
+
+An essential step in developing maps is setting up your game to work on desktop. This is referred to as "FPFC" (First Person Flying Controller). You'll need `fpfc` in your game's launch arguments in order to enable it.
+
+By default, having the `fpfc` argument will make the game unplayable in VR. However, one of the core mods [SiraUtil](https://github.com/Auros/SiraUtil) allows you to switch in and out of FPFC by pressing G.
+
+SiraUtil also gives you the ability to pause/unpause, and allows you to actually exit the song.
+
 # Hot Reloading Maps
 
 Something you'll want to consider for quick iteration is **hot reloading**.
