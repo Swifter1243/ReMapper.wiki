@@ -14,7 +14,7 @@ It allows you to:
 - Avoid typing/updating asset paths
 - Update bundle checksums automatically
 
-## How To Load A Bundle
+---
 
 You can import the `bundleinfo.json` file at compile time using an import statement at the top of your `script.ts` file like so:
 ```ts
@@ -32,3 +32,11 @@ const bundle = rm.loadBundle(bundleInfo)
 ```ts
 const bundle = rm.loadBundle(bundleInfo, false) // false to not update Info.dat CRCs
 ```
+
+# Updating Loaded Bundles
+
+As it stands, Visual Studio Code does not automatically detect changes in the `bundleinfo.json` file and reimport accordingly.
+
+This means that when you export your bundle again and change assets inside of it, you may not be working with those updated changes in code just yet.
+
+In order to fix this, press `Ctrl + Shift + P` and run `Deno: Restart Language Server`. This will force the Deno plugin to reimport `bundleinfo.json` and your code should be up-to-date with the actual JSON file.
