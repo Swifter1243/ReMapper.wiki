@@ -53,13 +53,15 @@ Let's say you have some note on the beatmap you'd like to duplicate. To do this,
 const object2 = object1.copy()
 ```
 
-# Destroying
+# Removing
 
-If you want some object to no longer be on the beatmap anymore, you can call the `destroy` function on it.
+If you want some object to no longer be on the difficulty anymore, you can call the `remove` function on it.
 
 ```ts
-object.destroy()
+object.remove()
 ```
+
+This will mutate (change) the difficulty's arrays to no longer contain the object anymore.
 
 # Unsafe Custom Data
 
