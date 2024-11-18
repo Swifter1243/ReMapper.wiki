@@ -36,11 +36,23 @@ As shown above, you can have multiple launch options by separating them with a s
 
 If you're using [BSManager](https://github.com/Zagrios/bs-manager), these flags are automatically added by the buttons in the interface. You have the option to add more (such as `-aerolunaisthebestmodder`) with the "Advanced launch" button.
 
-# Hot Reloading Maps
+# Reloading Maps
 
-Something you'll want to consider for quick iteration is **hot reloading**.
+When developing maps, it's necessary to reload them to see your changes.
+- For difficulty changes, you can [hot reload](#hot-reloading-in-difficulties).
+- For other file changes (such as `Info.dat`), you'll need to [reload the song list](#reloading-song-list).
 
-https://github.com/Aeroluna/Heck/wiki/ReLoader (also see [launch options](#launch-options))
+## Reloading Song List
+
+In order to reload the song list, you should press `Ctrl + R` and then navigate to the song again. 
+
+* Note: For levels in the `CustomLevels` and `CustomWIPLevels` folder, you can use `R` to reload them. However, since we set up a [custom playlist](Installing-Remapper#creating-output-playlist), it isn't reloaded by `R`.
+
+If you want to navigate to the song without scrolling through the song list, see the [Focus Map In Song List](#focus-map-in-song-list) section.
+
+## Hot Reloading In Difficulties
+
+Follow these instructions to set up hot reloading: https://github.com/Aeroluna/Heck/wiki/ReLoader (also see [launch options](#launch-options) if you're confused about that)
 
 After setting this up, you'll be able to scrub the map and hot reload certain beatmap elements. However, hot reloading using space **does not reload the environment**.
 
@@ -48,13 +60,11 @@ In order to reload the environment, you should go into the `UserData/Heck.json` 
 
 ![img.png](<images/reload on restart.png>)
 
-Now, whenever you reload the map using `r`, the environment will be reloaded as well.
+Now, whenever you reload the map using `R`, the environment will be reloaded as well.
 
 # Focus Map In Song List
 
-While you can [hot reload](#hot-reloading-maps) the contents of a difficulty, sometimes you may run into situations where you need to exit the map, refresh playlists, and re-enter it (such as when your `Info.dat` changes).
-
-It can be frustrating to have to scroll through the entire song list to find your map again after doing so, so I typically take one of two approaches.
+It can be frustrating to have to scroll through the entire song list to find your map again after [reloading the song list](#reloading-song-list), so I typically take one of two approaches.
 
 ### Option 1
 
