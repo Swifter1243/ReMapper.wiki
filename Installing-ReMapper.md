@@ -53,7 +53,7 @@ if you restart your game, you should see a new playlist show up where your outpu
 
 ![alt text](<images/output maps ingame.png>)
 
-- ⚠️ **The `R` hotkey in the song list will only hot reload `CustomWIPLevels`. If you want to reload the output maps in the song list, you should use `Ctrl + R`. Though, this will not matter for [hot reloading](Workflow#hot-reloading-maps)**.
+- ⚠️ **The `R` hotkey in the song list will only hot reload `CustomWIPLevels`. If you want to reload the output maps in the song list, you should use `Ctrl + R`. Though, this will not matter for [hot reloading](Workflow#hot-reloading-maps)** when inside of maps, or as long as you don't exit the practice menu.
 
 # Extras
 
