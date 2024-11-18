@@ -9,6 +9,7 @@
 
 # Code
 - [Overview](Overview)
+- [Pipeline](Pipeline)
 
 ## Beatmap
 - [Info](Info)
