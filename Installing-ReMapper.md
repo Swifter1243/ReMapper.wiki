@@ -28,6 +28,31 @@ Install it in the Powershell window like before:
 deno install --allow-all -f --reload https://raw.githubusercontent.com/Swifter1243/ReMapper-Setup/master/setup/rm_setup.ts
 ```
 
+# Creating Output Playlist
+
+When running scripts, you'll be obtaining an "output" copy of your map. You will need to have this end up in a playlist/folder you can play ingame. Luckily, [SongCore has a feature that allows you to create playlists fairly easily](https://github.com/Kylemc1413/SongCore/?tab=readme-ov-file#additional-song-folders).
+
+First, locate your `Beat Saber_Data/CustomWIPLevels` folder and create a folder inside of it called `OutputMaps`.
+
+![alt text](<images/output maps creation.png>)
+
+Next, locate `UserData/SongCore/folders.xml` and open it in a text editor. Paste this inside:
+```xml
+<folders>
+  <folder>
+    <Name>Output Maps</Name>
+    <Path>your path here</Path>
+    <Pack>2</Pack>
+    <WIP>True</WIP>
+  </folder>
+</folders>
+```
+* **You need to replace "your path here" with the path to the `OutputMaps` folder you created earlier.**
+
+if you restart your game, you should see a new playlist show up where your output maps will be.
+
+![alt text](<images/output maps ingame.png>)
+
 # Extras
 
 ### Blender Exporter
