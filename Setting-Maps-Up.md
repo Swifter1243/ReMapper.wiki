@@ -44,29 +44,7 @@ Assuming it runs successfully, you should see some new files in your file hierar
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/dd665faf-a757-4b50-8562-4ee38ff1f713)
 
-You should see something along the lines of:
-
-```ts
-import * as rm from "https://deno.land/x/remapper@<some version>/src/mod.ts"
-
-const map = await rm.readDifficulty("ExpertPlusLawless", "ExpertPlusStandard");
-
-// ----------- { SCRIPT } -----------
-
-
-// Example: Run code on every note!
-
-// map.notes.forEach(note => {
-//     console.log(note.time)
-// })
-
-
-// ----------- { OUTPUT } -----------
-
-map.save();
-```
-
-This is the bare minimum script. It currently will try to load `ExpertPlusLawless.dat` for you to script on, and saves it into `ExpertPlusStandard.dat`. We can worry about that later, but it's important to note your script will report an error if neither can be found in the map!
+This will be your bare minimum script where you will make your changes to the beatmap.
 
 # Running The Script
 

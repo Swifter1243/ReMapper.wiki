@@ -153,7 +153,7 @@ scene.instantiate(map)
 
 ***
 
-This is an [asynchronous function](https://github.com/Swifter1243/ReMapper/wiki/High-Level-Overview#asynchronous-functions) and awaiting it will give you a report of the scene.
+This is an [asynchronous function](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous) and awaiting it will give you a report of the scene.
 
 ```ts
 const scene = rm.modelScene.static('my_model')

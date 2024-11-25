@@ -1,6 +1,7 @@
 # Prerequisites
 
 - Learn about what an Info.dat file is before proceeding: https://bsmg.wiki/mapping/map-format/info.html
+- Learn about [pipelines](Pipelines) before continuing.
 
 # Property Translations
 
@@ -31,31 +32,15 @@
 
 ## ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
 
-# Active Info
+# Pipeline Info
 
-The active info is the Info.dat which is loaded for the current beatmap folder. It is loaded in one of two ways:
-
-1. It is loaded after you create a difficulty.
-2. It is loaded by calling the `rm.loadActiveInfo` function.
-
-The reason it isn't loaded immediately is so you can change your [working directory](Overview#working-directory) before loading it.
-
----
-
-You can grab the current active info by using the `rm.getActiveInfoAsV2` function.
+When you create a pipeline, it reads the Info.dat of the input map location. You can then access it and change properties on it.
 
 ```ts
-const info = rm.getActiveInfoAsV2()
+pipeline.infoAsV2.song.title = "My Map's Title"
 ```
 
-You can then access and change properties on it.
-```ts
-info.song.title = "My Map"
-```
-
----
-
-The active info is saved when the program closes, or when `rm.saveActiveInfo` is called.
+The pipeline will save the changed Info.dat to the export location.
 
 # Difficulty Info
 
@@ -96,19 +81,6 @@ But in the `4.0.0` schema, everything is flattened into a single array.
 ```
 
 ReMapper expands upon this by making `difficultyBeatmaps` a key, value pair where the filename is the key and value is the information about the difficulty.
-
-```js
-{
-    difficultyBeatmaps: {
-        ExpertStandard.dat: {
-            characteristic: "Standard",
-            difficulty: "Easy",
-            beatmapDataFilename: "EasyStandard.dat"
-        }
-        ...
-    }
-}
-```
 
 
 ```ts

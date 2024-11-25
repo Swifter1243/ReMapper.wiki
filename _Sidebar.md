@@ -9,9 +9,11 @@
 
 # Code
 - [Overview](Overview)
+- [Pipelines](Pipelines)
 
 ## Beatmap
 - [Info](Info)
+- [Difficulty](Difficulty)
 - [Beatmap Objects](Beatmap-Objects)
 - [Gameplay Objects](Gameplay-Objects)
 - [Walls](Walls)
