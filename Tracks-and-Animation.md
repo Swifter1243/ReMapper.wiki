@@ -35,6 +35,14 @@ rm.colorNote(map, {
 })
 ```
 
+For existing notes (e.g. when you're [iterating notes](Basic-Notemods#running-code-on-each-note)), you can change the `animation` property.
+```ts
+note.animation.offsetPosition = [
+    [0, 10, 0, 0],
+    [0, 0, 0, 0.5]
+]
+```
+
 # Point Definitions
 
 `rm.Difficulty` contains a `pointDefinitions` property which is a dictionary of strings and arbitrary point data. It can be used to shortcut point data:
