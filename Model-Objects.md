@@ -14,7 +14,7 @@ A `ModelObject` is a structure used in ReMapper to represent an object in a "mod
 
 - `position`, `rotation`, and `scale` describe the position or movement of the object.
 - `color` can be interpreted differently depending on the context of the model. For example, in [model to wall](Walls#model-to-wall) it encodes the color of the walls.
-- `group` describes the name of the [group](#groups) this object will be represented by. If left undefined, it will target the default group.
+- `group` is mostly used by [ModelScene](Model-Scene). It describes the name of the [group](Model-Scene#groups) this object will be represented by. If left undefined, it will target the default group.
 
 Notice how there is no actual mesh/shape information in a model object. It simply represents a transform, as well as additional information such as `group` and `color`.
 
