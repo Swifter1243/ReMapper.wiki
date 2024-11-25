@@ -241,10 +241,12 @@ If you would like to help fit your geometry/environment objects to a unit cube, 
 
 ```ts
 // Let's try to fit the BTS pillar to a unit cube.
-const object = rm.environment({
-    id: rm.regex().start().add('PillarPair').separate().add('PillarL').separate().add('Pillar').end(),
-    lookupMethod: 'Regex',
-})
+function createBTSPillar(difficulty: rm.AbstractDifficulty) {
+    return rm.environment(difficulty, {
+        id: rm.regex().start().add('PillarPair').separate().add('PillarL').separate().add('Pillar').end(),
+        lookupMethod: 'Regex',
+    })
+}
 
 // I have adjusted this transform until it looked right
 const transform: rm.Transform = {
@@ -252,9 +254,9 @@ const transform: rm.Transform = {
     position: [0, 0.4999, 0],
 }
 
-rm.debugFitObjectToUnitCube(object, transform)
+rm.debugFitObjectToUnitCube(map, createBTSPillar, transform)
 ```
 
 ![image](https://github.com/user-attachments/assets/7e431551-f10f-4c8b-b77d-a13ee82ded61)
 
-Once the `transform` seems to fit properly, you can plug it into the [`setObjectGroup` function](#creating-object-groups).
+Once the `transform` seems to fit properly, you can plug the object factory and transform into the [`setObjectGroup` function](#creating-object-groups).
