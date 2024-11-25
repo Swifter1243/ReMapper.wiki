@@ -1,7 +1,3 @@
-# Prerequisites
-
-- Learn about [The Info class](Info.md) before continuing. 
-
 # What Are Pipelines?
 
 Pipelines represent an input and output beatmap. Your map files (Info.dat, difficulties.. etc.) will go through the pipeline (your script) and be outputted to an output directory.
@@ -56,7 +52,7 @@ pipeline.export({
     zip: {
         /** Name of the .zip. */
         name: 'My Map',
-        /** Add bundles to the zip. Only do this if you're distributing to friends, don't include these files in a BeatSaver upload. */
+        /** (Optional) Add bundles to the zip. Only do this if you're distributing to friends, don't include these files in a BeatSaver upload. */
         includeBundles: true
     }
 })
