@@ -25,7 +25,7 @@ ReMapper comes with a handy [setup tool](https://github.com/Swifter1243/ReMapper
 Install it in the Powershell window like before:
 
 ```
-deno install --allow-all -f --reload https://raw.githubusercontent.com/Swifter1243/ReMapper-Setup/master/setup/rm_setup.ts
+deno install --allow-all -f --reload --global https://raw.githubusercontent.com/Swifter1243/ReMapper-Setup/master/setup/rm_setup.ts
 ```
 
 # Creating Output Playlist
