@@ -10,7 +10,6 @@ ReMapper uses a "bundle loading" system by parsing the `bundleinfo.json` file ou
 It allows you to:
 
 - See your available assets in-code (along with their properties)
-- Use assets as objects instead of events
 - Avoid typing/updating asset paths
 - Update bundle checksums automatically
 

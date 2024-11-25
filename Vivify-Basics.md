@@ -17,6 +17,8 @@ rm.instantiatePrefab(map, {
 })
 ```
 
+* Tip: For `InstantiatePrefab` and similar "creation" events, see [destroyable objects](Destroyable-Objects).
+
 # Info File Bundle Checksums
 
 When setting up the project with asset bundles, (see: https://vivify.aeroluna.dev/docs/#creating-an-asset-bundle) you'll need to add the bundle checksums to the `Info.dat` file.

@@ -43,6 +43,7 @@
 
 ### Vivify
 - [Vivify Basics](Vivify-Basics)
+- [Destroyable Objects](Destroyable-Objects)
 - [Loading Bundles](Loading-Bundles)
 - [Materials](Materials)
 - [Prefabs](Prefabs)
