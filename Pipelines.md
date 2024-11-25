@@ -34,7 +34,7 @@ pipeline.export({
 })
 ```
 
-`outputDirectory` is not the folder of the output map, but it's the folder where the output map will be nested inside.
+`outputDirectory` is not the folder of the output map, but it's the folder where the output map will be placed inside.
 
 ```
 OutputMaps
