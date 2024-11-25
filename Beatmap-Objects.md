@@ -1,6 +1,6 @@
 # Prerequisites
 
-- Make sure you've read the [overview](Overview) before continuing.
+- Make sure you've read about [difficulties](Difficulty) before continuing.
 
 # Property Translations
 

@@ -1,3 +1,7 @@
+# Prerequisites
+
+- You should make yourself familiar with [how beatmap projects are structured](https://bsmg.wiki/mapping/map-format.html) before continuing, such that you understand roughly what files are in a beatmap and what they do.
+
 # What Are Pipelines?
 
 Pipelines represent an input and output beatmap. Your map files (Info.dat, difficulties.. etc.) will go through the pipeline (your script) and be outputted to an output directory.

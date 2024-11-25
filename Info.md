@@ -39,6 +39,8 @@ When you create a pipeline, it reads the Info.dat of the input map location. You
 pipeline.infoAsV2.song.title = "My Map's Title"
 ```
 
+The pipeline will save the changed Info.dat to the export location.
+
 # Difficulty Info
 
 ## Difficulty Info Format
