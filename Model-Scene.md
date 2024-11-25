@@ -44,7 +44,7 @@ There are 3 builder functions:
 - `multipleAnimated`
 - `singleAnimated`
 
-The builder functions take in different parameters, but in general you are providing the information about the [model](#model-objects) and how it will be used (static, animated, etc). 
+The builder functions take in different parameters, but in general you are providing the information about the [model](Model-Objects#model-objects) and how it will be used (static, animated, etc). 
 
 You are also always providing [settings](#settings) for the scene to be created with.
 
