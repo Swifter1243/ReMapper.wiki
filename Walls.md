@@ -132,7 +132,7 @@ Internally this uses the `rm.setWallWorldTransform` function which references th
 
 # Model To Wall
 
-The `rm.modelToWall` function is designed to represent [model objects](Model-Scene#model-objects) as walls. It takes in the relevant difficulty and an array of model objects or a string to the path of a `.rmmodel` file as an input for the model. You are also required to define the start and end of the walls' lifetime.
+The `rm.modelToWall` function is designed to represent [model objects](Model-Objects#model-objects) as walls. It takes in the relevant difficulty and an array of model objects or a string to the path of a `.rmmodel` file as an input for the model. You are also required to define the start and end of the walls' lifetime.
 
 The model objects are interpreted as unit cubes with the anchor point at their center. The `color` property is interpreted as `Wall.chromaColor`, and the `group` property is ignored.
 

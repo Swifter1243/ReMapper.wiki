@@ -31,7 +31,7 @@ Additionally, there are some parameters we can adjust on the settings object:
 This determines whether objects will be in-place at beat 0 of the map, even if the first scene isn't until later.
 
 * `throwOnMissingGroup` (boolean)
-This determines whether to throw an exception if a [model object](#model-objects) is calling for a group that isn't in the settings.
+This determines whether to throw an exception if a [model object](Model-Objects#model-objects) is calling for a group that isn't in the settings.
 
 ## Builder Functions
 
@@ -112,7 +112,7 @@ const scene = rm.modelScene.static(sceneSettings, 'my_model')
 Note: `.rmmodel` files are basically just JSON. They are outputted by [remapper blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter).
 
 
-You can also provide an array of [model objects](#model-objects):
+You can also provide an array of [model objects](Model-Objects#model-objects):
 ```ts
 const scene = rm.modelScene.static(sceneSettings, [
     {
@@ -163,29 +163,9 @@ const scene = rm.modelScene.static('my_model')
 const sceneInfo = await scene.instantiate(map)
 ```
 
-# Model Objects
-
-A "model" processed by a `ModelScene` composes of an array of `ModelObject`s, which are structured like so:
-```ts
-{
-   position: [x,y,z] or [[x,y,z,t,easing?], ...],
-   rotation: [x,y,z] or [[x,y,z,t,easing?], ...],
-   scale: [x,y,z] or [[x,y,z,t,easing?], ...],
-   color?: [r,g,b,a?]
-   group?: string
-}
-```
-* Note: `?` notates the element is optional
-
-- `position`, `rotation`, and `scale` describe the position or movement of the object.
-- `color` can be interpreted differently depending on the context of the model. For example, in [model to wall](Walls#model-to-wall) it encodes the color of the walls.
-- `group` describes the name of the [group](#groups) this object will be represented by. If left undefined, it will target the default group.
-
-Notice how there is no actual mesh/shape information in a model, it is up to the groups of model objects to represent the object. If you're wondering why you're exporting objects using the [blender exporter](https://github.com/Swifter1243/ReMapper-Blender-Exporter) and they aren't showing up correctly, it is likely because their corresponding group is either absent or the object representing them in-game doesn't visually line up.
-
 # Groups
 
-Every time a [model object](#model-objects) references a group, it is expected to be "represented" by that group. Here are the different types of ways model objects can be represented:
+Every time a [model object](Model-Objects#model-objects) references a group, it is expected to be "represented" by that group. Here are the different types of ways model objects can be represented:
 - Track groups: Animate a track with the model object's movement. There should only be one object per model with this group name.
 - Object groups: Create and animate a geometry/environment object with the model object's movement.
 

@@ -53,7 +53,7 @@ Make sure all alignment, positioning, and spacing settings are set before creati
 
 ## To Objects
 
-You can use the `toObjects` function on it to create an array of read only [model object](Model-Scene#model-objects)s based on an input string.
+You can use the `toObjects` function on it to create an array of read only [model objects](Model-Objects#model-objects) based on an input string.
 ```ts
 const helloWorldText = text.toObjects('Hello World!')
 ```

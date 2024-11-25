@@ -39,6 +39,7 @@
 
 ## Models
 - [Model Scene](Model-Scene)
+- [Model Objects](Model-Objects)
 - [Text](Text)
 
 ## Math
