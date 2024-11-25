@@ -8,7 +8,7 @@ It's particularly useful for [Model Scene](#Model-Scene), as it allows you to sk
 
 To use the cache, simply call the `rm.cacheData` function. It has three parameters:
 * `name` - This will be the "key" of the data in the JSON file. Just name it something unique.
-* `process` - This is the function that will be generating the data we want to store. It must be [asynchronous](High-Level-Overview#asynchronous-functions), as we could be using it for grabbing things from disk.
+* `process` - This is the function that will be generating the data we want to store. It must be [asynchronous](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous), as we could be using it for grabbing things from disk.
 * `hash` - This string should be unique to the data you generated. If the hash in the JSON file doesn't match the hash you pass in the function, `process` will be called to regenerate the data.
 
 ```ts
