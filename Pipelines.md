@@ -46,6 +46,15 @@ OutputMaps
     ...
 ```
 
+You can optionally change the output folder name with the `outputFolderName` field.
+
+```ts
+pipeline.export({
+    outputDirectory: '../OutputMaps',
+    outputFolderName: 'My Map'
+})
+```
+
 ## Zipping Map Files
 
 In the `export` function for a pipeline, you can provide a `zip` object with some additional parameters.
