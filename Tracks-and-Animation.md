@@ -35,7 +35,7 @@ rm.colorNote(map, {
 })
 ```
 
-For existing notes (e.g. when you're [iterating notes](Basic-Notemods#running-code-on-each-note)), you can change the `animation` property.
+For existing objects (e.g. when you're [iterating notes](Basic-Notemods#running-code-on-each-note)), you can change the `animation` property.
 ```ts
 note.animation.offsetPosition = [
     [0, 10, 0, 0],
