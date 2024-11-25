@@ -6,7 +6,7 @@
 
 Certain events (such as [InstantiatePrefab](https://vivify.aeroluna.dev/docs/#instantiateprefab), [CreateCamera](https://vivify.aeroluna.dev/docs/#createcamera), and [CreateScreenTexture](https://vivify.aeroluna.dev/docs/#createscreentexture)) represent an object that is created with an `id` and then can later be destroyed.
 
-ReMapper's implementation of these events recognize this, and provide a `destroyObject` function.
+ReMapper's implementation of these events recognize this, and provide a `destroyObject` function to do so automatically.
 
 ```ts
 const prefab = rm.instantiatePrefab(map, {
@@ -20,7 +20,7 @@ prefab.destroyObject({
 })
 ```
 
-This creates a [DestroyObject](https://vivify.aeroluna.dev/docs/#destroyobject) event that uses the same `id` as the event it was created from.
+It creates a [DestroyObject](https://vivify.aeroluna.dev/docs/#destroyobject) event that uses the same `id` as the event it was created from.
 
 ---
 

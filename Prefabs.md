@@ -33,35 +33,14 @@ prefabs.myprefab.instantiate(map, {
 })
 ```
 
-# Prefab Instances
+# Destroying Prefabs
 
-A prefab instance is an abstraction of the prefab system in Vivify and wraps around an [InstantiatePrefab](https://vivify.aeroluna.dev/docs/#instantiateprefab) event.
-
-```ts
-// holds a reference to a prefab instance
-const myPrefabInstance = prefabs.myprefab.instantiate(map, 0)
-```
-
-There's a number of properties/functions on a `PrefabInstance`.
-
-- `event` - A reference to the `InstantiatePrefab` event which created this prefab.
-- `destroyed` - Whether the `destroy` function has been called on this instance yet.
-- `destroy` - Creates a `DestroyPrefab` event for this instance at a desired beat.
+You can use the [destroyable objects](Destroyable-Objects) system to more easily manage prefab instances.
 
 ```ts
-const myPrefabInstance = prefabs.myprefab.instantiate(map, 0)
-
-myPrefabInstance.destroy(3)
+const prefab = prefabs.myprefab.instantiate(map, 3)
+prefab.destroyObject(6)
 ```
-
-The following get/set the properties from the associated `InstantiatePrefab` event.
-- `id`
-- `track`
-- `localPosition`
-- `localRotation`
-- `position`
-- `rotation`
-- `scale`
 
 # Assigning Objects With Prefabs
 
