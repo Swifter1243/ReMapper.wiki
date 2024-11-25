@@ -76,9 +76,9 @@ The nice thing is that it also saves this filter upon quitting and restarting th
 2. Click **"Search"**. ![img.png](<images/songbrowser search.png>)
 3. Search for your map.![img.png](<images/songbrowser song search.png>)
 
-Now whenever you press `r` to reload playlists, you can click on the WIP playlist and it will focus your map immediately.
+Now whenever you press `Ctrl + R` to reload playlists, you can click on the output playlist and it will focus your map immediately.
 
-![img.png](<images/songbrowser result.png>)
+![alt text](<images/songbrowser result.png>)
 
 ### Option 2
 
