@@ -22,11 +22,7 @@ If you are using VSCode, you will also need to install the extension. Head into 
 
 ReMapper comes with a handy [setup tool](https://github.com/Swifter1243/ReMapper-Setup) which automatically adds all of the relevant ReMapper stuff for your map.
 
-Install it in the Powershell window like before:
-
-```
-deno install --allow-all -f --reload --global https://raw.githubusercontent.com/Swifter1243/ReMapper-Setup/master/setup/rm_setup.ts
-```
+[Here](https://github.com/Swifter1243/ReMapper-Setup/tree/master#install) are the install instructions.
 
 # Creating Output Playlist
 
