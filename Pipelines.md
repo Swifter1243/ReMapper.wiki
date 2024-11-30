@@ -30,29 +30,18 @@ Use the `export` function on a pipeline in order to export it to an output direc
 
 ```ts
 pipeline.export({
-    outputDirectory: '../OutputMaps'
+    outputDirectory: '../OutputMaps/Your Map'
 })
 ```
 
-`outputDirectory` is not the folder of the output map, but it's the folder where the output map will be placed inside.
-
 ```
 OutputMaps
-└── Map
+└── Your Map
     ├── Info.dat
     ├── song.ogg
     ├── cover.png
     ├── ExpertPlusStandard.dat
     ...
-```
-
-You can optionally change the output folder name with the `outputFolderName` field.
-
-```ts
-pipeline.export({
-    outputDirectory: '../OutputMaps',
-    outputFolderName: 'My Map'
-})
 ```
 
 ## Zipping Map Files
