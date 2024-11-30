@@ -38,9 +38,7 @@ Assuming you did everything correctly, you should see your project's path in the
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/58888500-dd7b-4d08-9db1-9d3305a9c731)
 
-We will now simply type `rm_setup` inside of the terminal to add the necessary files for scripting.
-
-Assuming it runs successfully, you should see some new files in your file hierarchy! Go ahead and click into the `script.ts` file.
+Now [run the setup command](https://github.com/Swifter1243/ReMapper-Setup/tree/master#run). Assuming it runs successfully, you should see some new files in your file hierarchy! Go ahead and click into the `script.ts` file.
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/dd665faf-a757-4b50-8562-4ee38ff1f713)
 
