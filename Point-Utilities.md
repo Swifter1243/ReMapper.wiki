@@ -12,7 +12,7 @@ const p: rm.InnerPointVec3 = [1, 2, 3, 0, 'easeInExpo']
 rm.getPointValues(p) // [1, 2, 3]
 
 rm.setPointValues(p, [0, 0, 0])
-// k = [0, 0, 0, 0, 'easeInExpo']
+// p = [0, 0, 0, 0, 'easeInExpo']
 ```
 
 ## Get Values At Time
@@ -46,7 +46,7 @@ const p: rm.InnerPointVec3 = [1, 2, 3, 0, 'easeInExpo']
 rm.getPointTime(p) // 0
 
 rm.setPointTime(p, 0.5)
-// k = [1, 2, 3, 0.5, 'easeInExpo']
+// p = [1, 2, 3, 0.5, 'easeInExpo']
 ```
 
 You can also get the index of the time.
