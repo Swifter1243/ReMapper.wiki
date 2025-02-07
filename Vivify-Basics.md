@@ -1,7 +1,7 @@
 # Prerequisites
 
 - Read about [custom events](Custom-Events) first.
-- Read about how Vivify's events work: https://vivify.aeroluna.dev/docs/
+- Read about how Vivify's events work: https://github.com/Aeroluna/Vivify?tab=readme-ov-file#event-types
 - Learn about how ReMapper handles the [Info file](Info) first.
 
 # Events
@@ -23,7 +23,7 @@ All Vivify events from the documentation follow the same format, with all the pr
 
 # Info File Bundle Checksums
 
-When setting up the project with asset bundles, (see: https://vivify.aeroluna.dev/docs/#creating-an-asset-bundle) you'll need to add the bundle checksums to the `Info.dat` file.
+When setting up the project with asset bundles, (see: https://github.com/Aeroluna/Vivify?tab=readme-ov-file#creating-an-asset-bundle) you'll need to add the bundle checksums to the `Info.dat` file.
 
 You're able to set this manually using the `assetBundleChecksums` property on the Info.dat:
 

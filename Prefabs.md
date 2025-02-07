@@ -44,7 +44,7 @@ prefab.destroyObject(6)
 
 # Assigning Objects With Prefabs
 
-When using [AssignObjectPrefab](https://vivify.aeroluna.dev/docs/#assignobjectprefab) events, it is best to use the `path` property on prefabs you want to use instead of finding it manually.
+When using [AssignObjectPrefab](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#assignobjectprefab) events, it is best to use the `path` property on prefabs you want to use instead of finding it manually.
 
 ```ts
 rm.assignObjectPrefab(map, {

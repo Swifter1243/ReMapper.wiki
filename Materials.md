@@ -18,8 +18,8 @@ On any given material, there are a few properties/functions
 
 - `name` - Simply the key of the material in the `materials` object
 - `path` - The path of the material in the asset bundle (e.g. `assets/materials/mymaterial.mat`)
-- `propertyTypes` - Contains the type of each property on the material, which be like the `type` value in [SetMaterialProperty](https://vivify.aeroluna.dev/docs/#setmaterialproperty), for example.
-- `set` - Allows you to set/animate the properties using a [SetMaterialProperty](https://vivify.aeroluna.dev/docs/#setmaterialproperty) event.
+- `propertyTypes` - Contains the type of each property on the material, which be like the `type` value in [SetMaterialProperty](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#setmaterialproperty), for example.
+- `set` - Allows you to set/animate the properties using a [SetMaterialProperty](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#setmaterialproperty) event.
 
 `(difficulty, properties, beat, duration, easing?)`
 ```ts
@@ -34,7 +34,7 @@ materials.myMaterial.set(
 )
 ```
 
-- `blit` - Apply the material as an image effect using the [Blit](https://vivify.aeroluna.dev/docs/#blit) custom event.
+- `blit` - Apply the material as an image effect using the [Blit](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#blit) custom event.
 
 The event is constructed the same way as other [vivify custom events](Vivify-Basics#events), but the `asset` field is filled out for you.
 

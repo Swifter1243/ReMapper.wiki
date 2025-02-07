@@ -4,7 +4,7 @@
 
 # How Destroyable Objects Work
 
-Certain events (such as [InstantiatePrefab](https://vivify.aeroluna.dev/docs/#instantiateprefab), [CreateCamera](https://vivify.aeroluna.dev/docs/#createcamera), and [CreateScreenTexture](https://vivify.aeroluna.dev/docs/#createscreentexture)) represent an object that is created with an `id` and then can later be destroyed.
+Certain events (such as [InstantiatePrefab](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#instantiateprefab), [CreateCamera](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#createcamera), and [CreateScreenTexture](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#createscreentexture)) represent an object that is created with an `id` and then can later be destroyed.
 
 ReMapper's implementation of these events recognize this, and provide a `destroyObject` function to do so automatically.
 
@@ -20,7 +20,7 @@ prefab.destroyObject({
 })
 ```
 
-It creates a [DestroyObject](https://vivify.aeroluna.dev/docs/#destroyobject) event that uses the same `id` as the event it was created from.
+It creates a [DestroyObject](https://github.com/Aeroluna/Vivify?tab=readme-ov-file#destroyobject) event that uses the same `id` as the event it was created from.
 
 ---
 
