@@ -9,11 +9,12 @@
 
 `V2Info`
 
-| Raw JSON          | ReMapper        |
-|-------------------|-----------------|
-| `_songAuthorName` | `song.author`   |
-| `_songName`       | `song.title`    |
-| `_songSubName`    | `song.subTitle` |
+| Raw JSON                   | ReMapper               |
+|----------------------------|------------------------|
+| `_songAuthorName`          | `song.author`          |
+| `_songName`                | `song.title`           |
+| `_songSubName`             | `song.subTitle`        |
+| `_customData._assetBundle` | `assetBundleChecksums` |
 
 `IDifficultyInfoV2`
 

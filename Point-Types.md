@@ -4,7 +4,7 @@
 
 # What are points?
 
-"Points" refer to a collection of data describing how values change over time on an object. For example, all properties inside of the `animation` property on an [individual path animation](Tracks-and-Animation#individual-path-animation) are a collection of points.
+"Points" refer to a collection of data describing how values change over time on an object. For example, all properties inside of the `animation` property on an [individual path animation](Heck-Tracks-and-Animation#individual-path-animation) are a collection of points.
 
 ## Point Forms
 

@@ -9,7 +9,7 @@ const animationSettings = new rm.AnimationSettings()
 
 There are 2 properties you can set on it:
 
-- `bakeSampleFrequency` - If this animation is baked using the [baking system](Animation-Baking), this is how many points to sample.
+- `bakeSampleFrequency` - If this animation is baked using the [baking system](Heck-Animation-Baking), this is how many points to sample.
 
 - `optimizer` - This is an [OptimizeSettings](#optimizer) object for the animation. One is created automatically for you.
 

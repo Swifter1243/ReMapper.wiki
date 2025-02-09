@@ -12,6 +12,18 @@
 | `d`      | `unsafeData` |
 | `t`      | `type`       |
 
+# Location
+
+Custom events are stored on the difficulty under the `customEvents` object.
+
+```
+difficulty
+└── customEvents
+    ├── animateTrackEvents
+    ├── assignPathAnimationEvents
+    └── ...
+```
+
 # Creating
 
 You have 3 options for creating custom events.
