@@ -37,12 +37,12 @@
 - [Fog](Fog)
 - [Environment and Geometry](Environment-and-Geometry)
 
-### Non-Vivify Models
+**Non-Vivify Models**
 - [Model Scene](Model-Scene)
 - [Model Objects](Model-Objects)
 - [Text](Text)
 
-### Vivify
+**Vivify**
 - [Vivify Basics](Vivify-Basics)
 - [Destroyable Objects](Destroyable-Objects)
 - [Loading Bundles](Loading-Bundles)
