@@ -26,7 +26,7 @@ The `rm.loadBundle` function will then take in `bundleInfo` and return a typed l
 const bundle = rm.loadBundle(bundleInfo)
 ```
 
-You can update the checksum automatically by providing the `bundleInfo` during construction of the [pipeline](https://github.com/Swifter1243/ReMapper/wiki/Pipelines).
+You can update the bundle checksums automatically for your map by providing the `bundleInfo` during construction of the [pipeline](https://github.com/Swifter1243/ReMapper/wiki/Pipelines).
 
 ```ts
 const pipeline = await rm.createPipeline({ bundleInfo })
