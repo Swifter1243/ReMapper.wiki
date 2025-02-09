@@ -26,12 +26,6 @@ The `rm.loadBundle` function will then take in `bundleInfo` and return a typed l
 const bundle = rm.loadBundle(bundleInfo)
 ```
 
-**It will also update the [info file bundle checksums](Vivify-Basics#info-file-bundle-checksums) automatically.** If you want to disable this behavior, the second parameter in the `rm.loadBundle` determines whether this will happen.
-
-```ts
-const bundle = rm.loadBundle(bundleInfo, false) // false to not update Info.dat CRCs
-```
-
 # Updating Loaded Bundles
 
 As it stands, Visual Studio Code does not automatically detect changes in the `bundleinfo.json` file and reimport accordingly.
