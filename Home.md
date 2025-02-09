@@ -9,7 +9,7 @@ To get started, head to the [installation](Installing-ReMapper).
 Once you're done, you can check out the [overview](Overview) to start getting introduced to the concept of ReMapper.
 
 For examples on full scripts, head to my [MapScripts](https://github.com/Swifter1243/MapScripts) repository. 
-* Note: Maps made using older versions of ReMapper are not representative of the current state of the library taught in this wiki.
+* Note: Maps made using older versions of ReMapper (pre `4.0.0`) are not representative of the current state of the library taught in this wiki.
 
 ## Usage
 
