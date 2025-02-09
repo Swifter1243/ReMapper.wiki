@@ -1,5 +1,3 @@
-⚠️ WARNING!! THIS WIKI IS UNDER CONSTRUCTION!! IT RELATES TO A NEW V4 VERSION WHICH ISN'T OUT YET!
-
 ### NOTE: This wiki is targeted towards people with programming and TypeScript knowledge.
 
 # Welcome to the ReMapper wiki!
