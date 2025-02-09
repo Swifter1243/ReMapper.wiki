@@ -26,6 +26,12 @@ The `rm.loadBundle` function will then take in `bundleInfo` and return a typed l
 const bundle = rm.loadBundle(bundleInfo)
 ```
 
+You can update the checksum automatically by providing the `bundleInfo` during construction of the [pipeline](https://github.com/Swifter1243/ReMapper/wiki/Pipelines).
+
+```ts
+const pipeline = await rm.createPipeline({ bundleInfo })
+```
+
 # Updating Loaded Bundles
 
 As it stands, Visual Studio Code does not automatically detect changes in the `bundleinfo.json` file and reimport accordingly.
