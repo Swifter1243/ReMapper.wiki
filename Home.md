@@ -21,8 +21,6 @@ Most, if not all exposed members of ReMapper are documented with JSDoc and can b
 
 * Notice how this function has a description in the box to show you what it does and how to use it.
 
-There's also auto-generated [documentation](https://deno.land/x/remapper/src/) on ReMapper's Deno page. The auto-generated documentation doesn't show how to use ReMapper, but describes each individual piece.
-
 ## Support
 
 I can be contacted on discord as `swifter` through a message request. Please do not send friend requests as I am not likely to accept them. You can also join my [discord server](https://discord.gg/rDNuHgWbBT) and ping me. 
