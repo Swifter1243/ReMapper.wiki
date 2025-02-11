@@ -45,9 +45,11 @@ Next, locate `UserData/SongCore/folders.xml` and open it in a text editor. Paste
 ```
 * **You need to replace "your path here" with the path to the `OutputMaps` folder you created earlier.**
 
-if you restart your game, you should see a new playlist show up where your output maps will be. ⚠️ **The playlist will not show up if it's empty!**
+if you restart your game, you should see a new playlist show up where your output maps will be.
 
 ![alt text](<images/output maps ingame.png>)
+
+⚠️ **The playlist will not show up if it's empty!**
 
 # Extras
 
