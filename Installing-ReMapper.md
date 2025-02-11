@@ -66,9 +66,15 @@ If you want your script to reload when you save or when key files change (***HIG
 To install it, just run this command in a Powershell window:
 
 ```
-deno install -qAf --unstable https://deno.land/x/denon/denon.ts
+deno install -qAf --unstable --global https://deno.land/x/denon/denon.ts
 ```
 
 ***
 
-### [redacted]
+If you get an error along the lines of `<path> cannot be loaded because running scripts is disabled on this system.` try running this command:
+
+```
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+And then run the install command again.
