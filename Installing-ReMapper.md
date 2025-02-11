@@ -49,7 +49,7 @@ if you restart your game, you should see a new playlist show up where your outpu
 
 ![alt text](<images/output maps ingame.png>)
 
-⚠️ **The playlist will not show up if it's empty!**
+⚠️ **The playlist will not show up if it has no maps! Try putting a map in it to test if it's working.**
 
 # Extras
 
