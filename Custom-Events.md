@@ -43,7 +43,13 @@ rm.animateTrack(map, {
 })
 ```
 
-The 'type' property is excluded in the object `{}` you pass because it's already given by the function call (e.g. `animateTrack`)
+When trying to convert events from the Noodle/Chroma/Vivify documentation into ReMapper, you can follow this format:
+
+![image](https://github.com/user-attachments/assets/da363cc3-bc84-4971-a9b0-68951dfde520)
+
+- The 'beat' property is included in the object `{}`
+- The 'type' property is __NOT__ included in the object `{}` you pass because it's already given by the function call (e.g. `assignPlayerToTrack`).
+- Additional properties are included in the root object `{}`, no need for an extra `d` object.
 
 ### Option 2
 

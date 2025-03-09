@@ -54,7 +54,7 @@ pipeline.export({
     zip: {
         /** Name of the .zip. */
         name: 'My Map',
-        /** (Optional) Add bundles to the zip. Only do this if you're distributing to friends, don't include these files in a BeatSaver upload. */
+        /** (Optional) Add Vivify bundles to the zip. */
         includeBundles: true
     }
 })

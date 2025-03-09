@@ -19,7 +19,7 @@ rm.instantiatePrefab(map, {
 
 * Tip: For `InstantiatePrefab` and similar "creation" events, see [destroyable objects](Destroyable-Objects).
 
-All Vivify events from the documentation follow the same format, with all the properties being on the class. ([see how to create beatmap objects and check their properties](Beatmap-Objects#Creating))
+[See how to write custom events in ReMapper.](https://github.com/Swifter1243/ReMapper/wiki/Custom-Events#creating)
 
 # Info File Bundle Checksums
 
