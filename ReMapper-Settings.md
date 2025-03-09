@@ -5,7 +5,7 @@ There's multiple properties you can set on it:
 ## Force Note Jump Offset
 
 ```ts
-rm.settings.forceNoteJumpOffset = true // default
+rm.settings.forceNoteJumpStartBeatOffset = true // default
 ```
 
 On converting gameplay objects to JSON, set their `noteJumpStartBeatOffset` in `customData` to the difficulty's `noteJumpStartBeatOffset` if they don't already have their own.
@@ -15,7 +15,7 @@ https://github.com/Aeroluna/Heck/wiki/Objects#all-objects
 ## Force Note Jump Speed
 
 ```ts
-rm.settings.forceNoteJumpSpeed = true // default
+rm.settings.forceNoteJumpMovementSpeed = true // default
 ```
 
 On converting gameplay objects to JSON, set their `noteJumpMovementSpeed` in `customData` to the difficulty's `noteJumpMovementSpeed` if they don't already have their own.

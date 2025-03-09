@@ -21,8 +21,6 @@
 | Raw JSON                     | ReMapper         |
 |------------------------------|------------------|
 | `_beatmapCharacteristicName` | `characteristic` |
-| `_noteJumpMovementSpeed`     | `noteJumpSpeed`  |
-| `_noteJumpStartBeatOffset`   | `noteJumpOffset` |
 
 ## ReMapper only loads Info.dat version `2.1.0` right now, but it is used like the `4.0.0` schema since it is generally a lot nicer.
 

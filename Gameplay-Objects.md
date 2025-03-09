@@ -9,8 +9,6 @@
 | Raw JSON                             | ReMapper         |
 |--------------------------------------|------------------|
 | `customData.color`                   | `chromaColor`    |
-| `customData.noteJumpMovementSpeed`   | `noteJumpSpeed`  |
-| `customData.noteJumpStartBeatOffset` | `noteJumpOffset` |
 
 # Fake Objects
 
