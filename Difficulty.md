@@ -17,10 +17,10 @@ When the pipeline is [exported](Pipelines#how-to-export-a-pipeline), this diffic
 **ReMapper does not manage requirements/suggestions!** If you need a feature from a specific mod, please manage it like so:
 
 ```ts
-map.require("Noodle Extensions")
+map.require(MODS.NOODLE_EXTENSIONS)
 ```
 ```ts
-map.suggest("Chroma")
+map.suggest(MODS.CHROMA)
 ```
 
 ---
@@ -28,5 +28,5 @@ map.suggest("Chroma")
 To remove a requirement/suggestion, pass `false` as the second parameter.
 
 ```ts
-map.require("Noodle Extensions", false)
+map.require(MODS.NOODLE_EXTENSIONS, false)
 ```
