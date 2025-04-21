@@ -19,9 +19,8 @@ Navigate to `File > Save Workspace As...` and save the file in your map's folder
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/70a2ea45-e973-41ac-aaaa-5d3abf784d6c)
 
-Finally, we are going to tell VSCode that we are using Deno for this project.
-
-Open the Command Palette with `Ctrl + Shift + P` and search for `Deno: Enable`. Click on it, and yes to everything.
+> [!IMPORTANT]  
+> It is **incredibly important** that VSC recognizes this workspace as a Deno workspace. Open the Command Palette with `Ctrl + Shift + P` and search for `Deno: Enable`. Click on it, and yes to everything.
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/fabdbd52-919f-4435-877d-0e43a5506595)
 
