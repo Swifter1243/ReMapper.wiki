@@ -209,7 +209,7 @@ sceneSettings.setObjectGroup('cubes', createGeometryCube)
 
 You also have the option to provide a [transform](Transform-Utilities#transform) to apply to the object when it's spawned.
 ```ts
-scene.setObjectGroup('cubes', createGeometryCube, {
+sceneSettings.setObjectGroup('cubes', createGeometryCube, {
     position: [0, 10, 0] // move the cube 10 meters up
 })
 ```
