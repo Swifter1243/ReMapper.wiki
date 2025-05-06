@@ -182,7 +182,7 @@ The group name is "myTrack", but it will also create an `AnimateTrack` event tha
 You also have the option to provide a [transform](Transform-Utilities#transform) to apply to the animation. 
 
 ```ts
-scene.setTrackGroup('myTrack', {
+sceneSettings.setTrackGroup('myTrack', {
     position: [0, 10, 0] // move the track 10 meters up
 })
 ```
@@ -202,7 +202,7 @@ function createGeometryCube(difficulty: rm.AbstractDifficulty) {
 
 
 ```ts
-scene.setObjectGroup('cubes', createGeometryCube)
+sceneSettings.setObjectGroup('cubes', createGeometryCube)
 ```
 
 ***
@@ -218,7 +218,7 @@ scene.setObjectGroup('cubes', createGeometryCube, {
 
 Object groups also accept `EnvironmentModelPiece`s, which summarize an environment object's `id`, `lookupMethod` required to create it, and the `transform` to fit it to a unit cube. Some are available in the `rm.ENVIRONMENT_MODEL_PIECES` constant.
 ```ts
-scene.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
+sceneSettings.setObjectGroup('cubes', rm.ENVIRONMENT_MODEL_PIECES.BTS.PILLAR)
 ```
 
 ### Default Group
@@ -232,7 +232,7 @@ function createGeometrySphere(difficulty: rm.AbstractDifficulty) {
 }
 ```
 ```ts
-scene.setDefaultObjectGroup(createGeometrySphere)
+sceneSettings.setDefaultObjectGroup(createGeometrySphere)
 ```
 
 ## Fix Objects Not Being The Right Size
