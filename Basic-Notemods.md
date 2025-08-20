@@ -93,29 +93,33 @@ map.colorNotes.forEach(note => {
 
 * Notice how we used the `colorNotes` array instead of the `allNotes` array because bombs don't have a color!
 
-# Filter Notes By Time
+# Predicates System
 
-An easy way to iterate notes in a given area of a song is to use the various "notesBetween" functions. Functions for all individual types exist as well as all notes:
-- `rm.colorNotesBetween`
-- `rm.bombsBetween`
-- `rm.arcsBetween`
-- `rm.chainsBetween`
-- `rm.allNotesBetween`
-
-The first argument is the minimum beat (inclusive), and the second argument is the maximum beat (exclusive). Here's an example of iterating the first 20 beats of a song:
+You may need to pick and choose certain beats in a song that you want to effect notes, for this there's a couple of utilities:
+- `between` - filter between a start and end time
+- `before` - filter before a beat
+- `after` - filter after a beat
+- `approximately` - filter at a beat
 
 ```ts
-rm.allNotesBetween(map, 0, 20, note => {
-    // code here
+// "after" example
+map.allNotes.filter(rm.after(10)).forEach(x => {
+   // code
 })
 ```
 
-* Note: This is equivalent to:
+You can join these predicates together with the following:
+- `any` - true if any predicate inside is true
+- `all` - true if all predicates inside are true
+
+Let's say we want to filter between the beats 20 (inclusive) to 40 (exclusive), as well as exactly at the beat 50. Here's how we could do that:
+
 ```ts
-map.allNotes.forEach(note => {
-    if (note.beat >= 0 && note.beat < 20) {
-        // code here
-    }
+map.allNotes.filter(rm.any(
+    rm.between([20], 40),
+    rm.approximately(50)
+)).forEach(x => {
+   // code
 })
 ```
 
