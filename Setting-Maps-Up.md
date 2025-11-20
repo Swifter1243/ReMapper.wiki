@@ -37,9 +37,9 @@ Assuming you did everything correctly, you should see your project's path in the
 
 ![image](https://github.com/Swifter1243/ReMapper/assets/61858676/58888500-dd7b-4d08-9db1-9d3305a9c731)
 
-Now [run the setup command](https://github.com/Swifter1243/ReMapper-Setup/tree/master#run). Assuming it runs successfully, you should see some new files in your file hierarchy! Go ahead and click into the `script.ts` file.
+Now [run the setup command](https://github.com/Swifter1243/ReMapper-Setup/tree/master#run). Assuming it runs successfully, you should see some new files in your file hierarchy! Go ahead and click into the `src/main.ts` file.
 
-![image](https://github.com/Swifter1243/ReMapper/assets/61858676/dd665faf-a757-4b50-8562-4ee38ff1f713)
+<img width="381" height="248" alt="image" src="https://github.com/user-attachments/assets/47b39c06-b463-4535-b092-6016f6843d23" />
 
 This will be your bare minimum script where you will make your changes to the beatmap.
 
@@ -59,7 +59,7 @@ Now, in order to run the script, we have two options, both go in the terminal:
 ### Standard Deno
 
 ```
-deno run --no-check --allow-all script.ts
+deno run --no-check --allow-all src/main.ts
 ```
 
 With this method, you will run this in the terminal each time you want to run the script. Though, you can press the up arrow on your keyboard inside of the terminal to bring up the same command again!
@@ -70,4 +70,4 @@ With this method, you will run this in the terminal each time you want to run th
 denon rm
 ```
 
-This will call upon the `scripts.json` that should be in your map directory to automatically run the Deno command each time key files are refreshed. This will trigger even if you save your script.ts (`Ctrl + S`) without having any changes!
+This will call upon the `scripts.json` that should be in your map directory to automatically run the Deno command each time key files are refreshed. This will trigger even if you save your scripts (`Ctrl + S`) without having any changes!
